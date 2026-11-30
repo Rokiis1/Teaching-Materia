@@ -544,120 +544,80 @@ While State Transition Testing examines system behavior through states, events, 
 
 ## Use Case Testing
 
-**Use Case Testing** is a **black-box testing technique** used to design test cases based on interactions between actors and a system to achieve specific goals. While the preceding techniques examine input values, combinations of conditions, and transitions between states, Use Case Testing focuses on interaction scenarios and their expected outcomes. This technique is particularly useful for testing business processes and end-to-end workflows involving multiple system functions and components **(ISTQB, CTFL v3.1.1, Section 4.2.5)**.
+**Use Case Testing** is a **black-box testing technique** used to derive test cases from interactions between actors and a system as they pursue a goal. It focuses on complete interaction paths and their expected outcomes. The technique is particularly useful for evaluating business processes and workflows that involve several system functions **(ISTQB, CTFL v3.1.1, Section 4.2.5)**.
 
 ![Use Case Testing](./assets/images/use_case_testing.png)
 
-A **use case** describes the interactions between one or more actors and a system to achieve a particular goal. An **actor** represents a role external to the system under consideration, such as a user, an external application, or another system. The interaction begins with a **trigger**, which represents an event that initiates the use case. **Preconditions** describe the conditions that must be satisfied before the use case begins, while **postconditions** describe the expected state of the system after the interaction concludes.
+A **use case** describes the interactions between one or more actors and the system under consideration. An **actor** represents an external role, such as a user or another system. The use case identifies the actor's goal, the trigger that starts the interaction, any required preconditions, and the postconditions that describe the resulting state.
 
-A particular path through the interactions defined by a use case is referred to as a **use case scenario**. The **main success scenario** describes the sequence of interactions through which the primary actor successfully achieves the intended goal under normal conditions, while **alternative flows** describe variations from this sequence that may lead to the same successful outcome or a different outcome. These variations may include **exception flows**, which describe how the system responds to errors, unsuccessful operations, or other exceptional conditions. By following feasible paths through these flows from the initiating trigger to their corresponding outcomes, complete use case scenarios can be identified and used as a basis for deriving test cases.
+The **main success scenario** describes the path through which the actor achieves the goal under the specified conditions. **Alternative flows** describe variations from that path and may lead to successful or unsuccessful outcomes. A complete feasible path through the main flow and any applicable alternative flow is a **use case scenario**.
 
-Use case scenarios provide a systematic basis for identifying behavior that requires verification and deriving corresponding test cases. A use case scenario may itself serve as a test scenario when selected for testing, while its individual interactions, conditions, and expected outcomes may represent more specific test conditions. Although identifying relevant interaction paths is fundamental to Use Case Testing, separately documenting test conditions and test scenarios is not mandatory when the use case specification provides sufficient information for test case derivation and coverage evaluation. The relationship between these concepts is discussed in [Test Case Design Level 1 on Test Conditions and Test Scenarios](../1_level/1_test_case_design.md#test-conditions-and-test-scenarios).
+When a use case scenario is selected for testing, it may serve as a test scenario. Test cases are derived by establishing the starting conditions, selecting concrete test data, and specifying how the path and its expected behavior will be verified. A separate scenario table is useful for identifying paths and measuring coverage, but it is not mandatory when the use case already provides sufficient information. The relationship between these concepts is discussed in [Test Case Design Level 1 on Test Conditions and Test Scenarios](../1_level/1_test_case_design.md#test-conditions-and-test-scenarios).
 
 !!! example "Use case for user login"
 
-    Consider an online application that allows registered users to authenticate using their credentials. The user's goal is to gain authenticated access to the application, as described in the following use case definition.
+    An online application allows registered users to authenticate using their credentials. The following use case defines the relevant interactions and expected behavior.
 
-    | Use Case Element            | Description                                                                             |
-    |-----------------------------|---------------------------------------------------------------------------------------- |
-    | Use Case ID                 | UC-001                                                                                  |
-    | Use Case Name               | User Login                                                                              |
-    | Primary Actor               | Registered user                                                                         |
-    | Goal                        | Gain authenticated access to the application.                                           |
-    | Preconditions               | The user has a registered account, is not authenticated, and can access the application.|
-    | Trigger                     | The user opens the login page.                                                          |
-    | Successful Postconditions   | An authenticated user session is established, and the dashboard is displayed.           |
-    | Unsuccessful Postconditions | No authenticated user session is established, and the user remains on the login page.   |
+    | Use Case Element           | Description                                                                             |
+    |----------------------------|-----------------------------------------------------------------------------------------|
+    | Use Case ID                | UC-001                                                                                  |
+    | Use Case Name              | User Login                                                                              |
+    | Primary Actor              | Registered user                                                                         |
+    | Goal                       | Gain authenticated access to the application                                            |
+    | Preconditions              | The user has a registered account, is not authenticated, and can access the application |
+    | Trigger                    | The user opens the login page                                                           |
+    | Successful Postcondition   | An authenticated session is established                                                 |
+    | Unsuccessful Postcondition | No authenticated session is established                                                 |
 
-    The application authenticates users whose credentials are valid and whose accounts are not locked. Successful authentication establishes an authenticated user session and redirects the user to the dashboard. Invalid credentials submitted for an unlocked account result in an authentication error, while login attempts involving a locked account result in a lockout message and an option to contact support. In both unsuccessful scenarios, the user remains on the login page without an authenticated session.
-
-    For this simplified example, the system checks the account's lock status before validating the credentials, and automatic account lockout resulting from repeated unsuccessful login attempts is outside the scope of the use case. Based on these requirements, the interactions required for successful authentication are represented by the following main success scenario.
+    For this simplified use case, the system evaluates the account's lock status before validating the credentials. Automatic account lockout following repeated unsuccessful attempts is outside the scope of the example.
 
     **Main Success Scenario (MS1)**
 
-    | Step | Participant | Interaction                                         |
-    |------|-------------|-----------------------------------------------------|
-    | 1    | User        | Opens the application login page.                   |
-    | 2    | System      | Displays the login form.                            |
-    | 3    | User        | Enters credentials and submits the form.            |
-    | 4    | System      | Verifies that the account is not locked.            |
-    | 5    | System      | Determines that the supplied credentials are valid. |
-    | 6    | System      | Establishes an authenticated user session.          |
-    | 7    | System      | Redirects the user to the dashboard.                |
+    | Step | Actor Action                 | Expected System Response                                                                                    |
+    |------|------------------------------|------------------------------------------------------------------------------------------------------------ |
+    | 1    | Open the login page          | Display the login form                                                                                      |
+    | 2    | Enter and submit credentials | For an unlocked account with valid credentials, establish an authenticated session and display the dashboard|
 
-    Although the main success scenario concludes with authenticated access, the interaction may diverge from this path depending on the account status and credential validity. When the account is unlocked but credential validation fails at Step 5, the system follows an alternative flow that rejects authentication without changing the account's unlocked status.
+    **Alternative Flows**
 
-    **Alternative Flow (AF1) for Invalid Credentials**
+    | Flow ID | Branch Point | Condition                                               | Expected System Response                                                                                           |
+    |---------|--------------|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+    | AF1     | MS1 Step 2   | The account is unlocked and the credentials are invalid | Display an authentication error, remain on the login page, and leave the account unlocked                          |
+    | AF2     | MS1 Step 2   | The account is locked                                   | Display a lockout message and an option to contact support, remain on the login page, and leave the account locked |
 
-    | Step | Participant | Interaction                                                           |
-    |------|-------------|-----------------------------------------------------------------------|
-    | 1    | System      | Determines at Step 5 of MS1 that the supplied credentials are invalid.|
-    | 2    | System      | Displays an authentication error message.                             |
-    | 3    | System      | Keeps the user on the login page.                                     |
+    Both alternative flows terminate with the unsuccessful postcondition. AF2 applies regardless of whether the submitted credentials are valid.
 
-    When the system determines at Step 4 that the account is locked, a different alternative flow occurs in which authentication is prevented regardless of whether the supplied credentials are valid, and the account remains locked.
+    The use case defines three feasible scenarios. The scenario table identifies their paths without repeating the expected responses already specified in the flows.
 
-    **Alternative Flow (AF2) for a Locked Account**
+    | Scenario ID | Description                    | Interaction Path                 |
+    |-------------|--------------------------------|----------------------------------|
+    | SC-001      | Successful login               | MS1 Steps 1–2                    |
+    | SC-002      | Login with invalid credentials | MS1 Step 1, then Step 2 with AF1 |
+    | SC-003      | Login with a locked account    | MS1 Step 1, then Step 2 with AF2 |
 
-    | Step | Participant | Interaction                                                                    |
-    |------|-------------|------------------------------------------------------------------------------- |
-    | 1    | System      | Determines at Step 4 of MS1 that the account is locked.                        |
-    | 2    | System      | Displays an account lockout message and provides an option to contact support. |
-    | 3    | System      | Keeps the user on the login page.                                              |
-
-    The main success scenario and alternative flows share common interactions before diverging according to the account status and credential validity. The following activity flow diagram illustrates these relationships and represents the feasible interaction paths through the user login use case.
-
-    ```mermaid
-    flowchart LR
-        A([Start]) --> B[Open login page]
-        B --> C[Display login form]
-        C --> D[Enter and submit credentials]
-        D --> E{Account locked?}
-
-        E -->|Yes| F[Display lockout message and support option]
-        F --> G[Remain on login page]
-        G --> H([Unsuccessful login - AF2])
-
-        E -->|No| I{Credentials valid?}
-
-        I -->|No| J[Display authentication error]
-        J --> K[Remain on login page]
-        K --> L([Unsuccessful login - AF1])
-
-        I -->|Yes| M[Establish authenticated session]
-        M --> N[Redirect to dashboard]
-        N --> O([Successful login - MS1])
-    ```
-
-    By following each interaction path from the initiating trigger to its expected outcome, three complete use case scenarios can be identified. These scenarios consist of the main success scenario and two paths that combine its preceding interactions with the corresponding alternative flows.
-
-    | Scenario ID | Description                    | Interaction Path              | Expected Outcome                                           |
-    |-------------|--------------------------------|-------------------------------|------------------------------------------------------------|
-    | SC-001      | Successful login               | MS1 Steps 1–7                 | Authenticated access is granted.                           |
-    | SC-002      | Login with invalid credentials | MS1 Steps 1–4, followed by AF1| Authentication is rejected.                                |
-    | SC-003      | Login with a locked account    | MS1 Steps 1–3, followed by AF2| Authentication is prevented because the account is locked. |
-
-    In this example, the identified use case scenarios also serve as test scenarios. Each scenario provides a basis for examining specific test conditions associated with authentication, credential validation, account status, and expected system responses. However, a single use case scenario may encompass multiple more specific testing situations. For example, submitting an incorrect username or an incorrect password may exercise the same interaction path for invalid credentials. Similarly, login attempts involving valid or invalid credentials may exercise the same interaction path when the account is locked. Since the use case specification already defines the relevant interactions and expected behavior, additional test condition or test scenario tables are not necessary for deriving the corresponding test cases.
-
-Test cases are derived from a use case by identifying its feasible scenarios, establishing the required preconditions, selecting appropriate test data, and specifying the interactions and expected system responses. Each test case should verify the relevant intermediate responses and final postconditions rather than focusing exclusively on the final outcome. Depending on the input values, system conditions, and other factors influencing the behavior being evaluated, multiple test cases may be required to examine a single use case scenario.
+Test cases make the identified scenarios concrete. Each case must provide enough information to perform the interaction and determine whether the observed behavior agrees with the expected behavior. This information may be included directly in the case or supplied through an unambiguous reference to the applicable use case flow and postcondition.
 
 !!! example "Test cases derived from the user login use case"
 
-    The three previously identified login scenarios provide a basis for deriving test cases that verify successful authentication, rejection of invalid credentials, and prevention of authenticated access to locked accounts. For this example, assume that `user123` is a registered test account with the valid password `Passw0rd`, and that the required account status and other use case preconditions are established before executing each test case.
+    Assume that `user123` is a registered test account whose valid password is `Passw0rd`. Before each test, establish the common preconditions of UC-001 and the account status specified in the table.
 
-    | Test Case ID | Scenario ID | Account Status | Username  | Password     | Expected Outcome                                                                                                                                                        |
-    |--------------|-------------|----------------|-----------|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-    | TCID-001     | SC-001      | Unlocked       | `user123` | `Passw0rd`   | An authenticated session is established, and the dashboard is displayed.                                                                                                |
-    | TCID-002     | SC-002      | Unlocked       | `user123` | `WrongPass1` | An authentication error is displayed, the user remains on the login page, and no authenticated session is established.                                                  |
-    | TCID-003     | SC-003      | Locked         | `user123` | `Passw0rd`   | A lockout message and contact support option are displayed, the user remains on the login page, the account remains locked, and no authenticated session is established.|
+    For each case, open the login page, verify that the login form is displayed, enter the specified credentials, and submit the form. Verify the response and postcondition defined by the referenced scenario. The scenario reference therefore supplies the expected behavior rather than requiring it to be copied into each row.
 
-    Together, these test cases are designed to exercise all three identified login scenarios by following their corresponding interaction paths and verifying the intermediate system responses and defined postconditions.
+    | Test Case ID | Scenario ID | Account Status | Username  | Password     |
+    |--------------|-------------|----------------|-----------|--------------|
+    | TCID-001     | SC-001      | Unlocked       | `user123` | `Passw0rd`   |
+    | TCID-002     | SC-002      | Unlocked       | `user123` | `WrongPass1` |
+    | TCID-003     | SC-003      | Locked         | `user123` | `Passw0rd`   |
+
+    TCID-002 and TCID-003 both exercise unsuccessful login behavior, but they verify different paths and different expected responses. Additional test cases may exercise the same scenario with other relevant data. For example, another case could check AF2 using an invalid password while the account is locked.
+
+A test case that references a use case flow depends on that flow remaining accessible and consistent with the applicable test basis. If the test case must be executed independently, its steps and expected responses can be documented directly instead. Case-specific expected results must also be stated when they are not fully determined by the referenced flow.
 
 !!! info "Combining Use Case Testing with other techniques"
 
-    Although Use Case Testing identifies interaction scenarios, it does not necessarily determine all representative input values or combinations of conditions required to test those scenarios thoroughly. Equivalence Partitioning and Boundary Value Analysis can be applied to credential validation requirements, Decision Table Testing can examine combinations of authentication conditions, and State Transition Testing can verify changes between unlocked and locked account states. These complementary techniques provide additional coverage of the behavior associated with the identified use case scenarios.
+    Use Case Testing identifies interaction paths but does not necessarily identify all representative inputs or combinations of conditions. Equivalence Partitioning and Boundary Value Analysis can support input selection, Decision Table Testing can examine combinations of authentication conditions, and State Transition Testing can examine specified changes in account status.
 
-**Use case scenario coverage** measures the proportion of identified feasible use case scenarios exercised by the tests when scenario coverage is selected as the coverage criterion. Each identified feasible scenario represents a coverage item, and achieving 100% coverage requires exercising every identified feasible scenario at least once. The broader concept of test coverage is discussed in [Test Management Level 3 on Test Coverage](../../test_managment/3_level/3_test_management.md#test-coverage). Coverage is calculated using the following formula.
+**Use case scenario coverage** measures the proportion of identified feasible scenarios exercised when scenario coverage is the selected criterion. Each identified feasible scenario is a coverage item. The broader concept is discussed in [Test Management Level 3 on Test Coverage](../../test_managment/3_level/3_test_management.md#test-coverage).
 
 $$
 \text{Use Case Scenario Coverage} =
@@ -666,14 +626,10 @@ $$
 \times 100\%
 $$
 
-In the user login example, three feasible use case scenarios have been identified (`SC-001` through `SC-003`). Executing the three derived test cases (`TCID-001` through `TCID-003`) and exercising their corresponding scenarios achieves 100% use case scenario coverage ($3/3 \times 100\% = 100\%$). If only the successful login scenario (`SC-001`) were exercised, the achieved scenario coverage would be approximately 33.33% ($1/3 \times 100\% \approx 33.33\%$), leaving both unsuccessful login scenarios untested.
-
-The effectiveness of Use Case Testing depends on the completeness and accuracy of the use case descriptions. As use cases become more complex, the number of feasible scenarios may increase due to multiple alternative flows, exception conditions, and dependencies between interactions, requiring additional test cases to examine different paths. When exercising every identified scenario is impractical, testers may prioritize scenarios according to business importance, frequency of use, identified risks, and testing objectives.
+The login example contains three identified feasible scenarios. The three test cases are designed to cover all three scenarios. If execution exercises each corresponding path, achieved scenario coverage is 100%. If only SC-001 is exercised, achieved coverage is approximately 33.33%. Merely designing the three cases does not establish achieved execution coverage, and scenario coverage does not indicate how many tests passed.
 
 !!! warning "Limitations of use case scenario coverage"
 
-    Achieving 100% use case scenario coverage does not mean that every possible input value, combination of conditions, or sequence of interactions has been tested. Defects may remain within individual steps or variations of an identified scenario, while scenarios omitted from the use case descriptions are not reflected in the calculated coverage. Additional test design techniques may therefore be necessary to address behavior and risks that are not adequately covered by the defined scenarios.
+    Achieving 100% scenario coverage does not establish that every input, condition combination, or variation within a scenario has been tested. Scenarios missing from the use case are also missing from the coverage calculation. Additional techniques may be needed to address those gaps.
 
-Use Case Testing is particularly valuable at the system and acceptance test levels, where testing focuses on verifying complete workflows and determining whether the system supports intended user goals and business requirements.
-
-Together, Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, State Transition Testing, and Use Case Testing provide complementary approaches to deriving test cases from different aspects of specified system behavior. The selection and combination of these techniques depend on the characteristics of the test object, the available test basis, identified risks, and testing objectives. The [Summary](../summary.md) brings together the key concepts and techniques explored throughout this module.
+Use Case Testing is particularly valuable at the system and acceptance test levels, where complete interactions and intended user goals are evaluated. Together, Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, State Transition Testing, and Use Case Testing provide complementary ways to derive tests from specified behavior. The [Summary](../summary.md) brings together the techniques explored throughout this module.
