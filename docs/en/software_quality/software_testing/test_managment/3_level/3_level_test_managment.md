@@ -51,27 +51,27 @@ Metrics are most useful when they are timely and interpreted alongside informati
 
 ## Test Coverage
 
-**Test coverage** measures the extent to which selected **coverage items**, such as requirements, test conditions, test scenarios, or code statements, have been addressed by testing. By defining the items in scope and the criterion each must meet to count as covered, a team can assess coverage and identify gaps. Different coverage measures use different items or criteria, allowing teams to answer specific questions about what their testing has addressed.
+**Test coverage** measures the extent to which selected **coverage items**, such as requirements, test conditions, test scenarios, or code statements, have been addressed by testing. A team defines the items in scope and the criterion each must meet to count as covered. It can then assess coverage, identify gaps, and use the results to support test monitoring and control. Different coverage measures answer different questions about what testing has addressed.
 
-**Requirements coverage** measures the proportion of requirements in scope that meet a defined coverage criterion. During test preparation, a team may assess how many requirements are addressed by designed test cases. During execution, it may assess how many requirements meet a specified execution criterion, such as having at least one associated test exercise relevant behavior. A requirement can meet the test design criterion before any associated test is executed, and it can meet the execution criterion even if a test fails. Neither measure establishes that every test condition derived from the requirement has been exercised or that the requirement has been satisfied.
+**Requirements coverage** measures the proportion of requirements in scope that meet a defined coverage criterion. During test preparation, a team may assess how many requirements are addressed by designed test cases. During execution, it may assess how many requirements have had relevant specified behavior exercised by at least one associated test. Under these criteria, a requirement can count as covered by test design before execution begins and can count as exercised even if a test fails. Neither measure establishes that every test condition derived from the requirement has been exercised or that the requirement has been satisfied.
 
-**Functional coverage** assesses the extent to which selected aspects of specified functional behavior have been addressed by testing. A team may measure coverage of identified functional test conditions or, where useful, selected test scenarios. It may also use [Black-Box Testing Techniques](../../test_case_design/black_box_testing_techniques/) to identify more specific coverage items, such as equivalence partitions, boundary values, decision rules, or state transitions, use cases. For example, testing a discount condition may involve exercising the identified partitions for eligible and ineligible cart totals. Each measure uses its own coverage items and counting criterion, so coverage of selected conditions, scenarios, or partitions is calculated and interpreted separately.
+**Functional coverage** assesses the extent to which selected aspects of specified functional behavior have been addressed by testing. A team may measure coverage of identified functional test conditions or selected test scenarios. It may also use [Black-Box Testing Techniques](../../test_case_design/black_box_testing_techniques/) to identify more specific coverage items, such as equivalence partitions, boundary value coverage items, feasible decision rules, state transitions, or use case scenarios. The coverage results calculated using these techniques can be reported directly in Test Management. For example, equivalence partition coverage for discount eligibility can show whether tests have exercised both eligible and ineligible cart totals, even when the discount requirement already counts as exercised under a broader requirements criterion.
 
 ```mermaid
 flowchart LR
     A["Specified functional behavior"] --> B["Select coverage items and criterion"]
     B --> C["Functional test conditions"]
-    B --> D["Test scenarios, where useful"]
-    B --> E["Technique-specific items, such as partitions or decision rules"]
-    C --> F["Assess coverage using test evidence"]
+    B --> D["Selected test scenarios"]
+    B --> E["Technique-specific coverage items"]
+    C --> F["Assess using test evidence"]
     D --> F
     E --> F
-    F --> G["Report each selected coverage measure separately"]
+    F --> G["Report each selected measure"]
 ```
 
-The diagram illustrates two possible functional coverage measures. Test cases may be derived directly from test conditions or through scenarios when scenarios are useful. The dashed arrows identify possible coverage items, while the execution records provide evidence of which items have been exercised.
+The diagram shows possible choices of functional coverage items rather than mandatory stages of test design. Each selected measure retains its own scope and counting criterion. A team can therefore report several complementary measures for the same functionality without treating them as one percentage.
 
-**Code coverage** measures the proportion of specified code elements that have been exercised during execution. Different measures use different coverage items, such as executable statements for statement coverage or branches for branch coverage. These measures are examined in [White-Box Testing Techniques](../../test_case_design/white_box_testing_techniques/). A coverage tool can record which elements are executed while tests run, including tests designed using black-box techniques. Code coverage does not establish that all requirements or functional behavior have been tested, nor does it establish that the executed code is correct.
+**Code coverage** measures the proportion of specified code elements exercised during execution. Statement coverage counts executable statements, while branch coverage counts branches. These measures are examined in [White-Box Testing Techniques](../../test_case_design/white_box_testing_techniques/). A coverage tool can collect the measurements while tests run, including tests designed using black-box techniques. Code coverage provides evidence about executed code, but it does not establish that all requirements have been tested or that the executed code is correct.
 
 ```mermaid
 flowchart LR
@@ -80,139 +80,122 @@ flowchart LR
     C --> D["Code coverage report"]
     D --> E["Statement coverage"]
     D --> F["Branch coverage"]
-    E --> G["Executed executable statements compared with total executable statements"]
-    F --> H["Executed branches compared with total branches"]
 ```
 
-Statement coverage and branch coverage are separate measurements of the selected code scope. Each uses its own set of coverage items, so a percentage reported for one measure cannot be treated as the percentage for the other.
+To calculate a **coverage percentage**, the team identifies the applicable coverage items in scope, defines the counting criterion, and examines the evidence to determine how many distinct items meet it. Each item is counted once for that measure, even if several tests cover it. When the total number of applicable items is greater than zero, the team uses the following general formula.
 
-To calculate a coverage percentage, the team divides the number of distinct items meeting its criterion by the total number of applicable items in scope and multiplies by 100. Each item is counted once for that measure, even if several tests cover it. Teams can present the results in a **test coverage summary**, such as a table or dashboard included in a test progress report. The summary should make the scope, reporting point, specific measures, and counting criteria clear so that readers can interpret the figures.
+$$
+\text{Coverage (\%)} =
+\frac{\text{Number of items meeting the coverage criterion}}
+{\text{Total number of applicable items in scope}}
+\times 100
+$$
 
-!!! example "Test coverage summary for an online shop"
+The formulas associated with individual test design techniques apply this same calculation to their defined coverage items. For example, equivalence partition coverage uses exercised partitions as the numerator and identified partitions as the denominator. Test Management can collect these technique-specific results alongside requirements and code coverage in a **test coverage summary**. The summary identifies the scope, reporting point, measures, and counting criteria so that readers can interpret the results.
 
-    At a system testing milestone, an online shop team has **20 requirements** in scope and has separately identified **eight checkout scenarios**. Its coverage summary distinguishes the coverage area from the specific measure and counting criterion used.
+!!! example "Calculating and summarizing test coverage for an online shop"
 
-    | Coverage area | Specific measure | Counting criterion | Covered | Total | Coverage |
-    |---|---|---|---|---|---|
-    | Requirements coverage | Requirements addressed by test design | At least one designed test case addresses the requirement | 20 | 20 | 100% |
-    | Requirements coverage | Requirements exercised during execution | At least one associated test has exercised relevant specified behavior | 15 | 20 | 75% |
-    | Functional coverage | Selected checkout scenarios exercised | A test has exercised the defined scenario | 6 | 8 | 75% |
-    | Code coverage | Statement coverage | An executable statement in the selected code scope has been executed | Not measured | Not established | N/A |
+    At a system testing milestone, an online shop team has **20 requirements** in scope and has separately identified **eight checkout scenarios**. For a discount eligibility condition, it has also identified two equivalence partitions representing eligible and ineligible cart totals. The team assesses coverage using the test design and execution records for the current build.
 
-    All 20 requirements are addressed by designed test cases, but **five requirements** have not yet met the execution criterion. The team has also exercised six of its eight selected checkout scenarios, leaving **two scenarios** unexercised. Although both execution measures are 75 percent, they describe different sets of items. Neither figure means that 75 percent of all online shop functionality has been tested.
+    To calculate **requirements coverage by execution**, the team first defines its coverage items as the 20 requirements in scope. It counts a requirement as exercised when at least one associated test has exercised relevant specified behavior. Reviewing the execution records shows that 15 distinct requirements meet this criterion. The team therefore substitutes 15 as the number of covered items and 20 as the total number of applicable items.
 
-    A test associated with the payment requirement failed after exercising the relevant behavior. The requirement therefore counts toward execution coverage under the stated criterion, but the failure remains visible in the test results and requires investigation.
+    $$
+    \text{Requirements coverage by execution} =
+    \frac{15}{20} \times 100 = 75\%
+    $$
 
-    The team uses the summary to identify gaps, then checks the underlying records to determine which requirements and scenarios need attention. Statement coverage has not been measured, and its total number of coverage items has not been established. The team therefore reports no percentage rather than treating the missing measurement as zero coverage.
+    The result means that 75 percent of the requirements meet the selected execution criterion. The team identifies the remaining gap by subtracting 15 from 20, leaving **five requirements** that have not yet met it.
 
-Coverage figures should be supported by evidence showing which items met the defined criterion. Depending on the measure, this evidence may come from test design records, execution results, or a **code coverage report**. Teams use the underlying evidence to identify uncovered items and assess their significance.
+    The team applies the same general calculation to its other selected measures. For equivalence partition coverage, it uses the coverage items and criterion defined by Equivalence Partitioning rather than counting requirements or test cases. The following summary brings the results together without changing their definitions.
+
+    | Coverage area | Specific measure                        | Counting criterion                                                 | Calculation   | Result       |
+    |---------------|-----------------------------------------|--------------------------------------------------------------------|---------------|--------------|
+    | Requirements  | Requirements addressed by test design   | At least one designed test case addresses the requirement          | 20/20 × 100   | 100%         |
+    | Requirements  | Requirements exercised                  | At least one associated test exercises relevant specified behavior | 15/20 × 100   | 75%          |
+    | Functional    | Selected checkout scenarios exercised   | A test exercises the defined scenario                              | 6/8 × 100     | 75%          |
+    | Functional    | Discount equivalence partition coverage | A test exercises an identified partition                           | 1/2 × 100     | 50%          |
+    | Code          | Statement coverage                      | An executable statement in the selected code scope is executed     | Not available | Not measured |
+
+    The summary shows that all requirements are addressed by test design, while five requirements and two selected checkout scenarios remain unexercised under their respective criteria. The discount partition result identifies a more specific gap. A test has exercised the eligible cart total partition, but the ineligible partition remains unexercised. The discount requirement can therefore count as exercised while its equivalence partition coverage is only 50 percent.
+
+    A test associated with the payment requirement failed after exercising relevant behavior. The requirement contributes to execution coverage, but the failure remains visible in the test results and requires investigation. Statement coverage has not been measured, so the team cannot calculate a percentage and does not report zero coverage.
+
+    The team uses the summary to decide which gaps require attention before the next milestone. It does not average the reported percentages because they count different, potentially overlapping items. The summary is a consolidated view of coverage results rather than a single overall coverage percentage.
+
+Coverage figures should be supported by evidence showing which items met the defined criterion. Depending on the measure, this evidence may come from test design records, execution results, or a **code coverage report**. Teams use the underlying records to identify uncovered items, assess their significance, and compare achieved coverage with agreed objectives.
 
 Even **100 percent coverage** means only that every item in scope met the selected criterion. It does not establish that the software is correct or that testing is complete. Teams evaluate coverage alongside test results, product risks, and completion criteria when deciding whether further testing is needed or remaining risks can be accepted. The following section examines how **Requirements Traceability** supports coverage assessment.
 
 ## Requirements Traceability
 
-Test coverage shows how much of the system has been tested, but it does not clearly show the relationship between **requirements** and **test cases**. A system may appear to have good coverage, but it may still be unclear which specific requirements have been validated.
+**Requirements traceability** is the ability to follow the relationships between requirements and the work products associated with them, including test conditions, test cases, execution results, and defect reports. These relationships help a team determine how a requirement is being tested and find the evidence produced by that testing. Traceability also supports the coverage assessment introduced in the previous section by making the relevant evidence available for evaluation.
 
-To make this relationship explicit, a structured mapping approach is used.
+![Forward and backward requirements traceability diagram](./assets/images/requirements_traceability.png)
 
-A **traceability matrix** links **requirements** to **test cases** and provides a clear view of how testing aligns with defined requirements.
+Traceability works in both directions. **Forward traceability** allows a team to start with a requirement and find the test cases that address it, their execution results, and any associated defects. **Backward traceability** allows the team to start with a test case or result and identify the requirement it relates to. For example, when a checkout test fails, the team can use the links to find the affected requirement and assess the significance of the failure. A test without a requirement link is not necessarily unnecessary, since it may address another part of the test basis, such as an identified product risk.
 
-Each requirement is identified using a **unique identifier** and is connected to one or more **test cases**. This mapping makes it possible to see which requirements are **covered** and which are not.
+Teams can maintain these relationships in a **requirements traceability matrix** or through links in a test management tool. A matrix commonly identifies each requirement and its associated test cases. It may also include references to test conditions, test scenarios, execution records, and defect reports where these are maintained and useful for traceability. **Test Scenario IDs** can be included when separately identified scenarios form part of the test design, but they are not required when test cases are derived directly from requirements, test conditions, or other relevant parts of the test basis. One requirement may need several tests, and one test may address several requirements. The records should therefore preserve the actual relationships rather than impose a fixed sequence from requirement to scenario to test case.
 
-The matrix typically includes information such as **requirement identifiers**, **requirement descriptions**, related **test scenarios**, **test case identifiers** and the **status** of coverage or execution.
+To assess requirements coverage, the team starts with a requirement, follows its links to the associated tests, and checks the relevant test design or execution evidence. It then applies the chosen coverage criterion and records whether the requirement meets it. **Traceability provides the links to the evidence, while the coverage criterion determines how the requirement is counted.** The team must still evaluate what the evidence demonstrates about the specified behavior.
 
-By organizing this information in a structured way, the traceability matrix helps ensure that testing is **complete** and aligned with what needs to be validated.
+!!! example "Tracing a payment requirement to test evidence"
 
-Traceability can be viewed in different directions, depending on how requirements and test cases are connected.
+    An online shop has a requirement identified as **REQ-12** stating that an order must be confirmed only after payment approval. The team designs tests for approved and declined payments and maintains links to their execution records for **Build A**.
 
-![traceability_viewed-different_directions](./assets/images/traceability_viewed-different_directions.png)
+    | Requirement | Test case                                        | Execution record | Result | Linked defect |
+    |-------------|--------------------------------------------------|------------------|--------|---------------|
+    | REQ-01      | TC-31 Confirm order after payment approval       | RUN-01           | Passed | None          |
+    | REQ-02      | TC-32 Do not confirm order after payment decline | RUN-02           | Failed | DEF-8         |
 
-**Forward traceability** focuses on moving from requirements to test cases. It ensures that every requirement is linked to at least one test case, so nothing defined in the requirements is left untested.
+    Starting from REQ-12, the team finds both associated test cases and their execution records. RUN-31 shows that the order was confirmed after payment approval. RUN-32 shows that the order was incorrectly confirmed after payment decline, and the team linked the failure to DEF-8. Starting from DEF-8, the team can follow the relationships back through RUN-32 and TC-32 to REQ-12.
 
-**Backward traceability** works in the opposite direction. It connects test cases back to their original requirements, ensuring that every test has a clear purpose and is not created without a reason.
+    To assess requirements coverage by execution, the team checks whether at least one associated test exercised relevant specified behavior on Build A. REQ-12 meets that criterion and contributes one covered requirement to the calculation introduced in the previous section. The failed result does not remove it from that count, but it provides evidence that the specified behavior was not satisfied in the declined-payment test. The team therefore reports the coverage result and the defect separately.
 
-When both directions are used together, it forms **bidirectional traceability**. This provides full visibility between requirements and testing, making it possible to see both what is tested and why it is tested.
+Traceability is also useful when requirements change. Through **change impact analysis**, a team can follow the links from a changed requirement to test conditions and test cases that may need review, then identify relevant tests for execution. The links provide a starting point rather than a complete impact assessment, since a change may also affect shared components, related requirements, or behavior not represented in the existing records. Teams need to maintain traceability as requirements and tests evolve, and execution evidence should identify the relevant build or version so that an old result is not mistaken for current evidence.
 
-The traceability matrix also helps identify **gaps**. If a requirement has no linked test cases, it means it has not been tested. If a test case is not linked to any requirement, it may be unnecessary or incorrectly designed.
-
-In addition, traceability supports **change management**. When requirements change, the matrix helps identify which test cases are affected and need to be updated.
-
-For small projects, traceability can be maintained in spreadsheets. For larger efforts, teams use test management tools such as Jira, TestRail or Quality Center.
-
-The traceability matrix ensures that testing is connected to requirements in a clear and structured way, improving **coverage visibility** and supporting more **reliable quality evaluation**.
-
-To communicate this information effectively to stakeholders, it is necessary to present testing results in a clear and structured form.
+The value of traceability depends on the accuracy and completeness of the relationships maintained. Teams use these relationships to locate evidence, investigate gaps, and support testing decisions, while evaluating whether the linked tests adequately address the relevant behavior. The following section examines **Test Reporting** and how teams communicate significant results, gaps, and risks to stakeholders.
 
 ## Test Reporting
 
-Once testing activities are measured using metrics, the results must be communicated in a clear and structured way. Raw data alone is not enough. Stakeholders need to understand what the data means and how it reflects the current state of the system.
+**Test reporting** communicates testing progress, results, and remaining risks to stakeholders so that they can make informed decisions. It brings together evidence from test monitoring, metrics, coverage assessments, and defect records, then explains what that evidence means in relation to the test objectives and plan. A useful report does not simply present figures. It identifies significant deviations, explains their implications, and makes clear which issues or decisions need attention.
 
-Test reporting is the process of presenting testing results, progress and quality status to stakeholders. It transforms collected data and metrics into meaningful information that supports decision making.
+The content and level of detail depend on the audience and purpose of the report. Testers and developers may need individual execution results and defect references to investigate failures, while project managers and product owners may need a concise account of progress, outstanding product risks, and decisions affecting the schedule or scope. A management-level test report summarizes information across testing activities, while individual execution records provide detailed evidence for particular test runs. Teams can provide reports through written documents, dashboards, or test management tools, with links to supporting evidence where needed.
 
-![test_reporting](./assets/images/test_reporting.png)
+A **test progress report** communicates the state of testing while activities are in progress. It identifies the reporting period or milestone, the relevant build or version, and the testing scope. It summarizes progress against the plan, significant test results, coverage gaps, unresolved defects, and impediments. It also explains how these findings affect the remaining work and identifies planned actions or decisions needed from stakeholders. Reports may be produced at agreed intervals, at milestones, or when a significant issue requires attention.
 
-Test reports provide visibility into what has been tested, what defects have been identified and what risks remain. They help teams and stakeholders understand whether the system is ready for release or if further testing is required.
+!!! example "Reporting system testing progress for an online shop"
 
-Reporting is not only about listing numbers. It includes interpreting results and highlighting important information, such as critical defects, delays or areas of concern. This ensures that attention is focused on the most important issues.
+    At a system testing milestone for **Build A**, the test manager prepares a test progress report using the evidence collected in the preceding sections. The report summarizes the current position and highlights the payment testing issues that require attention.
 
-Test reporting also supports communication between different roles. Developers, testers, managers and product owners rely on reports to stay aligned and to make informed decisions about the project.
+    | Reporting area        | Summary                                                                                                |
+    |-----------------------|--------------------------------------------------------------------------------------------------------|
+    | Progress against plan | 70 of 100 planned test cases have been executed against a milestone target of 80                       |
+    | Execution results     | 65 passed, 5 failed, 10 are blocked, and 20 have not yet been run                                      |
+    | Requirements coverage | 15 of 20 requirements meet the defined execution coverage criterion                                    |
+    | Significant defect    | DEF-8 concerns an order being incorrectly confirmed after payment decline                              |
+    | Impediment            | 10 test cases are blocked, including payment tests affected by the unavailable payment test environment|
+    | Next actions          | Restore the environment, investigate DEF-8, and reassess the remaining payment tests and schedule      |
 
-Without clear reporting, testing results may be misunderstood or ignored. Important issues may not be communicated effectively, leading to incorrect assumptions about software quality.
+    The report shows that execution is ten test cases behind the milestone target. The 70 executed cases comprise 65 passed and 5 failed cases. The 10 blocked cases and 20 cases not yet run are excluded from that execution count, and each planned case is counted once according to its current status. The requirements coverage figure shows that 15 requirements meet the selected execution criterion, while the traceability records identify which requirements they are. DEF-8 remains significant because exercising the payment requirement does not establish that its behavior is correct. The team uses these findings to prioritize the environment problem and defect investigation, then reassesses the remaining work and schedule.
 
-Test reporting ensures that testing outcomes are visible, understandable and useful for decision making throughout the project.
+A **test completion report** summarizes testing at a defined completion point, such as the end of a test level or project. It describes the scope tested, significant results, deviations from the test plan and their reasons, and the extent to which test objectives and exit criteria were met. It identifies planned testing that was not completed, unresolved defects, and **residual risks** that remain after testing. It may also record lessons learned and recommendations for subsequent work. The report gives stakeholders a basis for deciding whether further testing is needed or whether the remaining risks can be accepted. A completion report can document unmet exit criteria and does not itself authorize a release.
 
-Reports can be presented in different forms depending on the level of detail required. During testing, teams often use **detailed test reports** (also called **test execution reports**) are produced daily or per test cycle. They include **test execution tables** showing case-by-case results, defect information and current progress. These support day-to-day team decisions. These reports help the team understand what is happening during testing and support day-to-day decisions.
-
-At a higher level, **test summary reports** are produced weekly or at milestone gates. They provide an overall view of total test cases, pass and fail rates, identified defects and overall quality status. Stakeholders use these to assess release readiness.
-
-By using both detailed and summary reports, teams can ensure that information is available for both operational decisions and high-level evaluation.
-
-To understand how testing is progressing over time and whether activities are on track, it is necessary to continuously follow the state of testing execution.
-
-## Test Progress Tracking
-
-While test reporting provides a summary of testing results, it is also necessary to continuously follow how testing is progressing over time. Testing is not a single event, but an ongoing process that evolves as execution continues.
-
-Test progress tracking focuses on observing the state of testing activities and understanding how much work has been completed and what remains.
-
-![test_progress_tracking](./assets/images/test_progress_tracking.png)
-
-Progress tracking includes monitoring the execution of test cases, identifying how many have been completed and evaluating the rate at which testing is moving forward. It also involves tracking defects, including how many have been found, fixed, and remain unresolved.
-
-Key metrics for progress tracking include, **test execution rate** test cases completed per day, **defect find rate** defects identified per day, **defect resolution rate** defects fixed per day, **schedule variance** planned vs. actual completion percentage.
-
-By tracking progress, teams can determine whether testing is on schedule and whether objectives are likely to be achieved within the planned timeframe. It helps identify delays, bottlenecks or areas where additional attention is required.
-
-If progress falls behind by more than 10% of the schedule, or if critical defects block more than 20% of test cases, escalation to the Test Lead or project manager is typically required.
-
-Progress tracking also supports better planning during execution. If testing is slower than expected or if defect resolution is delayed, adjustments can be made to keep testing aligned with project goals.
-
-Without progress tracking, it is difficult to understand the current state of testing or to predict whether testing will be completed on time. Teams may lose visibility into what has been done and what still needs to be addressed.
-
-Test progress tracking ensures that testing activities remain transparent and measurable throughout execution, allowing teams to make informed decisions as testing continues.
-
-Once testing activities are completed and progress has been fully evaluated, it is necessary to formally conclude the testing process.
+Both report types need accurate, current information and a clearly defined scope. Teams should distinguish execution progress, pass rates, coverage, and defect status because these measures answer different questions. They should also make limitations visible, such as unavailable coverage data or tests blocked by an environment problem, and provide references to supporting test results and defect reports. This gives stakeholders a clear account of the testing position and any outstanding issues. The following section examines **Test Closure** and how teams conclude testing activities, preserve testware, and hand over outstanding work.
 
 ## Test Closure
 
-Once testing activities are completed and progress has been evaluated, it is necessary to formally conclude the testing process. Testing does not end simply when execution stops. It must be reviewed and finalized in a structured way.
+**Test closure** brings testing activities to a conclusion at a defined point, such as the end of a test level, iteration, release, or project, or when testing is stopped. The team accounts for outstanding work, preserves useful testware and evidence, hands over matters requiring further attention, and identifies improvements for future testing. Closure does not establish that the software is free of defects or that all test objectives have been achieved. The **test completion report** communicates the outcome and remaining risks, while closure activities ensure that the testing work is concluded in an organized way.
 
-Test closure begins when **exit criteria** are met here is examples **all planned tests executed**, **coverage targets achieved** and **critical defects resolved** or **formally accepted**.
+As part of closure, the team confirms and records the final position against the agreed **exit criteria**, including any criteria that have not been met. It identifies unfinished tests, unresolved defects, and remaining product risks, then arranges for the appropriate people to follow up on them. The handover should make the current status, supporting evidence, responsibility, and any agreed next actions clear. Handing over a defect does not resolve it, and recording a risk does not mean that an authorized stakeholder has accepted it.
 
-Test closure is the process of completing all testing activities and evaluating the overall results of testing. It ensures that testing has been carried out according to the plan and that all objectives have been addressed.
+The team also preserves useful **testware**, including test cases, automated tests, test data definitions, and relevant execution evidence. Records should identify the applicable software build or version and retain links needed to understand the results. This allows future teams to find and reuse the material for regression testing, maintenance, or further development. Test environments, accounts, tools, and other resources are released or handed over as appropriate. Resources needed for continuing work or future testing may remain available.
 
-![test_closure](./assets/images/test_closure.png)
+Closure provides an opportunity to review what helped or hindered testing and identify practical improvements. The team records agreed improvement actions, including responsibility and intended follow-up where appropriate, so that lessons from the completed work can inform subsequent test planning. It also finalizes the test completion report to reflect the recorded completion position and any outstanding work or risks.
 
-During test closure, the results of testing are analyzed to understand what has been achieved. This includes reviewing executed test cases, identified defects and the current state of the system.
+!!! example "Concluding system testing for an online shop"
 
-Test closure provides an opportunity to assess the quality of the software and determine whether it is ready for release. Any remaining risks or unresolved issues are identified and communicated to stakeholders.
+    At the agreed completion point for system testing on **Build A**, the team records that payment defect **DEF-8** remains unresolved and that some planned payment testing has not been completed. It confirms the defect's current status and responsible owner, preserves the linked payment test cases and execution evidence, and hands over the unfinished testing with its required follow-up actions. The team also records an improvement action to address payment test environment availability in future test planning.
 
-In addition, test closure includes documenting the outcomes of testing. This may involve creating summary reports, capturing key metrics and recording lessons learned during the testing process.
+    The test completion report reflects the final position against the exit criteria, the outstanding defect, and the testing limitations. **Closing the system testing activity does not close DEF-8 or authorize the release.** Any decision to proceed with the remaining risk belongs to the stakeholders authorized to make that decision.
 
-Closure also includes handoff activities: transferring remaining known issues to support teams, archiving test assets for future reuse, and releasing test environments. Lessons learned are an important part of test closure. They help teams understand what worked well and what can be improved in future testing activities.
-
-The formal artifacts produced during closure include **test summary report** overall quality status and results, **test closure report** confirmation that exit criteria were met and handoffs completed and **lessons learned document** insights for future projects.
-
-Without proper closure, valuable information may be lost and it may be unclear whether testing was sufficient. There would be no clear conclusion about the quality of the system.
-
-Test closure ensures that testing is completed in a controlled and structured way, providing a final evaluation of software quality and supporting continuous improvement in future projects.
+Effective test management uses evidence about progress, coverage, results, and remaining risks to guide testing decisions throughout the work. [Test Management Level 4](../4_level/4_test_management.md) builds on these practices by examining how teams select and adapt their test approach, use risk to prioritize testing, estimate and allocate resources, and establish reporting, escalation, and coordination arrangements that support the testing objectives.

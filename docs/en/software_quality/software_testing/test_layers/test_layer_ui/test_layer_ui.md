@@ -2,156 +2,133 @@
 
 ## Table of Contents: Test Layer UI
 
-- [Goal of UI Testing](#goal-of-ui-testing)
 - [Preparing for UI Testing](#preparing-for-ui-testing)
-- [Prioritizing UI Checks](#prioritizing-ui-checks)
-- [Manual and Automated UI Testing](#manual-and-automated-ui-testing)
-- [Basic Functional Checks](#basic-functional-checks)
+- [Functional Checks Through the UI](#functional-checks-through-the-ui)
 - [Visual Verification](#visual-verification)
-- [Happy Path Testing](#happy-path-testing)
-- [Recording Test Results](#recording-test-results)
-- [Completing UI Testing](#completing-ui-testing)
+- [Testing User Flows](#testing-user-flows)
+- [Investigating and Recording UI Test Results](#investigating-and-recording-ui-test-results)
 
-Testing through the **user interface (UI)** involves interacting with an application as a user would and verifying whether its responses match the expected behavior. This includes performing actions, entering information, navigating between screens, and observing how the interface responds. To develop these skills, this module focuses on **manual UI testing**, particularly **basic functional checks**, **visual verification**, and **happy path testing**. These activities are primarily performed from a **black-box perspective**, relying on observable behavior rather than knowledge of the application's internal implementation.
-
-The module develops a practical approach to UI testing, covering how to prepare suitable test conditions, prioritize important user flows, verify functional and visual results, and record testing outcomes. Although UI interactions may also reveal issues involving **usability**, **accessibility**, or **compatibility**, detailed evaluation of these areas is outside the module's scope. The first step is to understand what UI testing aims to verify and how expected behavior can be evaluated through the interface.
-
-## Goal of UI Testing
-
-The goal of UI testing is to verify that users can interact with the application and receive the expected results through the interface.
-
-This includes checking whether controls respond correctly, navigation leads to the expected location, entered information is handled correctly and changes in application state are represented appropriately in the interface.
-
-![Goal of UI testing](./assets/images/ui_testing_goal.png)
-
-For example, consider an online store with an **Add to Cart** button. When a user selects a product and clicks the button, the expected behavior may be that the product is added to the cart and the cart counter increases by one. The tester verifies the behavior that can be observed through the interface rather than investigating how the API or database processes the operation.
-
-UI testing therefore answers a basic question: **does the application behave as expected when a user interacts with it?**
-
-To answer that question reliably, the tester first needs a known source of expected behavior, suitable test data and a controlled starting state.
+This chapter develops practical skills for testing application behavior through the **user interface (UI)**. It focuses on preparing suitable starting conditions, performing functional and visual checks, and following user flows while comparing observed behavior with expected results. The examples use manual interaction with an online shop to demonstrate what to check, what evidence to collect, and how to recognize when a result requires further investigation. The same testing objectives may also be supported by automated UI checks.
 
 ## Preparing for UI Testing
 
-UI testing should begin from a known starting point. The tester needs access to the application, suitable test data, an appropriate environment and enough information to determine what the application is expected to do.
+Before performing a UI check, a tester establishes the conditions needed to perform the check and interpret its result. The same action can produce different behavior depending on the application version, browser, user account, available data, or state left by an earlier interaction. Preparing a known starting point helps the tester compare observed behavior with the expected result and repeat the check when necessary.
 
-The information used to determine expected behavior is called the **test basis**. A test basis may include requirements, user stories, acceptance criteria, design specifications or other agreed documentation that describes the intended behavior of the application.
+The tester first identifies what is being tested and the **expected behavior**. This may be defined in a requirement, acceptance criterion, approved design, or another relevant part of the test basis. For example, an online shop requirement might state that a customer cannot proceed to checkout with an empty cart. The tester uses that requirement to determine the starting conditions and expected result rather than assuming that the application's current behavior is correct. If the expected behavior is unclear or conflicting, the tester seeks clarification before drawing a conclusion.
 
-For example, an acceptance criterion may state that after a user adds a product to the cart, the cart counter must increase by one. This gives the tester a specific expected result to compare with the actual behavior.
+The tester then confirms that the application is available in the intended **test environment** and that the correct build or version is being tested. UI testing also requires attention to the supported browser, operating system, and device or viewport size where these are relevant to the check. A desktop layout check, for example, needs an appropriate viewport, while a check of behavior in a particular supported browser needs that browser and version. Where the check depends on another service or prepared application state, the tester also confirms that the dependency is available or records any limitation that prevents the intended behavior from being evaluated. The tester records the environment details needed to interpret or reproduce the result.
 
-The tester should also prepare the required **test data**. Testing a shopping cart may require an available product, while testing an authenticated page requires a valid user account. Test data should be known and reusable so that the same check can be repeated under the same conditions.
+The **starting state** includes both the application's state and the browser session. For an online shop, this may involve opening the correct page, signing in with a suitable test account, and confirming whether the cart should be empty or contain products. Cookies, local storage, and an existing session can affect what the UI displays or which actions are available. The tester therefore establishes the session state required by the check. This does not mean clearing browser data before every test, since some checks specifically require a returning user or an existing session.
 
-When a test changes application data, the tester should know how to restore the required starting state. This may involve removing an item from a cart, signing out of an account, resetting a user preference or recreating test data before repeating the check.
+Suitable **test data** must also be available. The tester may need a product with a known price and stock status, an account with particular permissions, or an order in a specified state. The data should support the intended check without introducing unrelated uncertainty. Where a test changes shared data, the tester considers how to restore or prepare it for subsequent checks. Approved test accounts and data should be used instead of real customer information.
 
-Browser state can also influence UI behavior. Cookies, local storage, session storage and cached information may cause the application to behave differently between test runs. If a scenario requires a logged-out user, for example, an existing authenticated session should not remain active from earlier testing.
+!!! example "Preparing to test checkout with an empty cart"
 
-A prepared and repeatable starting state makes the result easier to understand. Once that state is established, the tester can decide which UI checks should be performed first.
+    A tester is preparing to check a requirement stating that a customer cannot proceed to checkout with an empty cart. The tester opens **Build A** of the online shop in the designated test environment using a supported desktop browser. The tester uses an approved test account that is otherwise eligible to proceed to checkout, opens the cart page, and establishes the required empty-cart state.
 
-## Prioritizing UI Checks
+    The expected result is that the customer cannot proceed to checkout while the cart is empty. The tester checks the relevant acceptance criteria or approved design for any additional expectations about the checkout control or message, rather than assuming how the restriction must be presented. The tester records the build, browser, account state, and cart state needed to repeat the check.
 
-When testing a user interface, the tester may have many features and user flows to check. It is not always practical to test everything with the same priority, so testing should begin with the parts of the application that are most important to users.
+    If the cart unexpectedly contains a product during preparation, the tester does not treat that observation as a failure of the empty-cart checkout requirement. The tester establishes the required starting state and, if the unexpected cart contents indicate a separate problem, records the observation for investigation.
 
-A useful starting point is to identify the **main user flows**. These are common actions that users need to complete successfully when using the application.
+Once the expected behavior, environment, starting state, and test data are established, the tester can perform the intended interaction and compare the observed result with the expectation. The following section examines **Functional Checks Through the UI** and how testers verify application behavior using visible controls and responses.
 
-For example, in an online store, important flows may include signing in, finding a product, adding it to the cart and completing a purchase. These flows should normally be checked before less important or rarely used interface features.
+## Functional Checks Through the UI
 
-Priority can also be influenced by recently changed functionality, areas where problems have been found before, and features that affect many users.
+**Functional checks through the UI** verify whether the application behaves as specified when a user interacts with its controls, pages, and forms. After establishing the required starting conditions, the tester performs an action and compares the observed result with the expected behavior. The focus is on what the application does, such as adding the selected product to a cart, rather than how the interface looks.
 
-At this point, the goal is simply to understand that UI checks should be performed in a meaningful order rather than selecting features randomly. More detailed methods for determining testing priorities and evaluating risk are covered separately in **Test Management Level 4**.
+To prepare functional checks, the tester identifies the behavior to examine, selects suitable test conditions and data, and determines the expected results from the test basis. Testers commonly use [black-box test techniques](../../test_case_design/black_box_testing_techniques/black_box_testing_techniques.md) to design these checks and may use scenarios from use cases to examine how users achieve their goals. The selected checks can be documented as **test cases** with defined starting conditions, interactions, and expected results. Where a less detailed guide is appropriate, testers may use [checklist-based testing](../../test_case_design/experience_based_testing_techniques/experience_based_testing_techniques.md#checklist-based-testing) to identify recurring checks. Checks may be performed independently or combined into a broader scenario. An **end-to-end test** follows a application process across the relevant integrated parts of the application, while an individual UI check may examine only one behavior.
 
-Once the important UI flows have been identified, the tester can begin checking them through direct interaction with the application.
+When performing the checks, the tester verifies that **controls and navigation** produce their intended results in the relevant application states. Buttons, links, checkboxes, and quantity selectors should perform the specified actions, and navigation should open the expected page or view while preserving any required state. The tester examines the resulting **visible state changes**, such as updated cart contents, quantities, subtotals, or available actions, rather than treating a response from the control as proof of success. For example, a removal confirmation does not establish that a product was removed if it is still listed in the cart. Where the specification requires a change to persist after navigation or a page refresh, the tester checks that behavior as well.
 
-## Manual and Automated UI Testing
+**Forms and validation** require checks of both accepted and rejected input. The tester enters or submits selected values and observes whether the application applies the specified rules. The expected response comes from the test basis rather than an assumption about how the interface should reject a value. This may include checking that a required validation message appears with the specified content.
 
-UI testing can be performed **manually or through automation**. Both approaches interact with the same UI layer and verify observable behavior, but they differ in how actions are executed and results are evaluated.
+!!! example "Applying black-box test techniques to cart quantity checks"
 
-In **manual UI testing**, a human tester interacts directly with the application by clicking controls, entering information, submitting forms and navigating between pages. The tester observes the application's behavior and compares the actual result with the expected behavior defined by the test basis.
+    The online shop specifies that an available product costs **€20**, its initial cart quantity is **1**, and permitted quantities are whole numbers from **1 to 5**. The product subtotal must equal the unit price multiplied by the accepted quantity. The tester prepares **Build A** with the product in the cart and selects functional checks for the quantity rule.
 
-In **automated UI testing**, a test script performs predefined UI actions and automatically verifies whether the expected result occurs. This is useful when the same checks need to be repeated frequently and consistently.
+    Using **equivalence partitioning**, the tester identifies three partitions for whole-number quantities. Values below 1 are invalid, values from 1 to 5 are valid, and values above 5 are invalid. The tester selects quantity 3 from the valid partition, applies the update through the UI, and checks that the cart displays quantity 3 and a subtotal of €60.
 
-![Manual and automated UI testing](./assets/images/ui_testing_execution_approaches.png)
+    Using **boundary value analysis**, the tester selects 0 and 1 around the lower boundary and 5 and 6 around the upper boundary. The cart should accept quantity 1 with a subtotal of €20 and quantity 5 with a subtotal of €100. It should not apply quantities 0 or 6. The tester checks any required validation response against the relevant acceptance criteria.
 
-Manual and automated testing are therefore different **execution approaches**, not different test layers. Both can be used to verify behavior through the UI.
+    The tester establishes a suitable cart state for each check, compares the observed behavior with the expected result, and records the outcome. The expected subtotals are calculated from the specified unit price and accepted quantity, not copied from the UI. These checks address the whole-number quantity range but do not cover every invalid input type. Additional checks may be needed for decimal or non-numeric values, as well as other cart behavior such as product removal and the restriction on proceeding to checkout with an empty cart.
 
-This module focuses primarily on **manual execution** so that the tester first understands what actions to perform, what behavior to observe and what needs to be verified. Understanding what to verify manually provides a foundation for designing effective automated checks. Creating and maintaining automated UI tests requires additional tools and techniques and is covered separately.
-
-During manual testing, the tester should pay attention to the actual result after important actions rather than assuming that a successful-looking screen means the check passed. This can create **confirmation bias**, where the tester expects the application to work and overlooks unexpected behavior. Browser developer tools may also provide useful information through browser storage, network activity or JavaScript errors in the browser console. Direct testing of requests, responses and status codes belongs to **Test Layer API**.
-
-With an understanding of how UI tests can be executed, the next step is to examine whether individual UI features perform their intended functions.
-
-## Basic Functional Checks
-
-Basic functional checks verify whether individual UI features perform their intended functions. This is **functional testing performed through the UI layer**: the tester performs an action through the interface and compares the observed result with the expected behavior. The tester performs these checks from a **black-box perspective**, without needing to know the underlying implementation.
-
-For example, if the test basis states that selecting **Add to Cart** should add one product to the cart, the tester can perform the action and verify that the cart counter changes from `0` to `1`.
-
-![Basic functional UI check](./assets/images/ui_functional_check.png)
-
-The same principle applies to navigation, forms, buttons, search controls, filters and other interactive features. The tester performs an intended action and verifies that the application produces the expected visible result.
-
-Some UI behavior depends on browser or application state. If login information is expected to persist, the tester can log in, refresh the page and verify that the authenticated state remains. If a preference is expected to persist, the tester can change it, reload the application and verify that the setting remains applied. The relevant state can then be reset and the behavior checked again from the original condition.
-
-Functional correctness is only one part of the user experience. A feature may perform the correct action while presenting its result incorrectly or unclearly. This leads to visual verification.
+Functional checks provide evidence about application behavior under the tested conditions. The following section examines **Visual Verification**, which focuses on how the interface presents information and controls. For example, a validation message may contain the correct text but still overlap the quantity control.
 
 ## Visual Verification
 
-Visual verification checks whether information and interface elements are presented correctly to the user. The tester observes the rendered interface and compares it with the expected design and presentation. It is important to distinguish **functional behavior** from **visual presentation**.
+**Visual verification** checks whether the user interface presents information and controls as expected. The tester compares the displayed interface with the relevant acceptance criteria, approved design, or other agreed presentation requirements. This includes checking layout, readability, and the appearance of the interface in different application states. An interface can behave correctly while presenting information poorly, just as an interface can look correct while its controls do not perform their intended actions.
 
-If a requirement states that a validation message must appear after a particular action, checking that the message **appears** is a functional check. Checking that the same message is readable, positioned correctly, uses the expected styling and does not overlap other content is visual verification.
+The tester checks the **layout** of the page or view, including the arrangement of headings, content, controls, and messages. Relevant observations include elements that overlap, text that is cut off, unexpected spacing, or controls that are obscured by other content. The tester uses the viewport, application state, and content required by the check, since the available space and displayed information can affect the layout. Relevant content variations, such as a long product name or a larger subtotal, may reveal clipping or overlap that is not visible with shorter values. The tester assesses differences against the applicable requirements rather than personal preferences.
 
-![Visual verification in UI testing](./assets/images/ui_visual_verification.png)
+**Readability** concerns whether users can read and distinguish the information presented. During a basic visual check, the tester looks for illegible or clipped text, text presentation that differs from specified sizes or styles, insufficient visual distinction between text and its background, or labels whose association with controls is unclear. These observations can identify issues for investigation, but they do not establish that the interface meets accessibility requirements. Detailed accessibility testing uses defined criteria and appropriate evaluation methods. Similarly, observing the layout in one supported browser and viewport does not establish compatibility across other browsers, devices, or screen sizes.
 
-Visual checks may include verifying that text is readable, required elements are visible, controls are positioned correctly, content is not unexpectedly clipped or overlapping and changes in state are clearly presented.
+Visual verification also covers **dynamic updates** that occur after an interaction. A cart may change its layout when a product is added, a quantity is updated, or a validation message appears. Once an update has completed, the tester examines the intended resulting state and checks whether the updated content remains readable and surrounding elements are displayed as specified. Loading and error states are also examined when they are part of the selected scope. Checking that a subtotal has the correct value is a functional check, while checking that the updated subtotal is fully visible and does not overlap another element is a visual check. Both checks may be performed during the same interaction.
 
-The tester should also pay attention to dynamic updates, especially in applications where content changes without a full page reload. Elements may appear or change after an action, so the tester should wait for the interface to reach its expected state before evaluating the visual result.
+!!! example "Using a checklist to visually verify an online shop cart"
 
-For example, after adding a product to a shopping cart, functional testing verifies that the cart state changes correctly. Visual verification checks that the updated cart counter is visible, readable and displayed in the expected location.
+    A tester prepares **Build A** in the designated desktop browser and viewport. The tester uses the approved cart design and relevant acceptance criteria to determine the expected presentation, then applies the following checklist to the selected cart states.
 
-Visual verification can also reveal issues related to other **non-functional quality characteristics** of the UI. The tester may notice usability problems when information or controls are difficult to understand or interact with, accessibility problems when content or controls are difficult for some users to perceive or operate, and compatibility problems when the interface appears or behaves differently across supported browsers, devices, operating systems or screen sizes.
+    | Description                                                                                                                          | Status     | Notes |
+    |------------------------------------------------------------------------------------------------------------------------------------- |------------|-------|
+    | Verify that the product details, quantity control, subtotal, and removal control are arranged according to the approved design.      | Not Tested |       |
+    | Check that the selected product name and price are fully visible and do not obscure adjacent content.                                | Not Tested |       |
+    | Verify that the updated subtotal remains fully visible and the surrounding layout is presented as specified after a quantity update. | Not Tested |       |
+    | Check that the validation message is readable, appears in the specified location, and does not overlap other content.                | Not Tested |       |
+    | Verify that the empty-cart content and remaining controls are presented according to the approved design.                            | Not Tested |       |
 
-These observations can indicate that further testing is needed. During basic UI testing, the tester may identify obvious issues related to **usability**, **accessibility** or **compatibility**, but a complete evaluation of these areas requires additional techniques, environments and tools.
+    The tester uses the checklist to guide visual verification against the approved design and relevant acceptance criteria, recording each outcome in the **Status** column and relevant observations or evidence references in **Notes**. For example, if the validation message overlaps the quantity control, the tester records the discrepancy and includes the affected cart state, browser, viewport, and a screenshot reference. This finding concerns the message's presentation and does not, by itself, establish that the quantity validation rule has failed.
 
-Visual verification therefore complements functional testing by checking not only that the expected behavior occurs, but that its result is presented appropriately to the user and does not introduce obvious interface quality problems.
+Visual verification provides evidence about the presentation of the interface in the states and environments examined. It does not replace functional, accessibility, or compatibility testing. The following section examines **Testing User Flows** and how testers follow related interactions to evaluate behavior across a user journey.
 
-Once individual functionality and its visual presentation have been checked, the tester can combine these observations into a complete successful user flow.
+## Testing User Flows
 
-## Happy Path Testing
+A **user flow** is a sequence of related interactions through which a user attempts to achieve a goal. Testing a user flow extends functional checking across connected steps to evaluate whether the application supports that goal and carries the required state from one step to the next. The **happy path** is the expected route when the required conditions are satisfied and the user provides valid input. To test it, the tester identifies the starting conditions, the interactions, and a specific expected outcome. For example, a customer may add a product to the cart, change its quantity, and proceed to checkout. The goal is not simply to open the checkout review, but to reach it with the selected product and accepted quantity retained.
 
-**Happy path testing** verifies a successful user flow when valid inputs are provided and actions are performed in their intended sequence.
+The tester uses **checkpoints** at important points in the flow to compare the observed state with the expected state and identify where behavior first differs from the expectation. Because the steps are **dependent**, a discrepancy at one checkpoint may prevent later checkpoints from being evaluated meaningfully. If adding a product fails, continuing with an empty cart does not test the intended checkout flow. The tester records the discrepancy and determines which later checks remain meaningful. Preparing the required state separately may allow an individual functional check to continue, but it does not demonstrate that the original flow succeeded.
 
-Instead of checking only one UI control at a time, the tester follows a normal user scenario and verifies important results throughout the flow. For example, a shopping flow may involve opening a product page, selecting a product, adding it to the cart, opening the cart and confirming that the selected product appears correctly.
+!!! example "Following the happy path from cart to checkout"
 
-A happy path should contain clear **checkpoints** rather than relying only on the final result. A checkpoint is a point within the flow where an important result is verified before continuing. This helps confirm that each significant part of the flow behaves correctly and makes it easier to identify where a failure occurs.
+    A tester prepares **Build A** of the online shop with an empty cart, an available product priced at **€20**, and an approved account that is eligible to proceed to checkout. The goal is to reach the checkout review with the selected product, accepted quantity, and product subtotal retained. The diagram shows the expected states at three checkpoints and the possible outcomes at the final checkpoint.
 
-If a critical checkpoint fails and the remaining steps depend on it, the current flow should stop. If later behavior can be checked independently, the required starting state can be restored and that behavior can be evaluated separately.
+    ```mermaid
+    flowchart LR
+        A["Starting state<br/>Empty cart, eligible account"]
+        B["Add €20 product and open cart"]
+        C["Checkpoint 1<br/>Product, quantity 1, subtotal €20"]
+        D["Change quantity to 3"]
+        E["Checkpoint 2<br/>Quantity 3, subtotal €60"]
+        F["Proceed to checkout review"]
+        G{"Checkpoint 3<br/>Same product, quantity 3<br/>and subtotal €60 retained?"}
+        H["Selected flow goal met"]
+        I["Record discrepancy at<br/>checkout checkpoint"]
 
-In modern development practices, many basic happy path scenarios may already be verified earlier through developer testing and automated checks. Testers should consider this existing coverage rather than unnecessarily repeating the same checks at every layer. UI testing remains valuable for verifying important user journeys, observable behavior and interactions that need confirmation through the interface.
+        A --> B --> C --> D --> E --> F --> G
+        G -->|Yes| H
+        G -->|No| I
+    ```
 
-This module uses happy path UI testing as a foundation for learning how to follow a user flow and verify expected behavior. More detailed scenario selection, negative testing and test design techniques are introduced separately in **Test Case Design Level 2 and 3**.
+    The tester follows the flow, comparing the visible state with the expected result at each checkpoint. If the cart accepts quantity 3 but the checkout review displays quantity 1, the tester records the discrepancy at the checkout checkpoint. Opening the review page alone does not satisfy the goal because the accepted quantity was not retained. The flow ends at checkout review and does not include placing or paying for an order.
 
-The results of the UI checks should be recorded so that the completed testing and any findings remain visible.
+A successful happy path provides evidence for the particular route, data, and conditions tested, but it does not cover every relevant behavior. Testers select additional flows and checks according to the requirements and risks, including situations involving invalid input, a customer changing an earlier choice, an unavailable product, or a service failure. The following section examines **Investigating and Recording UI Test Results** and how testers investigate unexpected observations and record supporting evidence.
 
-## Recording Test Results
+## Investigating and Recording UI Test Results
 
-During UI testing, the tester should keep track of what was checked and what was observed. For each check, the recorded result should show whether the observed behavior matched the expected behavior defined by the test basis.
+When a UI check produces an unexpected result, the tester first establishes **what was observed** and how it differs from the expected behavior. A useful record describes the action performed, the relevant starting state, and the application's visible response. The tester also identifies the requirement, acceptance criterion, or other test basis that supports the expected result.
 
-If the observed result is unclear or the test basis is ambiguous, the tester should record the uncertainty and seek clarification rather than guessing whether the check passed or failed.
+The tester performs a proportionate **initial investigation** to clarify the observation. This may involve confirming the intended build, checking the account and test data, or repeating the interaction from the required starting state. If the check is repeated, the tester retains the original result and records the outcome of the new attempt separately, even if it succeeds. If the expected behavior is unclear, the tester seeks clarification. If an unavailable environment or unmet starting condition prevents the intended check, the tester records that limitation rather than drawing a conclusion about behavior that could not be evaluated.
 
-The exact way tests and results are documented depends on the approach used by the project. Techniques for designing and organizing tests, including **experience-based approaches** such as **checklist-based testing**, are covered separately in **Test Case Design Level 1**.
+The result record includes the **context needed to interpret or reproduce the check**. Relevant details may include the application build, test environment, browser and version, operating system, viewport, account state, and test data. The tester records the steps or references the test case or flow that was followed, then distinguishes the expected result from the actual result. Details should be selected for their relevance. A viewport size may be essential for reproducing an overlap, while the accepted cart quantity may be more important when investigating a checkout discrepancy.
 
-When observed behavior does not match the expected behavior, further investigation or defect reporting may be required. The process for documenting, communicating, tracking and retesting defects is covered separately in **Test Management Level 1**.
+**Evidence** supports the written observation rather than replacing it. A screenshot can show a clipped label or an incorrect value, while a short recording may be more useful for a problem that occurs during a sequence of interactions. Where appropriate, browser developer tools can provide additional diagnostic evidence, such as a console error or a network request associated with the interaction, but the tester distinguishes these observations from a confirmed explanation of the failure. The tester captures evidence before changing the affected state where practical and includes enough context to make it understandable. Evidence should not expose passwords, payment details, or other sensitive information. When the observation warrants a defect report, the tester links the test result and supporting evidence to that report.
 
-Recording results makes it possible to see which UI checks have been completed, which have failed and which still require attention. Once the planned checks have been performed, the tester can determine whether the intended UI testing has been completed.
+!!! example "Recording a quantity discrepancy at checkout"
 
-## Completing UI Testing
+    A tester follows the cart-to-checkout flow in **Build A** using the designated desktop browser. The cart accepts quantity 3 for the €20 test product and displays a product subtotal of €60. When the tester proceeds to the checkout review, the same product is displayed with quantity 1.
 
-UI testing is complete for the planned scope when the selected user flows have been executed and their important functional and visual results have been checked.
+    The tester records the expected result that checkout retains the accepted quantity 3 and the actual result that checkout displays quantity 1. The record identifies Build A, the test environment, the browser and version used, the approved account state, the test product, and the steps leading to the discrepancy. The tester captures the cart and checkout states as evidence. If the flow is repeated from the required starting state, the tester records the new execution outcome separately and links it to the original observation where appropriate.
 
-For example, if the planned scope includes signing in, finding a product and adding it to the cart, completing UI testing means that these flows have been performed and their expected results have been verified. A failure in one of these flows does not mean that testing was not performed; it means that testing identified a problem that must be recorded and handled appropriately.
+    The checkout checkpoint has failed because its observed result differs from the specified expectation. The tester reports the discrepancy without claiming that the checkout page, a service, or stored cart data caused it. If the incorrect quantity prevents a later check from being evaluated meaningfully, the tester records that limitation separately.
 
-Completing the planned scope does not mean that every possible UI behavior has been tested. This module concentrates on the selected **happy path flows** and the functional and visual checks performed through them. Other scenarios may require additional testing outside this scope.
+A **UI failure** shows that the behavior observed through the interface differs from the expected result, but it does not establish the underlying cause. Recording the observation and its supporting evidence gives the team a reliable starting point for further investigation.
 
-At this point, the tester has learned how to prepare for UI testing, select important flows, interact with the interface, verify functional and visual behavior, follow successful user journeys and record the results.
-
-The UI layer is used as the starting point in this course because it provides a direct and accessible way to learn the basic testing process through observable application behavior. This does not mean that testing must begin with the UI in practice. The appropriate starting point depends on the system, testing objective and available access.
-
-With this foundation established, the course continues with **Test Layer API**, where the same testing mindset is applied at a different layer of the application.
+The next topic, [Test Layer API](../test_layer_api/test_layer_api.md), explores how testers can examine application behavior through requests and responses without using the UI. Where the online shop exposes the relevant operations through an API, a tester could examine whether the quantity update is accepted and what quantity is returned for checkout. This provides another point of observation, while the UI check remains necessary to establish what the customer sees.
