@@ -7,7 +7,6 @@
 - [Defect Severity and Priority](#defect-severity-and-priority)
 - [Defect Reporting](#defect-reporting)
 - [Defect Triage](#defect-triage)
-- [Defect Resolution and Verification](#defect-resolution-and-verification)
 
 Testing activities may reveal unexpected application behavior, inconsistencies with specified requirements, and other problems that require investigation. Identifying these problems alone does not ensure that they will be appropriately addressed, as the information obtained through testing must be communicated, evaluated, and used to determine further action. **Defect management** provides a structured approach to handling reported problems throughout software development and testing, supporting their documentation, classification, prioritization, investigation, resolution, and verification. It also helps establish clear responsibilities, maintain visibility into unresolved problems, and support informed decisions about corrective actions and remaining product risks. We begin by examining the purpose of defect management and its relationship with software testing.
 

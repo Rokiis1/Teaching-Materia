@@ -2,58 +2,100 @@
 
 ## Table of Contents: Static Analysis
 
-- [What is Static Analysis](#what-is-static-analysis)
-- [Objectives of Static Analysis](#objectives-of-static-analysis)
+- [Static Analysis in Software Testing](#static-analysis-in-software-testing)
 - [Types of Static Analysis](#types-of-static-analysis)
 - [Static Analysis Tools](#static-analysis-tools)
+- [Static Analysis Findings and Reporting](#static-analysis-findings-and-reporting)
 - [Benefits of Static Analysis](#benefits-of-static-analysis)
 - [Limitations of Static Analysis](#limitations-of-static-analysis)
 
-Static testing includes not only human-based reviews but also automated techniques used to evaluate work products.
+As discussed in the preceding chapter, reviews allow participants to evaluate work products through human examination, contextual understanding, and professional judgment. However, certain characteristics of source code, models, and other work products can also be evaluated systematically using tools without executing the software. This complementary form of static testing, known as **static analysis**, supports the early identification of potential defects, violations of established rules, and other quality concerns. Its application throughout the software development lifecycle can provide valuable feedback to developers and testers, support improvements to work product quality, and reduce the risk of defects affecting subsequent development and testing activities. To understand how these contributions are achieved, we begin by examining the fundamental principles of static analysis and its role in software testing.
 
-One of the key automated approaches is **static analysis**.
+## Static Analysis in Software Testing
 
-Unlike reviews, which rely on human interpretation, static analysis uses tools to systematically examine artifacts and detect issues early in the development process.
+As established in the preceding chapter on [Reviews](./reviews.md), software quality can be evaluated without executing the software through the examination of work products produced throughout the software development lifecycle. While reviews primarily rely on human examination, contextual understanding, and professional judgment, certain properties of work products can also be evaluated systematically using specialized analysis tools. **Static analysis** is a form of static testing in which the content, structure, properties, and relationships of work products are examined without executing the software under evaluation. It is typically performed using tools that analyze work products against applicable rules, constraints, standards, or other formally defined properties to identify potential defects and evaluate relevant quality characteristics.
 
-This approach helps improve code quality, reduce defects, and support more efficient development.
+Although static analysis is commonly associated with source code, its application is not limited to executable software. Work products examined through static analysis generally need to contain a structure or formally defined properties against which they can be evaluated. Such work products may include source code, models, configuration files, interface specifications, and documents containing formally structured information **(ISTQB, 2024, Section 3.1.1)**. The properties examined depend on the nature of the work product, the objectives of the evaluation, and the capabilities of the applied analysis techniques and tools. For example, source code may be examined to identify incorrect syntax, unreachable statements, potentially uninitialized variables, and insecure implementation patterns, while structured models may be examined to identify inconsistent relationships, invalid transitions, or violations of established modeling constraints. The following table illustrates different work products that may be examined through static analysis and examples of the potential findings associated with their evaluation.
 
-To understand how static analysis works and what it provides, we begin with its fundamental concept.
+| Work product              | Examples of potential static analysis findings                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Source code               | Syntax errors, unreachable code, unused variables, potentially unsafe operations, and coding standard violations.               |
+| Application design models | Invalid relationships, inconsistent model elements, and violations of formally defined design constraints.                      |
+| State transition models   | Unreachable states, invalid transitions, and inconsistencies with defined transition rules.                                     |
+| Database definitions      | Invalid schema definitions, inconsistent constraints, and violations of established database design rules.                      |
+| API specifications        | Invalid specification structures, unresolved references, missing required properties, and inconsistencies with defined schemas. |
+| Configuration files       | Invalid syntax, unsupported configuration properties, missing required settings, and potentially insecure configurations.       |
+| Automated test scripts    | Unused variables, unreachable statements, duplicated logic, and violations of established coding standards.                     |
+| Structured documentation  | Broken references, invalid markup, spelling errors, and violations of defined documentation rules.                              |
 
-## What is Static Analysis
+The applicability of static analysis to these work products depends on whether their relevant properties can be represented and examined through the selected analysis techniques. For example, a tool may determine whether an API specification conforms to a formally defined schema, but it may not be able to determine whether the specified interface adequately supports the intended business process. Such evaluation may require human examination and contextual understanding through reviews. Static analysis and reviews can therefore address complementary aspects of the same work product, with each approach contributing information according to its examination capabilities.
 
-Static analysis is a technique used to evaluate source code or other work products without executing the software. Instead of running the system, it examines the structure, syntax, and rules defined within the code to identify potential issues.
+To perform such evaluation, static analysis tools interpret the content of work products and, depending on the applied technique, may construct internal representations of their structure and relationships. In the context of source code, these representations may describe relationships between statements, variables, functions, components, and possible execution paths. The tool evaluates the represented information against applicable rules or analysis criteria, which may originate from programming language specifications, coding standards, security guidelines, organizational policies, formally defined constraints, or other relevant sources. Some criteria allow tools to identify direct violations of established rules, while others help identify patterns or conditions that may indicate potential problems and require further examination. The following diagram illustrates the general principle of tool-supported static analysis and the subsequent evaluation of its findings.
 
-This analysis is typically performed using automated tools that scan the codebase and detect problems such as coding standard violations, potential defects, and security vulnerabilities. Because it does not require execution, static analysis can be applied early in the development process.
+```mermaid
+flowchart LR
+    A["Work product"] --> B["Static analysis tool"]
+    C["Analysis rules and criteria"] --> B
+    B --> D["Examination of content, structure and relationships"]
+    D --> E["Static analysis findings"]
+    E --> F["Evaluation of findings"]
+    F --> G["Corrective actions or other handling decisions"]
+```
 
-It focuses on identifying issues that can be detected through inspection of the code itself, such as unused variables, incorrect syntax, risky patterns, and potential logical errors.
+Unlike dynamic testing, which evaluates software through execution under specified conditions, static analysis examines the work product itself and reasons about its properties without observing its actual runtime behavior. This distinction influences both the types of problems that can be identified and the evidence available to support their evaluation. For example, static analysis may identify that a particular statement cannot be reached because of the preceding control structure, whereas dynamic testing may demonstrate that an executed discount calculation produces an incorrect result under particular input conditions. The former identifies a structural problem within the implementation, while the latter provides evidence of an observed failure from which the underlying defect may subsequently be determined. The following example illustrates how static analysis, reviews, and dynamic testing can contribute complementary information about the implementation of the online shop discount functionality introduced in the preceding chapter.
 
-Unlike dynamic testing, which observes system behavior during execution, static analysis evaluates the code in its static form. This allows teams to detect and address issues before they become more complex and costly to fix.
+!!! example "Applying static analysis to discount calculation code"
 
-By providing fast and consistent feedback, static analysis helps improve code quality, supports maintainability, and reduces the number of defects that reach later stages of testing.
+    Consider the following simplified JavaScript implementation of a discount calculation function, which calculates a discount for eligible customers whose cart total reaches the minimum qualifying amount.
 
-While this explains what static analysis is, it is also important to understand why it is used and what it aims to achieve.
+    ```javascript
+    function calculateDiscount(cartTotal, eligible) {
+        let discount = 0;
 
-To explore this, we now look at the objectives of static analysis.
+        if (eligible && cartTotal >= 50) {
+            const discountRate = 0.10;
+            discount = cartTotal * 0.15;
+        }
 
-## Objectives of Static Analysis
+        return discount;
+    }
+    ```
 
-The main objective of static analysis is to identify defects and potential issues in code or other work products as early as possible in the development process.
+    The function contains a variable named `discountRate` that is declared and initialized but never used. Instead, the discount is calculated using a separately specified numeric value. A static analysis tool with an applicable unused variable rule, such as the `no-unused-vars` rule provided by ESLint, may identify the following finding without executing the function.
 
-One of the primary goals is to **detect defects early**. By analyzing code before execution, static analysis helps uncover problems such as syntax errors, logical issues, and security vulnerabilities before they propagate to later stages.
+    | Finding               | Explanation                                                                                                    |
+    | --------------------- | -------------------------------------------------------------------------------------------------------------- |
+    | Unused local variable | The variable `discountRate` is declared and initialized but its value is not used in the discount calculation. |
 
-Another important objective is to **enforce coding standards and consistency**. Static analysis tools ensure that code follows predefined guidelines, improving readability, maintainability, and overall code quality.
+    Although the unused variable represents a detectable implementation concern, it also draws attention to a potentially more significant problem. The declared discount rate is 10%, while the calculation applies a rate of 15%. If the applicable business requirement specifies a discount rate of 10%, the calculation contains a functional defect. However, a general static analysis tool may not identify this discrepancy as a violation of the business requirement unless the expected discount rate has been represented through an applicable analysis rule or formal specification.
 
-Static analysis also aims to **identify potential risks and vulnerabilities**. This includes detecting insecure coding patterns, improper error handling, and other weaknesses that could lead to failures or security breaches.
+    A review of the implementation against the business requirements may identify the incorrect calculation rule, while dynamic testing may demonstrate that an eligible cart total of €100 produces a discount of €15 instead of the expected €10. In this example, static analysis identifies an unused implementation element, a review can establish the inconsistency between the implementation and the intended business rule, and dynamic testing can provide evidence of the resulting failure during execution.
 
-In addition, it helps to **improve maintainability** by highlighting complex or poorly structured code. This allows developers to refactor and simplify code, making it easier to understand and modify.
+The results produced through static analysis are commonly referred to as **static analysis findings**. These findings provide information about identified rule violations, potentially defective structures, suspicious implementation patterns, and other conditions requiring consideration. As with findings identified during reviews, a static analysis finding does not necessarily represent a confirmed defect. Some findings may identify definite violations of applicable rules, while others may indicate potential problems whose significance depends on the circumstances under which the software operates or the work product is used. For example, a tool may identify a potentially unsafe operation because it cannot establish whether a particular input condition is prevented by another application component. Further examination may confirm that the operation introduces a defect or establish that the relevant condition cannot occur under the intended application constraints. Confirmed defects can subsequently be managed through the established [Defect Management](../../test_managment/defect_management/defect_management.md) process, while the evaluation and handling of static analysis findings will be examined later in this chapter.
 
-Another key objective is to **support continuous integration and development processes**. Static analysis tools can be integrated into development pipelines, providing fast and automated feedback whenever code changes are made.
+The ability to examine work products systematically without executing the software supports several related objectives of static analysis. These objectives extend beyond identifying implementation defects and include evaluating adherence to established standards, identifying potential risks, improving maintainability, and providing timely feedback throughout development and maintenance.
 
-By achieving these objectives, static analysis contributes to higher quality software, reduced defect rates, and more efficient development processes.
+One of the principal objectives of static analysis is **early defect detection**. Since static analysis does not require the software to be executed, applicable work products can be examined as soon as the information required for their analysis becomes available. Source code may be analyzed while it is being developed, configuration files may be examined before deployment, and formally structured specifications may be evaluated before their corresponding functionality is implemented. Identifying defects at these stages can reduce the likelihood that they propagate into dependent work products or subsequent development activities. For example, detecting an invalid API specification before implementation may prevent inconsistencies between application components, while identifying an unsafe operation in source code may allow the underlying implementation problem to be addressed before it produces an observable failure during dynamic testing.
 
-While objectives explain why static analysis is important, it is also necessary to understand the different ways in which it can be applied.
+Early defect detection is closely related to another objective of static analysis, namely **evaluating adherence to standards and established rules**. Organizations may define coding standards, architectural constraints, naming conventions, security guidelines, and other criteria intended to promote consistency and maintainability across work products. Static analysis tools can evaluate supported properties against these criteria and identify conditions such as inconsistent naming conventions, prohibited language constructs, invalid dependencies between application components, or deviations from established implementation practices. However, the extent of this evaluation depends on which requirements and rules are represented within the supported analysis capabilities. The absence of reported violations does not necessarily establish complete adherence to every applicable organizational, technical, or regulatory standard.
 
-To explore this further, we now look at the types of static analysis.
+Beyond identifying deviations from established rules, static analysis also supports the **identification of potential risks and security vulnerabilities**. Certain implementation patterns, data relationships, and structural properties may indicate conditions that could result in failures, unintended behavior, or security weaknesses. For example, static analysis may identify potentially unsafe handling of externally supplied data, inadequate resource management, possible null reference operations, or insecure configuration settings. Such findings provide information that can support further investigation and corrective actions before the affected software is deployed or exposed to operational conditions. Nevertheless, security concerns that depend on runtime behavior, environmental conditions, external integrations, or business logic may require complementary evaluation through reviews and dynamic testing.
+
+Another important objective is the **evaluation and improvement of maintainability**. Certain structural properties of source code and other work products may influence the effort required to understand, modify, extend, and maintain them throughout the software lifecycle. Static analysis tools may identify duplicated code, excessively complex functions, unnecessary dependencies, unused implementation elements, and other structural characteristics that may indicate maintainability concerns. They may also calculate measurements that provide additional information about the complexity, size, and organization of the evaluated work product. These findings and measurements can support decisions concerning refactoring, simplification, and improvements to implementation practices. However, structural measurements should be interpreted in the context of the work product and its intended purpose, as complexity or other measured characteristics do not necessarily represent defects independently of their circumstances.
+
+The systematic nature of static analysis also supports **continuous and repeatable evaluation** throughout software development and maintenance. Once appropriate analysis rules and tool configurations have been established, the same work products or subsequent versions can be examined repeatedly using consistent evaluation criteria. Static analysis may be performed within an integrated development environment, during local development activities, when changes are submitted for review, or as part of automated continuous integration pipelines. For example, when a developer modifies the discount calculation functionality, an automated static analysis activity may examine the changed source code and report newly introduced violations or potential defects, allowing the developer to investigate and address them close to the development activity that introduced the change. Integrating static analysis into regular development activities rather than performing it exclusively at isolated project milestones supports timely and consistent feedback throughout the development lifecycle **(ISTQB, 2024, Section 3.1)**.
+
+Although these objectives address different aspects of work product quality, they are closely related and may be pursued simultaneously through the same analysis activity. For example, identifying an unnecessarily complex implementation may reveal potential logical problems, violations of established coding guidelines, and opportunities to improve maintainability. The following table summarizes the principal objectives of static analysis and their contributions to software quality.
+
+| Objective                                                      | Contribution to software quality                                                                                          |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Early defect detection                                         | Supports the identification of defects before they propagate into subsequent development and testing activities.          |
+| Evaluation of adherence to standards and rules                 | Supports consistency and identifies violations of applicable and analyzable criteria.                                     |
+| Identification of potential risks and security vulnerabilities | Provides information about implementation patterns and conditions that may introduce failures or security weaknesses.     |
+| Evaluation and improvement of maintainability                  | Identifies structural characteristics that may increase the effort required to understand, modify, and maintain software. |
+| Continuous and repeatable evaluation                           | Supports consistent examination of work products and their subsequent versions throughout development and maintenance.    |
+
+The achievement of these objectives depends on which work products and quality concerns are selected for evaluation and whether their relevant properties can be examined through the available analysis capabilities. Static analysis may concentrate on different areas, including source code correctness, structural quality, security vulnerabilities, model consistency, and configuration validity. Understanding these areas helps establish what static analysis is intended to evaluate before considering the specific techniques and tools through which that evaluation is performed. The following section examines the **types of static analysis** and their application to different work products and quality concerns.
 
 ## Types of Static Analysis
 
@@ -102,6 +144,8 @@ By using these tools, teams can automate repetitive checks, improve code quality
 While tools make static analysis efficient and scalable, it is also important to understand the overall value they provide.
 
 To better evaluate their impact, we now look at the benefits of static analysis.
+
+## Static Analysis Findings and Reporting
 
 ## Benefits of Static Analysis
 
