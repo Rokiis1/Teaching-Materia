@@ -28,10 +28,11 @@
 
 - Test Management:
     - software_quality/software_testing/test_managment/overview.md
-    - software_quality/software_testing/test_managment/1_level/1_level_test_managment.md
-    - software_quality/software_testing/test_managment/2_level/2_level_test_managment.md
-    - software_quality/software_testing/test_managment/3_level/3_level_test_managment.md
-    - software_quality/software_testing/test_managment/4_level/4_level_test_managment.md
+    - software_quality/software_testing/test_managment/test_strategy_and_approach/test_strategy_and_approach.md
+    - software_quality/software_testing/test_managment/risk_management/risk_management.md
+    - software_quality/software_testing/test_managment/test_planning/test_planning.md
+    - software_quality/software_testing/test_managment/defect_management/defect_management.md
+    - software_quality/software_testing/test_managment/test_monitoring_control_and_completion/test_monitoring_control_and_completion.md
     - software_quality/software_testing/test_managment/summary.md
 
 - Types of Testing:
