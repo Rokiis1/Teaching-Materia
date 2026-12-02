@@ -3,7 +3,6 @@
 ## Table of Contents: Test Monitoring, Control, and Completion
 
 - [Test Monitoring and Control](#test-monitoring-and-control)
-- [Test Metrics](#test-metrics)
 - [Traceability in Software Testing](#traceability-in-software-testing)
 - [Test Coverage](#test-coverage)
 - [Test Progress Reporting and Escalation](#test-progress-reporting-and-escalation)
@@ -17,56 +16,95 @@ Testing activities need to be continuously evaluated to determine whether they a
 
 ![Test monitoring and control process showing progress assessment, control actions, and a continuous feedback loop](./assets/images/test_monitoring_control.png)
 
-Test monitoring applies throughout the testing process rather than only during test execution. The information collected depends on the activities being performed, the established testing objectives, and the decisions that need to be supported. During test preparation, monitoring may concentrate on the readiness of testware, environments, and resources, while during test execution it may concentrate on achieved results, coverage, unresolved defects, and remaining work. As testing progresses, the information required may change to reflect the current activities and circumstances. The following table illustrates common areas of test monitoring and the information that may be evaluated.
+Test monitoring applies throughout the testing process rather than only during test execution. During test preparation, monitoring may concentrate on the readiness of testware, environments, and resources, while during test execution it may concentrate on achieved results, coverage, unresolved defects, and remaining work. The information collected therefore depends on the activities being performed and the decisions that need to be supported. The following table illustrates how findings obtained from different monitoring areas may lead to corresponding control actions.
 
-| Monitoring area            | Information evaluated                                                                                       |
-|----------------------------|-------------------------------------------------------------------------------------------------------------|
-| Test preparation           | Progress in designing, reviewing, and preparing test cases, test data, and other testware.                  |
-| Test environment readiness | Availability and readiness of required environments, configurations, tools, and external services.          |
-| Test execution             | Actual execution progress and results compared with planned testing activities.                             |
-| Test coverage              | Achieved coverage compared with established coverage objectives and criteria.                               |
-| Defect management          | Outstanding defects, their significance, and progress in correction and verification.                       |
-| Resource utilization       | Actual effort, resource availability, and estimated effort required for remaining activities.               |
-| Test scheduling            | Progress against planned activities, dependencies, deadlines, and milestones.                               |
-| Risk management            | Changes in product and project risks and the effectiveness of planned risk mitigation activities.           |
-| Entry and exit criteria    | Whether the conditions for beginning or completing relevant testing activities have been satisfied.         |
+| Monitoring area            | Information evaluated                                                              | Example monitoring finding                                 | Possible test control action                                                                |
+| -------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Test preparation           | Progress in designing, reviewing, and preparing testware.                          | Test preparation is progressing more slowly than planned.  | Reallocate available resources or adjust the preparation schedule.                          |
+| Test environment readiness | Availability of required environments, configurations, tools, and services.        | A required test environment is unavailable.                | Coordinate restoration, escalate the impediment, or reschedule dependent testing activities.|
+| Test execution             | Actual execution progress and results compared with planned activities.            | High-priority tests remain unexecuted.                     | Reassess the execution order and prioritize the outstanding tests.                          |
+| Test coverage              | Achieved coverage compared with established coverage objectives and criteria.      | Achieved coverage is below the established objective.      | Identify uncovered items and prepare or execute additional tests where necessary.           |
+| Defect management          | Outstanding defects, their significance, and correction and verification progress. | A significant defect prevents other tests from progressing.| Coordinate defect investigation and correction and adjust dependent testing activities.     |
+| Resource utilization       | Actual effort, resource availability, and estimated remaining effort.              | Actual testing effort exceeds the estimate.                | Reassess remaining effort, resource requirements, and schedule feasibility.                 |
+| Test scheduling            | Progress against planned activities, dependencies, deadlines, and milestones.      | An important testing milestone is unlikely to be achieved. | Reassess activity dependencies, sequencing, and the planned schedule.                       |
+| Risk management            | Changes in product and project risks and the effectiveness of risk mitigation.     | A new product risk is identified.                          | Reassess testing priorities, scope, and the selected test approach where necessary.         |
+| Entry and exit criteria    | Satisfaction of conditions for beginning or completing testing activities.         | Applicable entry or exit criteria have not been satisfied. | Address outstanding conditions or communicate the implications for proceeding or completion.|
 
-Monitoring information should be evaluated in relation to the corresponding expectations established during [Test Planning](../test_planning/test_planning.md), including testing objectives, planned activities, resource estimates, coverage objectives, schedules, and applicable entry and exit criteria. However, identifying a deviation from the plan does not independently determine whether corrective action is required, since its significance depends on the affected testing objectives, associated risks, dependencies, and potential consequences for subsequent activities. Similarly, satisfying an individual progress target does not necessarily establish that testing is progressing satisfactorily. For example, the number of executed test cases may correspond to the planned execution target while important payment recovery tests remain blocked. Although the overall execution progress appears satisfactory, the outstanding tests may represent a significant gap in the evaluation of a high-risk application capability.
+To support the evaluation of these monitoring areas, teams may establish **test metrics**, which are quantitative measures used to evaluate testing activities and their outcomes in relation to established objectives and expectations **(ISTQB, 2024, Section 5.3.1)**. The selection and extent of measurements depend on the context in which testing is performed, including the nature and complexity of the application or system, associated product and project risks, development approach, organizational practices, stakeholder information needs, and applicable contractual or regulatory requirements. For example, testing a small, low-risk application may require only a limited set of metrics concerning execution progress, outstanding defects, and important testing objectives. In contrast, testing a safety-critical or regulated system may require more extensive measurements, detailed traceability, historical records, and supporting evidence to demonstrate compliance with established requirements or support audits. Consequently, teams should select metrics according to their practical purpose and applicable obligations rather than collect every available measurement simply because it can be obtained.
 
-In addition to evaluating the current testing position, monitoring should support an assessment of anticipated progress and the feasibility of achieving remaining testing objectives within the established arrangements. This involves considering outstanding activities, remaining effort, resource availability, dependencies, and circumstances that may affect future progress. For example, test preparation may currently be progressing according to schedule, while an anticipated delay in the availability of an external test environment indicates that subsequent integration testing activities may not be completed as planned. Identifying such circumstances before they result in actual deviations allows teams to consider preventive actions rather than respond only after planned activities have been affected.
+Once appropriate metrics have been selected, their definitions should establish what is being measured and how the resulting values are obtained. Metrics with similar names may produce different results when their scope, counting criteria, or calculation methods differ. Establishing consistent definitions is therefore particularly important when comparing measurements across different activities, application versions, or reporting periods. The following table illustrates common considerations when defining test metrics.
 
-When monitoring identifies an actual or anticipated deviation, an emerging risk, or another circumstance requiring attention, test control provides a means of responding to it. Control actions may involve adjusting the organization, priorities, resources, or timing of testing activities to address the identified circumstances and support the established testing objectives. The following table illustrates possible control actions in response to different monitoring findings.
+| Metric attribute      | Purpose                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------|
+| Measurement objective | Establishes what information the metric is intended to provide.                                           |
+| Measurement scope     | Identifies the applicable testing activities, application areas, test levels, builds, or work products.   |
+| Counting criteria     | Establishes which items are included or excluded from the measurement.                                    |
+| Calculation method    | Defines how the metric value is calculated from the available information.                                |
+| Unit of measurement   | Establishes whether the result is expressed as a count, percentage, duration, cost, or another unit.      |
+| Data source           | Identifies the records or tools from which the measurement information is obtained.                       |
+| Measurement period    | Establishes the period or point in time represented by the measurement.                                   |
+| Reference value       | Identifies an applicable target, planned value, or baseline against which the result is evaluated.        |
 
-| Monitoring finding                                         | Possible test control action                                                                                |
-|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Test preparation is progressing more slowly than planned.  | Reallocate available resources or adjust the preparation schedule.                                          |
-| A required test environment is unavailable.                | Coordinate its restoration, escalate the impediment, or reschedule dependent testing activities.            |
-| High-priority tests remain unexecuted.                     | Reassess the execution order and prioritize the outstanding tests.                                          |
-| Achieved coverage is below the established objective.      | Identify uncovered items and prepare or execute additional tests where necessary.                           |
-| A significant defect prevents other tests from progressing.| Coordinate defect investigation and correction and adjust dependent testing activities.                     |
-| Actual testing effort exceeds the estimate.                | Reassess the remaining effort, resource requirements, and feasibility of the planned schedule.              |
-| A new product risk is identified.                          | Reassess testing priorities, scope, and the selected test approach where necessary.                         |
-| Applicable exit criteria have not been satisfied.          | Determine the additional activities required or communicate the implications for completion decisions.      |
+When evaluating testing progress against the expectations established during [Test Managment: Test Planning](../test_planning/test_planning.md), teams may use metrics that describe the proportion of completed activities or quantify deviations from planned values. During test preparation, for example, separate measurements may be used to distinguish between designed, reviewed, and ready test cases. Similar measurement principles can be applied to execution progress, resource utilization, schedule performance, milestone achievement, and testing costs, as illustrated in the following table.
 
-The appropriate control action depends on the cause and significance of the identified problem, its potential consequences, and the available options for addressing it. Some deviations may be managed within the existing test plan, while others may require changes to agreed schedules, resources, scope, or testing objectives. Changes that exceed the authority of the participants coordinating testing should be communicated to the appropriate stakeholders for evaluation and decision-making. Once an action has been agreed upon, responsibility for its implementation and the expected outcome should be established so that its progress and effectiveness can be evaluated through subsequent monitoring. The following example illustrates how monitoring findings may be translated into coordinated control actions when a planned testing dependency becomes unavailable.
+| Metric                                           | Calculation                                                                                            |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Test design progress (%)                         | Designed test cases / Planned test cases × 100                                                         |
+| Test case review progress (%)                    | Reviewed test cases / Test cases requiring review × 100                                                |
+| Test preparation progress (%)                    | Ready test cases / Planned test cases × 100                                                            |
+| Execution progress deviation (percentage points) | Actual execution progress (%) − Planned execution progress (%)                                         |
+| Effort variance                                  | Actual effort − Planned effort for the corresponding work or period                                    |
+| Effort variance (%)                              | (Actual effort − Planned effort) / Planned effort × 100                                                |
+| Schedule deviation                               | Actual or forecast completion date − Planned completion date                                           |
+| Milestone achievement (%)                        | Achieved milestones due by the measurement point / Total milestones due by the measurement point × 100 |
+| Cost variance                                    | Actual cost − Planned cost for the corresponding work or period                                        |
+
+The measured values and their corresponding reference values should represent comparable activities, scopes, and measurement periods. Changes in measurement scope or counting criteria may affect the resulting values without representing an actual change in testing progress. For example, adding test cases to the planned test set may reduce the preparation progress percentage even though no previously completed work has been lost. Furthermore, percentage-based calculations require a denominator greater than zero. Where no applicable items exist or the required measurement information is unavailable, the result should be recorded as not applicable or unavailable, respectively, rather than reported as zero. The following example illustrates how complementary metrics may be used to evaluate test preparation progress and identify deviations from planned expectations.
+
+!!! example "Evaluating test preparation progress"
+
+    During preparation for system testing of the online shop release, assume that the team plans to prepare 100 test cases, all of which require review before they can be considered ready for execution. At a selected monitoring point, 90 test cases have been designed, 80 have been reviewed, and 70 satisfy the established readiness criteria, which include completed test case reviews and preparation of the required test data and execution instructions.
+
+    | Preparation metric        | Calculation  | Result |
+    | ------------------------- | ------------ | -------|
+    | Test design progress      | 90/100 × 100 |    90% |
+    | Test case review progress | 80/100 × 100 |    80% |
+    | Test preparation progress | 70/100 × 100 |    70% |
+
+    Although 90% of the planned test cases have been designed, only 70% are ready for execution, demonstrating that completing test design does not necessarily establish readiness for subsequent testing activities. Assuming that 80% of the planned test cases should be ready at this monitoring point, the team calculates the deviation from the planned preparation progress as follows.
+
+    $$
+    \begin{aligned}
+    \text{Preparation progress deviation}
+    &= \text{Actual progress} - \text{Planned progress} \\
+    &= 70\% - 80\% \\
+    &= -10\text{ percentage points}
+    \end{aligned}
+    $$
+
+    Test preparation is therefore 10 percentage points behind the planned target. To determine the significance of this deviation, the team examines which test cases remain unprepared, why their preparation is incomplete, and whether their current state threatens upcoming testing activities. If the outstanding preparation primarily concerns high-priority payment recovery tests, the team may prioritize their review and test data preparation or reallocate available resources.
+
+depends on the affected testing objectives, associated risks, dependencies, and potential consequences. Conversely, satisfying an individual progress target does not necessarily establish that testing is progressing satisfactorily. For example, the number of executed test cases may correspond to the planned execution target while important payment recovery tests remain blocked, leaving a significant gap in the evaluation of a high-risk application capability. Monitoring should also extend beyond the current testing position to assess anticipated progress by considering outstanding activities, remaining effort, resource availability, and dependencies. Test preparation may currently be progressing according to schedule, while an anticipated delay in the availability of an external test environment indicates that subsequent integration testing activities may not be completed as planned. Identifying such circumstances in advance allows teams to consider preventive actions before actual deviations occur.
+
+When determining an appropriate control action, teams consider the cause and significance of the identified problem, its potential consequences, and the available options for addressing it. Some deviations may be managed within the existing test plan, while others may require changes to agreed schedules, resources, scope, or testing objectives. Changes that exceed the authority of the participants coordinating testing should be communicated to the appropriate stakeholders for evaluation and decision-making. Once an action has been agreed upon, responsibility for its implementation and the expected outcome should be established so that subsequent monitoring can determine whether the action has been effective or whether further adjustments are necessary. The following example illustrates how several monitoring findings arising from a single impediment may require coordinated control actions.
 
 !!! example "Monitoring and controlling payment integration testing"
 
-    During testing of the online shop release, the team monitors the readiness of the external payment provider's test environment, which, as established during test planning, is expected to be available by the end of Day 2 to support external payment integration testing during Days 3 and 4. However, at the end of Day 2, the environment remains unavailable. The previously identified project risk R-04 has materialized, the corresponding entry criterion EC-06 remains unsatisfied, and milestone MS-02 has not been achieved. The team evaluates the implications of this deviation for the planned testing activities, associated product risks, and remaining schedule, establishing the control actions illustrated in the following table.
+    During testing of the online shop release, the team monitors the readiness of the external payment provider's test environment, which, as established during test planning, is expected to be available by the end of Day 2 to support external payment integration testing during Days 3 and 4. However, at the end of Day 2, the environment remains unavailable. The previously identified project risk R-04 has materialized, the corresponding entry criterion EC-06 remains unsatisfied, and milestone MS-02 has not been achieved. The team evaluates the implications of this deviation and determines the following control actions.
 
-    | Area                  | Monitoring finding                                                            | Control action                                                                                        |
-    |-----------------------|-------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
+    | Monitoring area       | Monitoring finding                                                            | Control action                                                                                        |
+    | --------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
     | Environment readiness | The external payment provider's test environment remains unavailable.         | Coordinate with the responsible participants to restore environment availability.                     |
     | Entry criteria        | EC-06 has not been satisfied.                                                 | Postpone the dependent external payment integration tests until the required conditions are available.|
-    | Schedule              | Milestone MS-02 has not been achieved.                                        | Reassess the schedule for external payment integration testing.                                       |
+    | Test scheduling       | Milestone MS-02 has not been achieved.                                        | Reassess the schedule for external payment integration testing.                                       |
     | Test execution        | Other independent testing activities can proceed.                             | Continue available discount, checkout, and other independent tests according to their priorities.     |
-    | Product risks         | Additional evidence concerning actual payment integration remains outstanding.| Reassess the associated product risks and communicate the current testing limitations.                |
+    | Product risks         | Additional evidence concerning actual payment integration remains outstanding. | Reassess the associated product risks and communicate the current testing limitations.               |
 
-    Following the implementation of these control actions, the team continues monitoring environment availability, progress on independent testing activities, and the feasibility of completing the outstanding payment tests within the remaining schedule. If the environment becomes available, the team reassesses the remaining effort and determines whether the postponed activities can proceed within the revised schedule. However, if the impediment remains unresolved, further control actions or stakeholder decisions may be required concerning the remaining testing activities, delivery arrangements, and associated product risks. Progress on independent testing activities does not compensate for the outstanding payment integration evidence, so this limitation should remain visible when evaluating the achievement of testing objectives and applicable exit criteria.
+    Following the implementation of these control actions, the team continues monitoring environment availability and progress on independent testing activities. If the environment becomes available, the team reassesses whether the postponed activities can be completed within the remaining schedule. Otherwise, further control actions or stakeholder decisions may be required concerning the outstanding testing activities, delivery arrangements, and associated product risks. Progress on independent testing activities does not compensate for the outstanding payment integration evidence, so this limitation should remain visible when evaluating the achievement of testing objectives and applicable exit criteria.
 
-As illustrated in the preceding example, test control should not be treated as a one-time response to an identified deviation. The effectiveness of implemented actions needs to be evaluated through subsequent monitoring to determine whether the original problem has been addressed, whether progress is recovering, and whether additional adjustments are necessary. Where control actions introduce agreed changes to the test plan, subsequent monitoring should use the updated expectations while retaining visibility into significant deviations from the original plan. Maintaining information about identified deviations, agreed control actions, assigned responsibilities, and resulting outcomes provides continuity between monitoring findings and the decisions made in response to them.
+The monitoring areas, metric definitions, findings, and control actions illustrated throughout this section describe information and activities supporting test management rather than prescribing specific documentation structures. Monitoring information and metrics may be obtained from existing test plans, testware, execution records, defect registers, risk registers, automated testing tools, coverage tools, and resource tracking systems. Some measurements may be collected automatically, while others require manual evaluation or consolidation of information from several sources. Metric definitions and results may be maintained within test plans, dashboards, or reporting arrangements, while significant findings, agreed control actions, assigned responsibilities, and subsequent outcomes may be maintained through action logs, updated test plans, or test progress reports. Where additional coordination, historical records, or audit evidence is required, teams may maintain dedicated measurement records or a **monitoring and control log**. The extent and formality of this documentation should reflect the testing context and applicable obligations without unnecessarily duplicating information already maintained in other work products.
 
-Effective monitoring and control depend on accurate, timely, and relevant information that allows teams to evaluate testing activities consistently. To support this evaluation, teams establish quantitative measures that provide information about achieved results, remaining work, resource utilization, and other relevant aspects of testing. The following section examines **test metrics** and how these measures are defined, calculated, and interpreted.
+Although monitoring information and test metrics provide visibility into testing progress and achieved results, evaluating their significance also requires an understanding of which requirements, product risks, and other parts of the test basis have been addressed. The following section examines **traceability in software testing** and how relationships between relevant work products, testing activities, and supporting evidence contribute to the evaluation of testing coverage and results.
 
 ## Test Metrics
 
@@ -260,13 +298,13 @@ Test metrics should therefore be interpreted according to what they actually mea
 
 ## Traceability in Software Testing
 
-**Traceability** in software testing refers to the ability to establish and follow relationships between the test basis, testware, test execution results, and reported defects. These relationships allow teams to determine why particular testing activities are performed, what aspects of the application they address, and what evidence has been obtained through their execution. Maintaining traceability supports the evaluation of test coverage, change impact analysis, defect investigation, and the assessment of testing outcomes. One common application of traceability is **requirements traceability**, which establishes relationships between requirements and the testing work products associated with their evaluation, allowing teams to determine how specified behavior is addressed by testing and locate the corresponding test evidence. These relationships can be followed in two directions, as illustrated in the following diagram.
+**Traceability** in software testing refers to the ability to establish and follow relationships between the test basis, testware, test execution results, and reported defects. Maintaining these relationships supports the evaluation of test coverage, change impact analysis, defect investigation, and the assessment of testing outcomes. One common application is **requirements traceability**, which connects requirements with the testing work products and evidence associated with their evaluation. These relationships can be followed in two directions, as illustrated in the following diagram.
 
 ![Forward and backward requirements traceability diagram](./assets/images/requirements_traceability.png)
 
-**Forward traceability** allows a team to start with a requirement and identify the associated test conditions, test cases, execution results, and reported defects where applicable. It supports the identification of requirements that have not yet been addressed by test design or execution. In contrast, **backward traceability** allows a team to start with a test case, execution result, or defect report and identify the requirement or other part of the test basis to which it relates. It supports understanding the purpose of testing activities and the significance of observed results. Together, these directions allow teams to examine the relationships between specified behavior, the testing activities performed to evaluate it, and the resulting evidence.
+**Forward traceability** allows a team to start with a requirement and identify the associated test conditions, test cases, execution results, and reported defects where applicable. It supports the identification of requirements that have not yet been addressed by test design or execution. In contrast, **backward traceability** allows a team to start with a test case, execution result, or defect report and identify the requirement or other part of the test basis to which it relates, helping establish the purpose of testing activities and the significance of observed results.
 
-Although requirements commonly provide a basis for deriving tests, traceability is not limited to requirements. As established during [Risk Management](../risk_management/risk_management.md) and [Test Planning](../test_planning/test_planning.md), testing activities may also address identified product risks, testing objectives, application designs, and other relevant parts of the test basis. A test without a direct requirement reference is therefore not necessarily unnecessary, provided that its purpose can be established through other relevant information. The relationships maintained throughout the testing process may consequently involve different parts of the test basis and various testing work products, as illustrated in the following table.
+Although requirements commonly provide a basis for deriving tests, traceability is not limited to requirements. As established during [Test Management: Risk Management](../risk_management/risk_management.md) and [Test Management: Test Planning](../test_planning/test_planning.md), testing activities may also address identified product risks, testing objectives, application designs, and other relevant parts of the test basis. Consequently, a test without a direct requirement reference may still serve a valid purpose that can be established through other relationships. The following table illustrates common traceability relationships maintained throughout the testing process.
 
 | Traceability relationship                  | Purpose                                                                                      |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------|
@@ -278,13 +316,13 @@ Although requirements commonly provide a basis for deriving tests, traceability 
 | Execution record to defect report          | Associates an observed problem with the execution evidence through which it was identified.  |
 | Defect report to verification results      | Identifies the evidence obtained when evaluating an implemented correction.                  |
 
-Teams may maintain these relationships through links within test management and defect management systems or through a structured work product commonly referred to as a **traceability matrix**. A **requirements traceability matrix (RTM)** specifically focuses on the relationships between requirements and their associated testing work products. Depending on the information maintained by the team, it may also include references to test conditions, test scenarios, execution records, and reported defects. The structure of the matrix should reflect how testing activities are organized and which work products are maintained. For example, test scenario identifiers may be included when separately identified scenarios form part of the test design, but they are not required when test cases are derived directly from requirements, test conditions, or other relevant parts of the test basis.
+Teams may maintain these relationships through links within test management and defect management systems or through a structured work product commonly referred to as a **traceability matrix**. A **requirements traceability matrix (RTM)** specifically focuses on relationships between requirements and their associated testing work products. Its structure depends on the work products maintained by the team and does not require a fixed sequence of relationships or a one-to-one relationship between individual items. For example, test scenario identifiers may be included when separately identified scenarios form part of the test design, but they are not required when test cases are derived directly from requirements or test conditions. Similarly, one requirement may be addressed by several test cases, one test case may address several requirements or product risks, and a single test case may be associated with multiple execution records.
 
-Traceability does not require a fixed sequence of relationships between all testing work products or a one-to-one relationship between individual items. One requirement may be addressed by several test cases, while one test case may address several requirements or product risks. Similarly, a test case may be associated with multiple execution records obtained under different testing circumstances or against different application versions. The maintained relationships should therefore reflect the actual structure of the testing work rather than impose unnecessary intermediate work products. The following example illustrates how such relationships may be maintained throughout the testing and defect management activities associated with a particular requirement.
+The extent and formality of traceability depend on the testing context, including the complexity and criticality of the application or system, associated risks, organizational practices, and applicable contractual or regulatory requirements. For a small, low-risk application, maintaining direct links between requirements, test cases, and defect records may provide sufficient visibility. In contrast, a safety-critical or regulated system may require more comprehensive bidirectional traceability, version-controlled relationships, and historical testing evidence to demonstrate compliance or support audits. A separate traceability matrix is therefore not necessarily required when the relevant relationships can be maintained and retrieved through existing tools. The following example illustrates how traceability may be maintained across several testing work products.
 
 !!! example "Tracing a discount requirement to test evidence"
 
-    As established in the preceding chapters, the online shop team maintains requirement REQ-DISC-01, which specifies the applicable discount calculation behavior. The associated product risk R-02 concerns incorrect discount calculations, while test case TC-DISC-01 evaluates the application of an eligible discount. As the test case is executed and the identified defect progresses through its life cycle, additional execution records and application build references become associated with these work products. The following extract from the traceability matrix illustrates how the team maintains relationships between the requirement, associated product risk, test case, execution records, application builds, and reported defect.
+    As established in the preceding chapters, the online shop team maintains requirement REQ-DISC-01, which specifies the applicable discount calculation behavior. The associated product risk R-02 concerns incorrect discount calculations, while test case TC-DISC-01 evaluates the application of an eligible discount. As the test case is executed and the identified defect progresses through its life cycle, additional execution records become associated with these work products. The following extract from the traceability matrix illustrates the resulting relationships.
 
     | Requirement | Product risk | Test case  | Execution reference | Build   | Result | Associated defect |
     | ----------- | ------------ | ---------- | ------------------- | ------- | ------ | ----------------- |
@@ -292,17 +330,19 @@ Traceability does not require a fixed sequence of relationships between all test
     | REQ-DISC-01 | R-02         | TC-DISC-01 | RUN-002             | Build A | Failed | DEF-001           |
     | REQ-DISC-01 | R-02         | TC-DISC-01 | RUN-003             | Build B | Passed | DEF-001           |
 
-    Through forward traceability, the team can identify the testing activities associated with REQ-DISC-01 and R-02 and examine the corresponding execution results. Conversely, through backward traceability, the team can start with DEF-001 and identify the execution records, test case, requirement, and product risk associated with the reported problem. These relationships also allow the team to distinguish between evidence obtained against different application versions. Although RUN-003 provides successful confirmation testing evidence for Build B, the earlier failed execution results remain associated with Build A, preserving the distinction between historical and current testing evidence.
+    Using these relationships, the team can determine that the discount requirement and its associated product risk were addressed by TC-DISC-01, locate the evidence supporting DEF-001, and identify the subsequent confirmation testing result. Although RUN-003 provides successful confirmation testing evidence for Build B, the earlier failed execution results remain associated with Build A, preserving the distinction between historical and current testing evidence.
 
-    When interpreting the information maintained in the traceability matrix, it is important to distinguish between the associated work products and their individual execution records. The repeated execution of TC-DISC-01 does not represent three distinct test cases or three separately covered requirements. While the traceability matrix preserves the individual execution records and their relationships, the applicable metric or coverage criterion determines how the associated items are counted. This distinction allows teams to retain relevant testing evidence without introducing misleading measurements of testing progress or coverage.
+    When interpreting the matrix, the team must distinguish between individual work products and their associated execution records. The repeated execution of TC-DISC-01 does not represent three distinct test cases or three separately covered requirements. While traceability preserves the individual execution records, the applicable metric or coverage criterion determines how the associated items are counted.
 
-Beyond locating testing evidence and supporting its interpretation, traceability also contributes to **change impact analysis**. When a requirement is modified, the maintained relationships help identify associated test conditions, test cases, and other testing work products that may require review or modification. Similarly, when a product risk is reassessed, the team can identify testing activities associated with its evaluation and determine whether additional testing is necessary. However, existing traceability relationships provide a starting point for impact analysis rather than a complete assessment, since changes may also affect shared components, related requirements, or behavior not represented in the existing records. To remain useful for these activities, traceability relationships need to be maintained as requirements, risks, testware, and application versions evolve. Missing relationships may prevent relevant evidence from being located, while outdated or incorrect relationships may lead to misleading conclusions about the extent or results of testing. Execution records should therefore identify the applicable application build or version, and relationships should be reviewed when associated work products change.
+Beyond locating testing evidence, traceability contributes to **change impact analysis** by helping teams identify work products and testing activities that may be affected by changes. When a requirement is modified, its associated test conditions and test cases can be identified for review or modification. Similarly, when a product risk is reassessed, the team can examine the associated testing activities and determine whether additional testing is necessary. However, existing relationships provide a starting point for impact analysis rather than a complete assessment, since changes may also affect shared components, related requirements, or behavior not represented in the existing records.
 
-Although maintaining traceability allows teams to identify testing activities associated with particular requirements, product risks, and other parts of the test basis, the existence of these relationships does not independently establish that the associated items have been adequately addressed. Determining the extent to which they have been covered requires established criteria that define what constitutes coverage and how it is measured. **Traceability provides access to the evidence, while coverage criteria determine whether particular items count as covered.** The following section examines **test coverage** and how these criteria are used to measure and evaluate the extent of testing.
+To remain reliable, traceability relationships need to be maintained as requirements, risks, testware, and application versions evolve. Missing relationships may prevent relevant evidence from being located, while outdated or incorrect relationships may lead to misleading conclusions about the extent or results of testing. Execution records should therefore identify the applicable application build or version, and associated relationships should be reviewed when relevant work products change.
+
+Although traceability allows teams to locate testing activities and their supporting evidence, the existence of these relationships does not independently establish that the associated items have been adequately addressed. **Traceability provides access to the evidence, while coverage criteria determine whether particular items count as covered.** The following section examines **test coverage** and how the extent of testing is measured and evaluated.
 
 ## Test Coverage
 
-**Test coverage** measures the extent to which selected **coverage items** have been addressed by testing according to defined coverage criteria. Coverage items may represent requirements, product risks, test conditions, test scenarios, code elements, or other aspects selected for evaluation. Measuring coverage allows teams to assess the extent of testing, identify outstanding gaps, and evaluate achieved results against established coverage objectives. As established in the preceding section, traceability provides relationships between the relevant work products and supporting evidence. To measure coverage, the team must additionally establish which items are included in the measurement scope and what conditions each item must satisfy to count as covered. The same coverage items may therefore be evaluated using different criteria depending on the information required. The following table illustrates common coverage areas and their corresponding coverage items.
+**Test coverage** measures the extent to which selected **coverage items** have been addressed by testing according to defined coverage criteria. It supports the identification of outstanding testing gaps and the evaluation of achieved results against established coverage objectives. As established in the preceding section, traceability provides relationships between relevant work products and supporting evidence. Measuring coverage additionally requires identifying the items included in the measurement scope and establishing the conditions each item must satisfy to count as covered. The following table illustrates common coverage areas and their corresponding coverage items.
 
 | Coverage area           | Possible coverage items                                                                                                                            |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -312,13 +352,13 @@ Although maintaining traceability allows teams to identify testing activities as
 | Non-functional coverage | Selected quality characteristics, non-functional test conditions, workload profiles, configurations, and usage conditions.                         |
 | Code coverage           | Executable statements, branches, and other selected structural elements.                                                                           |
 
-These coverage areas are not necessarily mutually exclusive, since a single test may contribute to several coverage measures. For example, a test addressing a payment recovery requirement may also contribute to product risk coverage, functional coverage, and code coverage. Each measure nevertheless retains its own coverage items, scope, and counting criteria, which determine how the associated testing evidence contributes to the resulting coverage measurement.
+These coverage areas are not mutually exclusive, since a single test may contribute to several coverage measures. For example, a test addressing a payment recovery requirement may also contribute to product risk coverage, functional coverage, and code coverage. The selection and required extent of coverage measurements depend on the testing objectives, application or system characteristics, test levels, associated risks, and applicable contractual or regulatory requirements. A small, low-risk application may require only selected requirements and functional coverage measurements, while a safety-critical or regulated system may require more extensive requirements, risk, and structural coverage measurements supported by detailed evidence. Each selected measure should therefore serve an established purpose rather than be calculated simply because the required information is available.
 
-**Requirements coverage** measures the proportion of requirements in scope that satisfy a defined coverage criterion. During test preparation, a team may assess how many requirements are addressed by designed test cases, while during test execution it may assess how many requirements have had relevant specified behavior exercised by at least one associated test. Under these criteria, a requirement may count as covered by test design before execution begins and may count as exercised even if an associated test fails. Neither measure independently establishes that every relevant test condition has been exercised or that the requirement has been satisfied.
+**Requirements coverage** may be evaluated at different stages of the testing process. During test preparation, a team may measure the proportion of requirements addressed by designed test cases, while during test execution it may measure the proportion for which relevant specified behavior has been exercised. These measures may be distinguished as requirements coverage by design and requirements coverage by execution, respectively. A requirement may therefore satisfy a design coverage criterion before execution begins or an execution coverage criterion even when an associated test fails.
 
-**Product risk coverage** measures the extent to which identified product risks have been addressed by selected testing activities. Depending on the established criterion, a team may assess whether relevant tests have been designed for each product risk or whether those tests have been executed. For example, a product risk associated with duplicate payment charges may be addressed through tests evaluating payment recovery, repeated payment requests, and payment and order status consistency. However, the existence or execution of associated tests does not independently establish that the risk has been sufficiently mitigated. Risk coverage should therefore be evaluated alongside the significance of the risks, achieved testing results, and remaining uncertainties, as discussed in [Risk Management](../risk_management/risk_management.md).
+**Product risk coverage** may similarly distinguish between risks addressed by test design and those evaluated through test execution. For example, a product risk associated with duplicate payment charges may be addressed through tests evaluating payment recovery, repeated payment requests, and payment and order status consistency. However, determining whether the risk has been sufficiently mitigated requires evaluating the resulting evidence and remaining uncertainties, as discussed in [Test Management: Risk Management](../risk_management/risk_management.md).
 
-**Functional coverage** assesses the extent to which selected aspects of specified functional behavior have been addressed by testing. A team may measure coverage of identified functional test conditions or selected test scenarios, or it may use [Black-Box Testing Techniques](../../test_case_design/black_box_testing_techniques/) to identify more specific coverage items, such as equivalence partitions, boundary value coverage items, feasible decision rules, state transitions, or use case scenarios. The selection of coverage items depends on the functional behavior being evaluated and the information the team intends to obtain through the measurement. The following diagram illustrates how different functional coverage measures may be established and evaluated using the available testing evidence.
+**Functional coverage** may be evaluated using identified functional test conditions, selected test scenarios, or more specific coverage items derived through [Test Case Design: Black-Box Testing Techniques](../../test_case_design/black_box_testing_techniques/), such as equivalence partitions, boundary value coverage items, feasible decision rules, state transitions, or use case scenarios. The following diagram illustrates how these different coverage items may provide complementary measurements of specified functional behavior.
 
 ```mermaid
 flowchart LR
@@ -332,13 +372,13 @@ flowchart LR
     F --> G["Report each selected measure"]
 ```
 
-The diagram illustrates possible choices of functional coverage items rather than mandatory stages of test design. These choices allow teams to evaluate functional behavior at different levels of detail. For example, equivalence partition coverage for discount eligibility may identify whether both eligible and ineligible conditions have been exercised, even when the corresponding discount requirement already counts as exercised under a broader requirements coverage criterion.
+The alternatives illustrated in the diagram represent possible coverage measurements rather than mandatory stages of test design. For example, equivalence partition coverage for discount eligibility may reveal that only the eligible condition has been exercised, even when the corresponding discount requirement already counts as covered under a broader requirements execution coverage criterion.
 
-**Non-functional coverage** assesses the extent to which selected non-functional requirements, test conditions, or other relevant items have been addressed by testing. For example, performance testing coverage may be evaluated against identified workload profiles, while compatibility testing coverage may be evaluated against selected browser, device, and operating system configurations. The coverage items and criteria should reflect the particular quality characteristics and testing objectives being evaluated. Exercising every selected workload profile, for instance, establishes coverage of those profiles but does not independently establish that the applicable performance requirements have been satisfied.
+**Non-functional coverage** depends on the quality characteristics and testing conditions selected for evaluation. For example, performance testing coverage may be measured against identified workload profiles, while compatibility testing coverage may be measured against selected browser, device, and operating system configurations. Such measurements help identify whether the relevant operating and usage conditions have been addressed.
 
-**Code coverage** measures the proportion of selected code elements exercised during test execution. Statement coverage measures the extent to which executable statements have been exercised, while branch coverage measures the extent to which branches have been exercised. These measures are examined in [White-Box Testing Techniques](../../test_case_design/white_box_testing_techniques/). Although these measures are commonly associated with white-box testing techniques, coverage tools can collect structural coverage information during the execution of tests designed using both black-box and white-box techniques. Code coverage provides evidence about exercised code but does not independently establish that all requirements have been tested or that the executed code behaves correctly.
+**Code coverage** provides information about the structural elements exercised during test execution. Common measures include statement coverage and branch coverage, which we will discuss in [Test Case Design: White-Box Testing Techniques](../../test_case_design/white_box_testing_techniques/). Although these measures are commonly associated with white-box testing techniques, coverage tools may collect structural coverage information during the execution of tests designed using both black-box and white-box techniques.
 
-Despite the differences between these coverage areas, the calculation of coverage percentages follows a common principle. The team identifies the applicable coverage items, establishes the counting criterion, and examines the available evidence to determine how many distinct items satisfy that criterion. Each applicable item is counted once within the corresponding measure, even if several tests address it. When the total number of applicable items is greater than zero, the following general formula can be used.
+Despite the differences between these coverage areas, calculating coverage percentages follows a common principle. Each applicable coverage item is counted once within the corresponding measure, regardless of how many tests address it. When the total number of applicable items is greater than zero, the following general formula can be used.
 
 $$
 \text{Coverage (\%)} =
@@ -347,18 +387,22 @@ $$
 \times 100
 $$
 
-The formulas associated with individual test design techniques apply this same principle to their respective coverage items. Equivalence partition coverage, for example, uses exercised equivalence partitions as the numerator and identified equivalence partitions as the denominator. Where several coverage measures are used, the resulting measurements may be consolidated within a **test coverage summary**, which identifies the selected measures, applicable scope, counting criteria, and achieved coverage results. The following example illustrates how such a summary may be established and interpreted using different coverage measures associated with the same application.
+The coverage formulas associated with individual test design techniques apply this principle to their respective coverage items. For example, equivalence partition coverage uses exercised equivalence partitions as the numerator and identified equivalence partitions as the denominator. Depending on the selected coverage items and counting criteria, coverage measurements may be derived from requirements specifications, risk registers, traceability matrices, test design records, test execution records, and automated coverage tools.
+
+Detailed coverage information may be maintained within a **test coverage matrix**, which identifies individual coverage items, associated tests, and their coverage status. The resulting measurements, identified coverage gaps, and associated limitations may be consolidated within a **test coverage report**, which may include a **test coverage summary** presenting the selected measures, applicable scope, counting criteria, and achieved results. Specialized measurements may also be presented through dedicated reports, such as a **code coverage report** generated by automated coverage tools.
+
+These work products represent possible documentation arrangements rather than mandatory documents with universally prescribed names or structures. For example, a traceability matrix may already contain sufficient information to determine the coverage status of individual requirements, eliminating the need for a separate test coverage matrix. Similarly, coverage measurements and identified gaps may be incorporated into test management dashboards, test progress reports, or test completion reports rather than maintained within a separate test coverage report. The following example illustrates how several coverage measures may be calculated and consolidated into a test coverage summary.
 
 !!! example "Calculating and interpreting test coverage for an online shop"
 
-    At a selected system testing milestone, an online shop team has 20 requirements and eight checkout scenarios within the defined testing scope. For a discount eligibility condition, the team has also identified two equivalence partitions representing eligible and ineligible conditions. Using the available test design and execution records, the team assesses the extent to which these items satisfy their respective coverage criteria. To calculate requirements coverage by execution, it counts each requirement for which at least one associated test has exercised relevant specified behavior. The available evidence shows that 15 distinct requirements satisfy this criterion, resulting in the following coverage measurement.
+    At a selected system testing milestone, assume that the online shop team has 20 requirements and eight checkout scenarios within the defined testing scope. For a discount eligibility condition, the team has also identified two equivalence partitions representing eligible and ineligible conditions. Using the available test design and execution records, the team determines that 15 distinct requirements have had relevant specified behavior exercised by at least one associated test. Under the established counting criterion, requirements coverage by execution is calculated as follows.
 
     $$
     \text{Requirements coverage by execution} =
     \frac{15}{20} \times 100 = 75\%
     $$
 
-    The same general calculation is applied to the other selected coverage measures using their respective coverage items and counting criteria. The resulting measurements are consolidated in the following test coverage summary, allowing the team to evaluate the extent of testing from several complementary perspectives.
+    Applying the same calculation principle to the other selected coverage items produces the following test coverage summary.
 
     | Coverage measure                        | Counting criterion                                                   | Calculation   | Result       |
     | --------------------------------------- | -------------------------------------------------------------------- | ------------- | ------------ |
@@ -368,58 +412,42 @@ The formulas associated with individual test design techniques apply this same p
     | Discount equivalence partition coverage | A test exercises an identified equivalence partition.                | 1/2 × 100     | 50%          |
     | Statement coverage                      | An executable statement within the selected code scope is exercised. | Not available | Not measured |
 
-    The results indicate that all requirements have been addressed by test design, while five requirements and two checkout scenarios have not yet satisfied their respective execution coverage criteria. The discount equivalence partition coverage identifies a more specific gap because the eligible condition has been exercised while the ineligible condition remains unexercised. However, satisfying a coverage criterion should be distinguished from obtaining a successful testing result. During the initial execution of TC-DISC-01 against Build A, the relevant discount calculation behavior was exercised, but the test failed and resulted in defect report DEF-001. Under the established requirements coverage criterion, REQ-DISC-01 contributes to execution coverage even though the observed behavior did not satisfy the requirement.
+    Although all requirements have been addressed by test design, five requirements and two checkout scenarios have not yet satisfied their respective execution coverage criteria. The discount equivalence partition coverage reveals a more specific gap because the eligible condition has been exercised while the ineligible condition remains unexercised. These differences help the team identify outstanding testing activities that may not be apparent from requirements coverage alone.
 
-    When interpreting the coverage summary, the team must also distinguish between measured coverage results and unavailable measurements. Since statement coverage has not been measured, the absence of a coverage result should not be interpreted as zero coverage. Similarly, the reported percentages should not be averaged into a single overall coverage percentage because they represent different and potentially overlapping coverage items. Each result should instead be evaluated according to its corresponding scope, counting criterion, and coverage objective.
+    Coverage results must also be distinguished from successful testing outcomes. During the initial execution of TC-DISC-01 against Build A, the relevant discount calculation behavior was exercised, but the test failed and resulted in defect report DEF-001. Under the established counting criterion, REQ-DISC-01 contributes to requirements coverage by execution even though the observed behavior did not satisfy the requirement.
 
-Coverage results should be evaluated against the coverage objectives and criteria established during [Test Planning](../test_planning/test_planning.md). When achieved coverage is below an established objective, the team identifies the uncovered items and evaluates their significance to determine whether additional test design or execution activities are required. These decisions should consider the associated product risks and testing objectives rather than rely solely on the difference between achieved and expected coverage percentages. Conversely, even 100 percent coverage establishes only that every applicable item within the defined scope has satisfied the selected coverage criterion. It does not independently establish that the application is correct, that all relevant testing conditions have been identified, or that the associated product risks have been sufficiently addressed. Coverage results should therefore be interpreted alongside test execution results, outstanding defects, and remaining testing limitations.
+    Since statement coverage has not been measured, its unavailable result should not be interpreted as zero coverage. Similarly, the reported percentages should not be averaged into a single overall coverage percentage because they represent different and potentially overlapping coverage items.
 
-Together, the information obtained through test monitoring, metrics, traceability, and coverage assessments provides a foundation for evaluating the current testing position, identifying outstanding work, and determining which matters require further attention. To support coordinated actions and informed decisions, this information must be communicated to the relevant participants and stakeholders in a form appropriate to their responsibilities and information needs. The following section examines **test progress reporting and escalation** and how testing information is communicated throughout the testing process.
+Coverage results should be evaluated against the objectives and criteria established during [Test Management: Test Planning](../test_planning/test_planning.md). When achieved coverage is below an established objective, the team identifies the uncovered items and considers their significance, associated product risks, and remaining testing objectives to determine whether additional test design or execution activities are required. Conversely, achieving 100% coverage establishes only that every applicable item within the defined scope has satisfied the selected coverage criterion. It does not independently establish that the application behaves correctly, that all relevant testing conditions have been identified, or that associated product risks have been sufficiently mitigated. Coverage measurements should therefore be interpreted alongside test execution results, outstanding defects, and remaining testing limitations.
+
+The information obtained through test monitoring, metrics, traceability, and coverage assessments provides a foundation for evaluating testing progress and determining which matters require further attention. To support coordinated actions and informed decisions, this information must be communicated to the relevant stakeholders. The following section examines **test progress reporting and escalation** and how testing information is communicated throughout the testing process.
 
 ## Test Progress Reporting and Escalation
 
-**Test reporting** involves communicating information about testing activities, results, and remaining risks to the relevant stakeholders. While test monitoring and control support the evaluation of testing progress and the determination of appropriate actions, test reporting ensures that the resulting information reaches the people responsible for coordinating activities, addressing problems, and making decisions. Effective reporting therefore involves more than presenting collected measurements, as it also communicates significant findings, their implications, and matters requiring further attention. The content and level of detail of reported information depend on its intended audience and purpose. For example, testers and developers may require detailed execution results and defect references to investigate observed problems, while test managers, project managers, and product owners may require consolidated information about testing progress, outstanding risks, and decisions affecting the agreed scope or schedule.
+**Test reporting** involves communicating information about testing activities, results, and remaining risks to the relevant stakeholders. While test monitoring and control support the evaluation of testing progress and the determination of appropriate actions, test reporting communicates significant findings, their implications, and matters requiring further attention. The content and level of detail depend on the intended audience and purpose. For example, testers and developers may require detailed execution results and defect references to investigate observed problems, while test managers, project managers, and product owners may require consolidated information about testing progress, outstanding risks, and decisions affecting the agreed scope or schedule.
 
-A **test progress report** communicates the current testing position while testing activities are in progress. Unlike individual execution records, which provide detailed evidence about particular test runs, a test progress report consolidates information across testing activities to provide stakeholders with an overview of achieved results, deviations from planned expectations, significant impediments, and anticipated subsequent activities. Its contents should reflect the established reporting requirements and the information needed to support decisions **(ISTQB, 2024, Section 5.3.2)**. The following table illustrates common reporting areas and the corresponding information that may be included in a test progress report.
+The principal reporting deliverable while testing activities are in progress is the **test progress report**, which consolidates information across testing activities to support the coordination of ongoing work and stakeholder decision-making **(ISTQB, 2024, Section 5.3.2)**. Unlike individual execution records, which provide evidence about particular test runs, a test progress report communicates the current testing position in relation to established objectives, planned activities, and anticipated developments. The following table illustrates common information that may be included in such a report.
 
-| Reporting area        | Information communicated                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| Reporting context     | Reporting period, applicable testing scope, application build or version, and relevant milestone. |
-| Testing progress      | Current position against planned activities, schedules, and milestones.                           |
-| Test results          | Summary of achieved results and significant findings.                                             |
-| Test metrics          | Relevant quantitative measures supporting the evaluation of testing activities.                   |
-| Test coverage         | Achieved coverage and significant outstanding coverage gaps.                                      |
-| Defect status         | Significant unresolved defects and relevant correction or verification activities.                |
-| Risks                 | Changes in identified risks, outstanding risk mitigation activities, and remaining uncertainties. |
-| Impediments           | Problems affecting the performance or completion of testing activities.                           |
-| Control actions       | Actions already implemented or planned in response to monitoring findings.                        |
-| Required decisions    | Matters requiring stakeholder agreement, intervention, or authorization.                          |
-| Subsequent activities | Planned activities and anticipated developments during the next reporting period.                 |
+| Reporting area        | Information communicated                                                                            |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Reporting context     | Reporting period, applicable testing scope, application build or version, and relevant milestone.   |
+| Testing progress      | Current position against planned activities, schedules, and milestones.                             |
+| Test results          | Summary of achieved results and significant findings.                                               |
+| Test metrics          | Relevant quantitative measures supporting the evaluation of testing activities.                     |
+| Test coverage         | Achieved coverage and significant outstanding coverage gaps.                                        |
+| Defect status         | Significant unresolved defects and relevant correction or verification activities.                  |
+| Risks                 | Changes in identified risks, outstanding risk mitigation activities, and remaining uncertainties.   |
+| Impediments           | Problems affecting the performance or completion of testing activities.                             |
+| Control actions       | Actions implemented or planned in response to monitoring findings.                                  |
+| Escalations           | Significant issues requiring intervention beyond existing working arrangements.                     |
+| Required decisions    | Matters requiring stakeholder agreement, intervention, or authorization.                            |
+| Subsequent activities | Planned activities and anticipated developments during the next reporting period.                   |
 
-A test progress report does not necessarily need to include every available measurement or individual test result. Information should be selected according to its relevance to the intended audience, established testing objectives, and decisions requiring attention, while detailed supporting records can remain accessible through references to test management systems, execution records, defect reports, and other relevant work products. In addition to determining what information should be communicated, teams need to establish how and when it should reach the intended recipients. As established during [Test Planning](../test_planning/test_planning.md), reporting arrangements may define the intended recipients, responsible participants, communication channels, and reporting frequency. During testing, these arrangements are applied according to the current circumstances and information needs, using different reporting approaches as illustrated in the following table.
+The information included in a test progress report may be derived from the test plan, test execution records, defect registers, risk registers, traceability matrices, coverage measurements, and monitoring and control records. Rather than reproducing every available measurement or individual test result, the report should consolidate information relevant to its intended recipients, with references to supporting records where additional detail or evidence is required. The extent and formality of reporting depend on the testing context, organizational practices, stakeholder information needs, and applicable contractual or regulatory requirements.
 
-| Reporting approach        | Application                                                                  | Possible communication channel                                    |
-| ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Continuous reporting      | Provides ongoing visibility into current testing information.                | Test management dashboard or shared status tracker.               |
-| Periodic reporting        | Communicates testing progress at agreed intervals.                           | Daily status update or weekly progress report.                    |
-| Milestone-based reporting | Communicates the testing position at a defined project or testing milestone. | Milestone report or review meeting.                               |
-| Event-driven reporting    | Communicates significant developments when they occur.                       | Direct notification, issue tracking system, or dedicated meeting. |
+As established during [Test Management: Test Planning](../test_planning/test_planning.md), reporting arrangements may define the intended recipients, responsible participants, communication channels, and reporting frequency. Depending on these arrangements, teams may use **continuous reporting** through a test status dashboard, **periodic reporting** through daily updates or weekly progress reports, **milestone-based reporting** at defined testing or project milestones, and **event-driven reporting** when significant developments occur. These approaches may be combined. For example, a dashboard may provide continuously updated execution and defect information, while a weekly progress report communicates significant developments and anticipated activities. However, when an issue requires immediate attention or intervention beyond the authority of the participants currently addressing it, routine reporting may need to be supplemented by escalation.
 
-These reporting approaches are not mutually exclusive and may be combined to address different information needs. For example, a test management dashboard may provide continuously updated execution and defect information, while a daily progress report communicates significant developments and planned activities. However, when an issue requires immediate attention or intervention beyond the authority of the participants currently addressing it, routine reporting arrangements may not be sufficient. In such circumstances, the issue may need to be escalated rather than communicated only through the next scheduled report.
-
-**Escalation** involves communicating a significant issue to participants with the appropriate responsibility or authority when it requires intervention, additional resources, coordination, or a decision beyond the ability or authority of those currently addressing it. Escalation may be necessary when an issue cannot be resolved through established working arrangements or when delaying its communication could have significant consequences for testing objectives or product risks. However, not every failed test, unresolved defect, or deviation from the test plan requires escalation. The need for escalation depends on the significance of the issue, its urgency, its potential consequences, and the authority available to address it. The following table illustrates circumstances that may require escalation and the reasons why additional intervention or decision-making may be necessary.
-
-| Circumstance                                                                | Reason for escalation                                                                            |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| A significant product risk remains insufficiently evaluated.                | Additional testing activities or decisions concerning remaining risk may be required.            |
-| A Critical defect is identified.                                            | Timely coordination and decisions concerning its consequences may be necessary.                  |
-| A required external dependency remains unavailable.                         | Resolution may require intervention from participants outside the testing team.                  |
-| Testing progress threatens an important milestone.                          | Changes to the schedule, resources, or planned activities may require authorization.             |
-| Required testing resources are insufficient.                                | Additional resources or changes to existing allocations may be necessary.                        |
-| A proposed change exceeds the agreed testing scope.                         | The appropriate stakeholders may need to evaluate and approve the change.                        |
-| Applicable exit criteria cannot be satisfied within the remaining schedule. | Decisions concerning further testing or completion with outstanding limitations may be required. |
-
-When escalation is considered necessary, the communicated information should allow the recipient to understand the issue, evaluate its significance, and determine an appropriate response. Rather than simply communicating that a problem exists, an escalation should identify the current situation, supporting evidence, affected activities or objectives, potential consequences, actions already taken, and the intervention or decision required. The following diagram illustrates how significant issues are evaluated, how the need for escalation is determined, and how the resulting actions and decisions are followed through subsequent monitoring.
+**Escalation** involves communicating a significant issue to participants with the appropriate responsibility or authority when additional intervention, resources, coordination, or decision-making is required. Circumstances that may warrant escalation include the identification of a critical defect, insufficient evaluation of a significant product risk, unavailable external dependencies, inadequate testing resources, threatened milestones, proposed changes exceeding the agreed testing scope, or difficulties satisfying applicable exit criteria. However, not every failed test, unresolved defect, or deviation from the test plan requires escalation. The decision depends on the significance and urgency of the issue, its potential consequences, and whether it can be addressed through existing working arrangements. When escalation is necessary, the communicated information should identify the issue, supporting evidence, affected activities or objectives, potential consequences, actions already taken, and the intervention or decision required. The following diagram illustrates how issues are evaluated, escalated where necessary, and followed through subsequent monitoring.
 
 ```mermaid
 flowchart LR
@@ -435,130 +463,477 @@ flowchart LR
     H -->|No| I["Continue routine monitoring"]
 ```
 
-As illustrated in the diagram, escalation does not itself resolve the reported issue but establishes a means of obtaining the intervention or decision required to address it. The resulting actions and decisions need to be communicated to the relevant participants, recorded where appropriate, and followed through subsequent monitoring to determine whether the issue has been sufficiently addressed or whether further intervention is necessary. The following example illustrates how this process may be applied when an unresolved external dependency threatens the achievement of planned testing objectives.
+Escalation does not itself resolve the reported issue but provides a means of obtaining the required intervention or decision. Agreed actions should therefore have assigned responsibilities and be followed through subsequent monitoring to determine their effectiveness. Significant escalations, unresolved impediments, required decisions, and associated control actions may be documented directly within the test progress report or maintained through supporting work products such as an **escalation log**, **issue log**, or **action log** when ongoing coordination and tracking are required. These records may be maintained within existing test management or project management systems without requiring separate documents. Regardless of the documentation approach, issues requiring immediate intervention should be communicated without waiting for the next scheduled report, while their subsequent status and outcomes should be incorporated into ongoing reporting. The following example illustrates how this approach may be applied to communicate the current testing position and required stakeholder intervention for the online shop.
 
-!!! example "Escalating an unavailable payment test environment"
+!!! example "Preparing a test progress report for an online shop"
 
-    As established during test monitoring and control, the external payment provider's test environment remains unavailable at the end of Day 2. Although the testing team can continue independent testing activities, it cannot independently restore the external environment. Since the impediment affects planned external payment integration testing and may prevent the achievement of established testing objectives, the test manager determines that intervention from the responsible stakeholders is required and communicates the issue without waiting for the next scheduled progress report. The following table illustrates the information communicated as part of this escalation.
+    At the end of Day 2 of the planned system testing period, the online shop team evaluates the progress of testing activities against the test plan. Although independent testing activities can continue, the external payment provider's test environment remains unavailable, threatening the integration testing scheduled for Days 3 and 4. The test manager communicates the issue to the responsible stakeholders without waiting for the next scheduled report and incorporates the escalation and associated control actions into the following test progress report.
 
-    | Escalation information        | Communicated details                                                                               |
-    | ----------------------------- | -------------------------------------------------------------------------------------------------- |
-    | Issue                         | The external payment provider's test environment remains unavailable.                              |
-    | Supporting references         | Project risk R-04, entry criterion EC-06, and milestone MS-02.                                     |
-    | Affected activities           | External payment integration testing planned for Days 3 and 4.                                     |
-    | Potential consequences        | Delayed execution and insufficient evidence concerning actual payment integration behavior.        |
-    | Actions already taken         | Independent testing activities have continued, and environment restoration has been requested.     |
-    | Escalation recipients         | Responsible project manager and external payment integration representative.                       |
-    | Required intervention         | Coordinate environment restoration and obtain an updated availability estimate.                    |
-    | Potential subsequent decision | Reassess the testing schedule or determine further actions if the environment remains unavailable. |
+    ```text
+    Test Progress Report
+    Online Shop
 
-    By communicating the affected testing activities, potential consequences, and required intervention, the escalation provides the responsible stakeholders with the information needed to coordinate an appropriate response rather than simply notifying them that payment testing is blocked. The testing team continues monitoring environment availability and communicates subsequent developments through the established reporting arrangements, including any resulting changes to the testing schedule or limitations affecting the achievement of testing objectives.
+    Test level: System testing
+    Reporting period: Days 1–2
+    Reporting point: End of Day 2
+    Prepared by: Test manager
 
-Throughout the testing process, test progress reporting and escalation allow stakeholders to remain informed about achieved results, significant developments, outstanding problems, and matters requiring intervention or decision-making. When testing reaches a defined completion point, the information accumulated through monitoring, reporting, and associated control activities needs to be consolidated to establish the final testing position for the applicable scope and communicate achieved outcomes, outstanding work, and remaining risks. The following section examines **test completion and completion reporting** and how testing activities are concluded in an organized manner.
+
+    1. Executive Summary
+
+    System testing activities are progressing within the
+    available testing scope. However, the external payment
+    provider's test environment remains unavailable, threatening
+    the completion of planned external payment integration
+    testing.
+
+    Independent testing activities are continuing, while the
+    environment availability issue requires intervention from
+    the responsible stakeholders.
+
+
+    2. Testing Progress Against the Plan
+
+    External payment integration testing is scheduled for
+    Days 3 and 4, with the required environment expected to
+    become available by the end of Day 2.
+
+    At the current reporting point, the following planning
+    conditions have not been satisfied:
+
+    - Milestone MS-02: Not achieved.
+    - Entry criterion EC-06: Not satisfied.
+
+    The affected integration testing activities cannot begin
+    until the required environment becomes available.
+
+    Independent discount, checkout, and simulated payment
+    recovery testing activities can continue according to
+    their established priorities and prerequisites.
+
+
+    3. Test Results and Metrics
+
+    Execution results are maintained within the associated
+    Test Execution Records.
+
+    The current reporting assessment identifies the unavailable
+    external payment environment as the principal impediment
+    affecting planned testing progress.
+
+    Consolidated execution counts, pass and failure rates,
+    and other applicable measurements must be obtained from
+    the execution records for the current reporting period.
+
+
+    4. Test Coverage
+
+    Testing activities that do not depend on the external
+    payment environment can continue to contribute to the
+    established coverage objectives.
+
+    Coverage requiring actual external payment integration
+    remains outstanding. Simulated payment recovery testing
+    cannot independently satisfy coverage criteria requiring
+    interaction with the actual external payment provider.
+
+    Detailed coverage information is maintained within the
+    applicable coverage and traceability records.
+
+
+    5. Defect Status
+
+    Identified defects and their current correction and
+    verification status are maintained within the Defect
+    Register.
+
+    Significant unresolved defects should be evaluated
+    alongside the outstanding integration activities when
+    reassessing testing priorities and schedule feasibility.
+
+    The complete defect status distribution for this
+    reporting point remains to be consolidated.
+
+
+    6. Risks and Impediments
+
+    6.1. Project Risk R-04
+
+    The previously identified risk concerning external
+    payment environment availability has materialized.
+
+    The resulting impediment threatens the planned integration
+    testing schedule and may affect the achievement of
+    applicable testing objectives and exit criteria.
+
+    6.2. Product Risk R-01
+
+    Additional evidence is required concerning duplicate
+    payment prevention and payment and order status
+    consistency under actual external integration conditions.
+
+    The extent of remaining product risk must be reassessed
+    as additional testing evidence becomes available.
+
+
+    7. Test Control Actions
+
+    The following actions have been determined in response
+    to the current monitoring findings:
+
+    - Coordinate restoration of the external payment
+      provider's test environment.
+    - Postpone dependent integration tests until the
+      applicable entry conditions are satisfied.
+    - Reassess the schedule for external payment integration
+      testing.
+    - Continue available independent testing activities
+      according to their established priorities.
+    - Monitor the implications for product risks, coverage
+      objectives, and applicable exit criteria.
+
+
+    8. Escalations and Required Decisions
+
+    Escalation reference: ESC-01
+    Status: Open
+    Escalated by: Test manager
+    Recipients: Project manager and external payment
+                integration representative
+
+    The external payment provider's test environment remains
+    unavailable despite being required for integration
+    testing scheduled during Days 3 and 4.
+
+    Environment restoration has been requested, and independent
+    testing activities are continuing where possible. However,
+    the testing team cannot independently resolve the external
+    environment availability issue.
+
+    Intervention is required from the responsible stakeholders
+    to coordinate environment restoration and obtain an updated
+    availability estimate.
+
+    If the environment remains unavailable, the testing
+    schedule must be reassessed and any changes affecting
+    agreed delivery arrangements must be evaluated by the
+    appropriate stakeholders.
+
+    Supporting references: R-04, EC-06, MS-02.
+
+
+    9. Planned Subsequent Activities
+
+    During the next reporting period, the testing team
+    should continue independent testing activities and
+    monitor external payment environment availability.
+
+    If the required environment becomes available, the team
+    should verify its readiness and determine whether the
+    postponed integration tests can be completed within the
+    remaining schedule.
+
+    Otherwise, the outstanding activities, associated risks,
+    and potential schedule changes should be evaluated and
+    communicated through the established reporting and
+    escalation arrangements.
+
+
+    10. Supporting Work Products
+
+    - Test Plan
+    - Test Case Specification
+    - Test Execution Records
+    - Defect Register
+    - Risk Register
+    - Traceability Matrix
+    - Test Coverage Records
+    - Monitoring and Control Records
+    ```
+
+    By consolidating this information within the test progress report, the team provides stakeholders with an overview of the current testing position, the consequences of the identified impediment, and the intervention required to support subsequent testing activities. The escalation reference allows further developments to be tracked without requiring the report to reproduce every communication or action associated with the issue.
+
+When testing reaches a defined completion point, the information accumulated through monitoring, reporting, and associated control activities provides a basis for evaluating achieved outcomes, outstanding work, and remaining risks. While test progress reporting supports the coordination of ongoing testing, completion reporting communicates the outcomes of a defined testing scope and establishes the arrangements required to conclude those activities. The following section examines these activities and their associated deliverables.
 
 ## Test Completion and Completion Reporting
 
-**Test completion** encompasses the activities performed to conclude testing at a defined completion point. These activities may take place at the end of a test level, iteration, release, or project, or when testing activities are discontinued. Test completion involves consolidating achieved results, evaluating outstanding work, preserving useful testing work products, transferring responsibilities where necessary, and identifying opportunities for improvement. It also provides stakeholders with a documented account of the testing outcomes and remaining limitations. However, reaching a completion point does not necessarily mean that all planned testing activities have been performed or that all established testing objectives have been achieved. Testing may conclude with outstanding defects, unexecuted tests, unmet exit criteria, or remaining product risks, requiring these circumstances to be evaluated and documented and the corresponding completion decisions to be made by participants with the appropriate responsibility and authority. The following table illustrates common activities performed during test completion.
+**Test completion** encompasses the activities performed to conclude testing at a defined completion point, such as the end of a test level, iteration, release, or project, or when testing activities are discontinued. These activities involve evaluating achieved outcomes, organizing testing evidence and outstanding work, preserving useful testware, managing the disposition of testing resources, and identifying opportunities for improvement. Their extent and organization depend on the testing context, applicable development lifecycle, and needs of subsequent work rather than following a universally prescribed sequence.
 
-| Test completion activity           | Purpose                                                                                                          |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Evaluation of testing outcomes     | Establish the extent to which testing objectives, planned activities, and exit criteria have been achieved.      |
-| Consolidation of testing evidence  | Bring together relevant test results, coverage measurements, defect information, and supporting records.         |
-| Identification of outstanding work | Identify unfinished testing activities, unresolved defects, unmet criteria, and remaining risks.                 |
-| Handover of outstanding matters    | Transfer relevant information and responsibilities to participants responsible for subsequent activities.        |
-| Preservation of testware           | Retain useful testing work products and evidence for maintenance, regression testing, and future development.    |
-| Release or transfer of resources   | Release or hand over testing environments, tools, accounts, and other resources according to subsequent needs.   |
-| Evaluation of testing practices    | Identify effective practices, encountered difficulties, and opportunities for improvement.                       |
-| Completion reporting               | Communicate the final testing position, achieved outcomes, limitations, and outstanding matters to stakeholders. |
+An important part of test completion is evaluating achieved outcomes against the expectations established during planning. As discussed in [Test Management: Test Planning](../test_planning/test_planning.md), **exit criteria** define the conditions used to evaluate whether particular testing activities can be concluded. Their evaluation involves examining available execution results, achieved coverage, defect status, and remaining risks. Reaching a planned completion point does not necessarily mean that all exit criteria have been satisfied, since testing may conclude with outstanding defects, unexecuted tests, or remaining product risks when the associated consequences have been evaluated and the decision has been made by participants with the appropriate responsibility and authority.
 
-These activities may overlap and do not necessarily follow a fixed sequence, as their extent depends on the nature of the completed testing activities, the applicable development lifecycle, and the needs of subsequent work. An important part of test completion is evaluating the achieved outcomes against the expectations established during planning. As discussed in [Test Planning](../test_planning/test_planning.md), **exit criteria** define the conditions used to evaluate whether particular testing activities can be concluded. During test completion, the team consolidates the available evidence and records the final position against these criteria. Where criteria remain unmet, the associated limitations, reasons, and potential consequences should be documented together with any agreed decisions concerning further testing or the conclusion of existing activities.
+When testing concludes with outstanding work, an organized **handover** establishes the activities requiring further attention, the prerequisites for continuing them, and the participants responsible for their completion. Supporting subsequent work also requires preserving relevant testware and associated evidence while determining which testing environments, tools, accounts, and other resources should be retained, released, decommissioned, or transferred. These arrangements should ensure that the information and resources required for outstanding verification, regression testing, maintenance, and subsequent development remain accessible where appropriate. However, transferring an unresolved defect does not establish that it has been corrected, just as transferring responsibility for a remaining risk does not establish that the risk has been accepted.
 
-Since outstanding work may require continued attention after the current testing activities have concluded, the corresponding information and responsibilities should be transferred to the appropriate participants through an organized handover. This allows subsequent activities to proceed with an understanding of what remains outstanding, why it could not be completed, and what conditions or actions are required to address it. The following table illustrates common matters requiring handover and the information needed to support their subsequent handling.
+Beyond concluding the current testing activities, test completion provides an opportunity to evaluate the effectiveness of the practices employed. Through retrospective activities or other forms of review, teams may identify successful practices, encountered difficulties, and opportunities for improvement. For example, delayed environment availability may indicate a need for earlier readiness checks, repeated requirement clarification may reveal opportunities to improve collaboration and review activities, and underestimated preparation effort may indicate a need to revise estimation assumptions. Similarly, repetitive regression testing may reveal opportunities for automation, while delayed communication of significant impediments may indicate a need to refine escalation arrangements. The resulting **lessons learned** should inform subsequent test strategies, risk assessments, test plans, and testing practices, with agreed improvements assigned to responsible participants and followed through to implementation.
 
-| Outstanding matter             | Information required for handover                                                                                         |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Unexecuted test cases          | Test case references, reasons for non-execution, associated requirements or risks, and conditions required for execution. |
-| Unresolved defects             | Defect references, current status, severity, priority, supporting evidence, and responsible participants.                 |
-| Pending confirmation testing   | Associated defect and test case references, expected correction, and applicable verification conditions.                  |
-| Outstanding regression testing | Affected application areas, selected regression tests, and reasons for remaining execution.                               |
-| Remaining product risks        | Risk references, current assessment, supporting evidence, outstanding mitigation activities, and responsible risk owners. |
-| Unresolved impediments         | Description of the impediment, affected activities, actions already taken, and required follow-up.                        |
-| Unmet exit criteria            | Applicable criterion, reason for non-achievement, associated consequences, and recorded decisions.                        |
+As discussed in [Fundamentals of Testing: Testware and Deliverables](../../fundamentals_of_testing/level_1/level_1.md#testware-and-deliverables), testing work products may serve as deliverables when their provision or communication to stakeholders has been agreed. During test completion, the team consolidates the relevant work products, prepares the required reporting and handover documentation, and makes the agreed deliverables available to their intended recipients. The following table illustrates work products that may result from these activities and the information they contain.
 
-The handover should make the current situation, supporting evidence, subsequent responsibilities, and agreed next actions clear. Its purpose is to maintain continuity between completed testing activities and the work that remains to be performed, rather than establish that the transferred matters have been resolved. Transferring an unresolved defect does not establish that it has been corrected, while transferring responsibility for a remaining risk does not establish that the risk has been accepted.
+| Test completion activity      | Associated work product         | Information maintained                                              |
+| ----------------------------- | ------------------------------- | --------------------------------------------------------------------|
+| Evaluating testing outcomes   | Exit criteria evaluation record | Criterion status, supporting evidence, and limitations.             |
+| Handing over outstanding work | Test handover record            | Outstanding activities, prerequisites, and responsibilities.        |
+| Preserving testware           | Testware archive                | Retained testware and associated supporting evidence.               |
+| Organizing preserved testware | Testware inventory              | Preserved items, versions, storage locations, and access details.   |
+| Managing testing resources    | Test resource handover record   | Resource disposition, ownership, and access arrangements.           |
+| Evaluating testing practices  | Lessons learned report          | Successful practices, encountered difficulties, and recommendations.|
+| Establishing improvements     | Test improvement action log     | Improvement actions, assigned responsibilities, and progress.       |
+| Reporting testing outcomes    | Test completion report          | Consolidated testing outcomes, limitations, and decisions.          |
 
-Beyond transferring outstanding matters, test completion also involves preserving useful **testware** and other testing work products that may support subsequent testing, development, and maintenance activities. Test cases, automated tests, test data definitions, environment configurations, execution records, coverage results, defect reports, and traceability relationships may provide valuable information beyond the completion point at which they were originally produced or used. The following table illustrates how preserved testing work products may contribute to future activities.
+The agreed deliverables may be organized within a **test delivery package**, bringing together the applicable reports, preserved testware, supporting evidence, and references to information maintained within established systems. A testware archive may form part of this package, providing access to test conditions, test cases, automated test scripts, test data definitions, environment configurations, execution records, defect reports, and traceability records required for subsequent work. Where necessary, a testware inventory identifies the applicable versions, storage locations, and access arrangements. The delivery package does not necessarily represent a physical folder or require additional copies of existing work products, since its contents may be made available through version-controlled repositories, test management systems, or other established information systems. The selection of delivered and preserved material should reflect stakeholder needs, anticipated subsequent use, and applicable security, confidentiality, contractual, regulatory, and data retention requirements.
 
-| Preserved work product          | Possible subsequent use                                                              |
-| ------------------------------- | ------------------------------------------------------------------------------------ |
-| Test conditions and test cases  | Regression testing, test design maintenance, and evaluation of changed requirements. |
-| Automated test scripts          | Repeated execution during subsequent development and maintenance activities.         |
-| Test data definitions           | Preparation of consistent and representative testing data.                           |
-| Test environment configurations | Recreation or maintenance of required testing environments.                          |
-| Test execution records          | Investigation of historical results and comparison between application versions.     |
-| Defect reports                  | Investigation of recurring problems and verification of outstanding corrections.     |
-| Traceability records            | Change impact analysis and identification of relevant testing evidence.              |
-| Test plans and reports          | Evaluation of previous estimates, testing decisions, and achieved outcomes.          |
+The principal reporting deliverable at test completion is the **test completion report**, also commonly referred to as a **test summary report**. Unlike a test progress report, which communicates the current testing position while activities remain in progress, a test completion report provides stakeholders with a consolidated account of testing outcomes at a defined completion point, including the extent to which testing objectives and exit criteria have been satisfied, significant deviations from the test plan, achieved results and coverage, outstanding defects, remaining risks, and lessons learned **(ISTQB, 2024, Section 5.3.2)**. Where applicable, it also documents outstanding work, handover arrangements, testware preservation, resource disposition, and decisions concerning the conclusion of testing.
 
-Preserved work products should remain identifiable, accessible to authorized participants, and associated with the relevant application versions where applicable. Their retention should also consider applicable security, confidentiality, and data retention requirements. Not every temporary testing artifact needs to be retained, and the selection of preserved material should reflect its anticipated value and applicable requirements. Similar considerations apply to the testing environments, tools, accounts, and other resources used during testing, which may be released, decommissioned, or transferred when they are no longer required for the completed activities. Resources needed for outstanding verification, regression testing, maintenance, or subsequent development may remain available under appropriate ownership and access arrangements.
+The report draws upon information maintained throughout the testing process, including the test plan, test execution records, defect register, risk register, traceability matrix, coverage measurements, test progress reports, and monitoring and control records. Rather than reproducing the detailed contents of these work products, it consolidates their significant findings and provides references to the supporting evidence. Depending on the testing context, the outcomes of completion activities may be incorporated directly into the report or maintained through separate supporting work products when independent approval, ongoing coordination, detailed historical records, or evidence for contractual or regulatory purposes is required. In other contexts, a consolidated test completion report accompanied by relevant testware and supporting evidence may constitute a sufficient final testing delivery package. The following example demonstrates this approach by bringing together the testing outcomes, remaining limitations, and proposed arrangements for subsequent work within the online shop's test completion report.
 
-In addition to preserving work products and arranging subsequent responsibilities, test completion provides an opportunity to evaluate the effectiveness of the testing activities that have been performed. Through retrospective activities or other forms of review, teams can identify practices that contributed to successful testing outcomes, difficulties that affected testing, and improvements that may benefit subsequent work. Such evaluations allow experience gained during the completed testing activities to inform future decisions rather than remain limited to the circumstances in which it was obtained. The following table illustrates how difficulties encountered during testing may be translated into opportunities for improvement.
+!!! example "Preparing a test completion report for an online shop"
 
-| Observed difficulty                                             | Possible improvement                                                                    |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Test environment availability delayed execution.                | Introduce earlier environment readiness checks and dependency coordination.             |
-| Requirements required repeated clarification.                   | Increase collaboration and review activities before test design begins.                 |
-| Test preparation required more effort than estimated.           | Review estimation assumptions and use actual effort information in subsequent planning. |
-| Repetitive regression testing consumed significant effort.      | Evaluate suitable opportunities for test automation.                                    |
-| Missing traceability relationships complicated impact analysis. | Improve the establishment and maintenance of traceability records.                      |
-| Important impediments were communicated too late.               | Refine reporting arrangements and escalation criteria.                                  |
+    At the planned completion point for the online shop system testing activities, the external payment provider's test environment remains unavailable. The team evaluates the available testing evidence, identifies outstanding work, establishes proposed arrangements for subsequent testing, and reviews the effectiveness of the testing practices employed. The resulting information is consolidated within the following draft test completion report for stakeholder review.
 
-To ensure that the findings from these reviews contribute to subsequent testing activities, improvement actions should be sufficiently specific to support their implementation. Where appropriate, the team records the intended improvement, responsible participants, and expected follow-up. The resulting information can inform subsequent test strategies, risk assessments, test plans, and testing practices, allowing experience from completed testing activities to contribute to the continuous improvement of test management.
+    ```text
+    Test Completion Report
+    Online Shop
 
-The information consolidated throughout test completion provides a foundation for preparing a **test completion report**, which summarizes the testing outcomes at a defined completion point. Unlike a test progress report, which communicates the current testing position while activities remain in progress, a test completion report consolidates the final position for the applicable testing scope. It provides stakeholders with information about achieved results, outstanding limitations, and the extent to which established testing objectives and exit criteria have been satisfied **(ISTQB, 2024, Section 5.3.2)**. The following table illustrates common reporting areas and the corresponding information that may be included in a test completion report.
+    Test level: System testing
+    Testing period: 7–11 December 2026
+    Completion point: End of the planned testing period
+    Report status: Draft – pending stakeholder review
 
-| Reporting area                | Information communicated                                                                                 |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Completion context            | Applicable testing scope, application build or version, testing period, and completion point.            |
-| Testing objectives            | Established testing objectives and the extent to which they have been achieved.                          |
-| Testing activities            | Summary of performed testing activities and applicable test levels, types, or approaches.                |
-| Deviations from the test plan | Significant differences between planned and actual activities, including their reasons and consequences. |
-| Test results and metrics      | Consolidated testing results and relevant quantitative measurements.                                     |
-| Test coverage                 | Achieved coverage and significant outstanding coverage gaps.                                             |
-| Defect status                 | Significant resolved and unresolved defects, including relevant verification limitations.                |
-| Exit criteria evaluation      | Final assessment of applicable exit criteria, including criteria that remain unmet.                      |
-| Remaining risks               | Residual product risks, outstanding mitigation activities, and uncertainties.                            |
-| Outstanding work              | Unfinished testing activities and agreed handover arrangements.                                          |
-| Lessons learned               | Significant observations and recommended improvements for subsequent testing activities.                 |
-| Completion decisions          | Recorded decisions concerning the conclusion of testing and any associated conditions or limitations.    |
-| Supporting references         | References to relevant testware, execution evidence, defect reports, and other supporting work products. |
 
-The content and level of detail of a test completion report depend on its purpose, intended audience, and applicable reporting requirements. The report should provide sufficient information to understand the achieved testing outcomes, the significance of remaining limitations, and the reasoning behind completion decisions without unnecessarily reproducing the detailed records maintained throughout testing. References to supporting work products allow stakeholders to examine more detailed evidence where necessary. The following example illustrates how test completion activities and their resulting information may be organized when some planned testing activities remain incomplete.
+    1. Executive Summary
 
-!!! example "Concluding system testing for an online shop"
+    The planned testing period has ended with outstanding external
+    payment integration testing. Although independent testing
+    activities have been performed, the available evidence does
+    not establish that all applicable exit criteria have been
+    satisfied. Authorization to conclude the current testing
+    activities remains pending.
 
-    At the planned completion point for the online shop testing activities, the external payment provider's test environment remains unavailable. Although independent discount, checkout, and simulated payment recovery testing activities have been performed, some planned external payment integration testing remains incomplete. To establish the final testing position for the current testing scope, the team evaluates the available evidence against the established exit criteria and records the outstanding limitations. The following table presents an extract of this evaluation, focusing on the exit criteria affected by the unresolved environment availability issue.
 
-    | Exit criterion | Completion status | Explanation                                                                                 |
-    | -------------- | ----------------- | ------------------------------------------------------------------------------------------- |
-    | XC-01          | Not met           | Some designated High priority test cases remain unexecuted.                                 |
-    | XC-03          | Not met           | Required external payment integration testing has not been completed successfully.          |
-    | XC-04          | Not met           | Required execution coverage has not been achieved for all designated critical requirements. |
+    2. Testing Scope and Objectives
 
-    Although this extract does not represent the complete completion assessment, it identifies significant limitations that need to be considered when determining whether the current testing activities can be concluded. If the authorized stakeholders decide to conclude these activities despite the unmet exit criteria, the team records the decision and establishes appropriate arrangements for addressing the outstanding work, preserving relevant testing evidence, and communicating the remaining limitations. The resulting completion activities are illustrated in the following table.
+    System testing was planned to evaluate discount calculations,
+    checkout behavior, payment recovery, payment and order status
+    consistency, and external payment integration, together with
+    the applicable regression testing activities.
 
-    | Completion activity     | Resulting action                                                                                                                   |
-    | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-    | Outstanding testing     | Identify the unexecuted external payment integration tests and their execution prerequisites.                                      |
-    | Product risk evaluation | Reassess R-01 using the available payment recovery and integration evidence.                                                       |
-    | Project impediment      | Record the unresolved environment availability issue associated with R-04.                                                         |
-    | Handover                | Assign responsibility for coordinating environment restoration and completing outstanding integration testing.                     |
-    | Testware preservation   | Retain payment test cases, simulated recovery results, environment configuration information, and traceability records.            |
-    | Process improvement     | Introduce earlier verification of external environment availability during subsequent test planning.                               |
-    | Completion reporting    | Document unmet exit criteria, remaining testing limitations, outstanding responsibilities, and the authorized completion decision. |
+    The testing objectives and planned activities are defined
+    within the Test Plan.
 
-    Through these completion activities, the team establishes a documented account of the achieved testing outcomes and arrangements for addressing matters that remain outstanding. Concluding the current testing activities does not establish that the outstanding payment integration tests are no longer required or that the associated product risks have been sufficiently addressed. These matters remain visible through the completion report and supporting records until the appropriate subsequent actions or decisions have been taken.
 
-As illustrated in the preceding example, a test completion report provides evidence to support decisions concerning further testing, subsequent development activities, and the acceptance of remaining risks. However, preparing the report or concluding testing activities does not independently authorize the release of the application. Such decisions remain the responsibility of stakeholders with the appropriate authority and should consider testing evidence alongside other relevant information. The completion report therefore supports informed decision-making by establishing what has been achieved, what remains outstanding, and which limitations need to be considered when determining subsequent actions.
+    3. Testing Activities and Results
 
-Effective test management connects the establishment of a test strategy, the assessment of risks, the planning of testing activities, the management of defects, and the continuous evaluation of testing outcomes. Together, these activities provide a structured foundation for organizing testing, adapting to changing circumstances, and supporting informed decisions throughout the software development lifecycle. Having examined these activities and their associated work products individually, the following [Test Management Summary](../summary.md) brings these concepts together through consolidated examples of how they contribute to the management of software testing.
+    Independent discount, checkout, and simulated payment recovery
+    testing activities have been performed.
+
+    During discount testing against Build A, test case TC-DISC-01
+    identified an incorrect discount calculation, resulting in
+    defect report DEF-001. The problem was reproduced during
+    execution RUN-002.
+
+    Following implementation of the correction, confirmation
+    testing against Build B produced the expected result, as
+    recorded in execution RUN-003.
+
+    Detailed execution results and applicable build information
+    are maintained within the Test Execution Records. Consolidated
+    execution metrics and the complete defect status distribution
+    must be confirmed from the applicable reporting records before
+    the report is finalized.
+
+
+    4. Deviations from the Test Plan
+
+    The external payment provider's test environment was expected
+    to become available by the end of Day 2 to support integration
+    testing during Days 3 and 4.
+
+    The environment remained unavailable throughout the planned
+    testing period, preventing achievement of milestone MS-02
+    and satisfaction of entry criterion EC-06.
+
+    Independent testing activities continued where possible,
+    while the environment availability issue was communicated
+    to the responsible stakeholders through escalation ESC-01.
+
+
+    5. Test Coverage
+
+    Required execution coverage has not been achieved for all
+    designated critical requirements because some planned
+    external payment integration tests remain unexecuted.
+
+    Although simulated payment recovery testing provides evidence
+    concerning selected recovery behavior, it does not replace
+    evidence obtained through actual external payment integration
+    testing.
+
+    Detailed coverage measurements and uncovered items are
+    maintained within the applicable coverage and traceability
+    records.
+
+
+    6. Exit Criteria Evaluation
+
+    The following exit criteria remain unmet:
+
+    XC-01 – Not met
+
+    Some designated High priority test cases remain unexecuted.
+
+    XC-03 – Not met
+
+    Required external payment integration testing has not been
+    completed successfully.
+
+    XC-04 – Not met
+
+    Required execution coverage has not been achieved for all
+    designated critical requirements.
+
+    The evaluation of the remaining exit criteria must be
+    confirmed against the available evidence before the
+    completion decision is finalized.
+
+
+    7. Remaining Risks and Limitations
+
+    Product risk R-01, concerning duplicate payment charges
+    and incorrect order status following payment recovery,
+    requires further evaluation using actual external payment
+    integration evidence.
+
+    Project risk R-04 has materialized as an environment
+    availability impediment and remains unresolved.
+
+    The applicable risk assessments and supporting information
+    are maintained within the Risk Register.
+
+
+    8. Outstanding Work and Handover
+
+    The following arrangements are proposed if the responsible
+    stakeholders authorize the conclusion of the current
+    testing activities.
+
+    8.1. Environment Restoration
+
+    The test manager and payment integration representative
+    should coordinate restoration of the external payment
+    provider's test environment and confirm its readiness.
+
+    8.2. Outstanding Test Execution
+
+    The assigned testing team should complete the outstanding
+    integration tests once environment availability, access,
+    configuration, and the applicable application build have
+    been verified.
+
+    The resulting execution and coverage records should be
+    updated accordingly.
+
+    8.3. Product Risk Reassessment
+
+    The product risk owner should reassess R-01 using the
+    additional integration testing evidence and communicate
+    any remaining uncertainties to the relevant stakeholders.
+
+    The proposed responsibilities and handover arrangements
+    remain subject to confirmation by the receiving participants.
+
+
+    9. Testware Preservation
+
+    The following work products should remain accessible to
+    support outstanding testing and subsequent maintenance:
+
+    - Discount, checkout, and payment integration test cases.
+    - Test execution records, including RUN-001 to RUN-003.
+    - Simulated payment recovery testing results.
+    - Relevant test data and environment configurations.
+    - Defect records and associated verification evidence.
+    - Requirements and risk traceability records.
+    - Test planning, coverage, and reporting information.
+
+    These work products should remain within their established
+    test management systems and repositories, with applicable
+    versions and access arrangements preserved.
+
+
+    10. Resource Disposition
+
+    The payment simulation environment and test management
+    workspace should remain available to support outstanding
+    integration and subsequent regression testing activities.
+
+    Temporary testing accounts and other resources should be
+    reviewed and released where no longer required, while
+    authorized access necessary for outstanding work should
+    be retained.
+
+    The proposed resource arrangements must be confirmed
+    before resources are released or transferred.
+
+
+    11. Lessons Learned and Recommended Improvements
+
+    11.1. Effective Practices
+
+    Continuing independent testing activities when an external
+    dependency was unavailable reduced disruption to testing
+    activities that did not depend on that environment.
+
+    This approach should be retained during subsequent testing.
+
+    11.2. Identified Improvement
+
+    External dependency readiness should be verified earlier
+    during test preparation to identify potential availability
+    problems before dependent activities are scheduled.
+
+    11.3. Proposed Improvement Action
+
+    Action reference: IMP-01
+    Proposed owner: Test manager
+    Implementation: Next test planning cycle
+
+    Introduce earlier external environment readiness checks
+    and coordinate availability with the responsible provider
+    representatives.
+
+    Implementation should be verified by reviewing the updated
+    readiness checks and corresponding test schedule.
+
+
+    12. Completion Decision
+
+    Decision status: Pending authorization.
+
+    The responsible stakeholders must determine whether testing
+    should continue or whether the current testing activities
+    may conclude with the documented limitations.
+
+    If completion is authorized despite the unmet exit criteria,
+    the decision, associated conditions, remaining risks, and
+    agreed responsibilities for outstanding work must be recorded.
+
+    Release authorization is outside the scope of this decision.
+
+
+    13. Supporting Work Products
+
+    - Test Plan
+    - Test Case Specification
+    - Test Execution Records
+    - Defect Register
+    - Risk Register
+    - Traceability Matrix
+    - Test Coverage Records
+    - Monitoring and Control Records
+    - Test Progress Reports
+    - Escalation Record ESC-01
+    ```
+
+    The report provides stakeholders with a consolidated account of the testing outcomes, remaining limitations, and proposed arrangements for subsequent work. Detailed testing evidence remains accessible through the referenced work products without requiring its reproduction within the report.
+
+Although a test completion report supports decisions concerning further testing, subsequent development activities, and the acceptance of remaining risks, preparing the report or concluding testing activities does not independently authorize the release of the application. Release decisions remain the responsibility of stakeholders with the appropriate authority and should consider testing evidence alongside other relevant information.
+
+Effective test management connects the establishment of a test strategy, the assessment of risks, the planning of testing activities, the management of defects, and the continuous evaluation of testing outcomes. Having examined these activities and their associated work products individually, the following [Test Management Summary](../summary.md) consolidates the concepts and relationships that contribute to the management of software testing throughout the software development lifecycle.
