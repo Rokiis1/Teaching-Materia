@@ -12,19 +12,19 @@
 
 ## How Iterative, Incremental, and Agile Approaches Organize Work
 
-**Iterative and incremental development** provide ways to organize development through repeated cycles and successive portions of functionality, while **Agile software development** provides values and principles that guide how teams organize and adapt their work. Requirements, design, implementation, and testing remain relevant activities, but rather than organizing them primarily around development phases for the entire product, teams can perform and revisit these activities across smaller portions of work. The organization of this work depends on the objectives of the chosen approach: iterative development emphasizes refining a solution through repeated cycles, whereas incremental development emphasizes extending a product by adding functionality in successive portions.
+**Iterative development** emphasizes refining a solution through repeated cycles, while **incremental development** focuses on extending a product by adding functionality in successive portions. **Agile software development**, on the other hand, provides values and principles that guide how teams organize and adapt their work. Requirements, design, implementation, and testing remain relevant activities, but rather than organizing them primarily around development phases for the entire product, teams can perform and revisit these activities across smaller portions of work.
 
-Although iterative and incremental development can be used independently, Agile teams commonly combine them to support collaboration, frequent delivery of working software, and adaptation based on feedback. Combining these approaches enables teams to evaluate the results of completed work and use what they learn to influence subsequent development decisions. The following diagram illustrates this general feedback pattern rather than prescribing a specific development lifecycle.
+Although iterative and incremental development can be used independently, Agile teams commonly combine them to support collaboration, frequent delivery of working software, and adaptation based on feedback. The following diagram illustrates how development, testing, and stakeholder feedback can influence subsequent work without prescribing a specific development lifecycle.
 
 ```mermaid
 flowchart LR
-    A["Select and plan work"] --> B["Develop or refine software"]
-    B --> C["Evaluate results and gather feedback"]
-    C --> D["Adapt subsequent work"]
+    A["Plan requirements and development activities"] --> B["Develop or refine functionality"]
+    B --> C["Test functionality and gather stakeholder feedback"]
+    C --> D["Identify corrections, improvements, and new development needs"]
     D --> A
 ```
 
-Testing contributes to this feedback by providing information about the quality of newly developed or refined functionality and its effects on the existing product. Together with feedback from stakeholders, this information helps teams determine whether existing functionality requires further refinement or development should progress toward additional capabilities. Understanding how these decisions influence the organization of development requires examining the distinct characteristics of each approach, beginning with **Iterative Development**.
+Testing contributes to this process by providing information about the quality of newly developed or refined functionality, its effects on the existing product, and any remaining risks. For example, testing may reveal that newly introduced functionality adversely affects previously implemented behavior, requiring corrective work before additional capabilities can be introduced. The following sections examine how each approach organizes development and incorporates such findings, beginning with **Iterative Development**.
 
 ## Iterative Development
 
@@ -32,23 +32,47 @@ Testing contributes to this feedback by providing information about the quality 
 
 ![Iterative development diagram](./assets/images/iterative_development.png)
 
-Each iteration is organized around particular objectives that determine which development activities are required, such as clarifying requirements, revising designs, modifying implementation, and evaluating the resulting solution. These activities may overlap or be revisited within an iteration rather than following a strictly linear sequence, with testing and stakeholder feedback providing information about the characteristics of the current solution, its limitations, and potential areas for improvement. For example, an online shop team might initially implement a basic product search to establish its essential behavior. After evaluating the initial implementation, the team may identify limitations in the relevance of search results and refine the search logic in a subsequent iteration. Further evaluation may reveal performance limitations, leading to changes in how search queries are processed.
+Each iteration is organized around particular objectives that determine which development activities are required, such as clarifying requirements, revising designs, modifying implementation, and evaluating the resulting solution. These activities may overlap or be revisited within an iteration rather than follow a strictly linear sequence. Testing and stakeholder feedback help identify limitations in the current solution and establish objectives for subsequent iterations, as illustrated in the following example.
 
-Through this process, each iteration builds upon the knowledge and results of preceding iterations, progressively improving the solution without necessarily introducing additional functionality or resulting in a separate release. This emphasis on **progressive refinement through repeated cycles** distinguishes iterative development from **Incremental Development**, examined in the following section, where the primary objective is to extend the capabilities of the product.
+!!! example "Refining product search through successive iterations"
+
+    An online shop team develops product search functionality through successive iterations. Rather than attempting to establish an optimal search solution during the initial implementation, the team progressively refines its behavior based on the findings obtained during each iteration.
+
+    | Iteration   | Development objective            | Evaluation findings                                                          |
+    | ----------- | -------------------------------- | -----------------------------------------------------------------------------|
+    | Iteration 1 | Implement basic product search.  | Search results are returned, but their relevance is insufficient.            |
+    | Iteration 2 | Refine the search ranking logic. | Search relevance improves, but response times are too long.                  |
+    | Iteration 3 | Optimize search query processing.| Response times improve while the established search relevance is maintained. |
+
+    Throughout these iterations, the primary functionality remains product search, while its behavior and quality characteristics are progressively improved.
+
+Individual iterations do not necessarily introduce additional functionality or result in separate software releases. This emphasis on **progressive refinement through repeated cycles** distinguishes iterative development from **Incremental Development**, examined in the following section, where the primary objective is to extend the capabilities of the product.
 
 ## Incremental Development
 
-**Incremental development** organizes development into successive portions of functionality called **increments**, through which the capabilities of a product are progressively extended. Instead of developing the entire product as a single unit, teams divide its intended functionality into smaller portions that can be developed and integrated progressively. Each increment contributes additional capabilities to the existing product, as illustrated in the following diagram.
+**Incremental development** organizes development into successive portions of functionality called **increments**. Rather than developing the entire product as a single unit, teams develop and integrate these portions progressively, with each increment extending the capabilities of the existing product, as illustrated in the following diagram.
 
 ![Incremental development diagram](./assets/images/incremental_development.png)
 
-The organization of increments depends on factors such as business priorities, functional dependencies, architectural considerations, and the value that individual capabilities provide. Functionality that establishes a foundation for subsequent development may need to be introduced earlier, while other capabilities can be developed independently or added later. Each increment therefore involves the development and testing activities necessary to establish the selected functionality and evaluate its operation within the existing product. For example, an online shop team might initially develop a product catalogue that enables customers to browse and search for products, followed by a shopping cart that allows customers to select products and manage quantities. A subsequent increment may introduce checkout functionality to support order submission, progressively extending the product from a catalogue into an online shopping solution.
+The organization of increments depends on factors such as business priorities, functional dependencies, architectural considerations, and the value that individual capabilities provide. Functionality that establishes a foundation for subsequent development may need to be introduced earlier, while other capabilities can be developed independently or added later. Each increment involves the development and testing activities necessary to establish the selected functionality and evaluate its operation within the existing product, as illustrated in the following example.
 
-Although each increment extends the capabilities of the product, the decision to release that functionality depends on product readiness and delivery objectives. Teams may release individual increments or combine several increments into a single release, while also applying iterative development to refine existing functionality as new capabilities are introduced. The following section examines **Agile Software Development** and how its values and principles guide teams in organizing and adapting their work when combining these development approaches.
+!!! example "Extending an online shop through successive increments"
+
+    An online shop team organizes development into increments that introduce complementary capabilities. The sequence reflects functional dependencies, as customers need to select products before proceeding to checkout.
+
+    | Increment   | Introduced functionality | Resulting product capabilities                                      |
+    | ----------- | ------------------------ | ------------------------------------------------------------------- |
+    | Increment 1 | Product catalogue        | Customers can browse and search for products.                       |
+    | Increment 2 | Shopping cart            | Customers can browse, select products, and manage their quantities. |
+    | Increment 3 | Checkout                 | Customers can browse, select products, and submit orders.           |
+
+    Each increment introduces additional functionality while retaining the capabilities established by preceding increments, progressively transforming the product catalogue into an online shopping solution.
+
+The completion of an increment does not necessarily result in a software release. Depending on product readiness and delivery objectives, teams may release individual increments or combine several increments into a single release. Incremental development can also be combined with iterative development to refine existing functionality as new capabilities are introduced. The following section examines **Agile Software Development** and how its values and principles guide teams in organizing and adapting their work when combining these approaches.
 
 ## Agile Software Development
 
-**Agile software development** is an overarching approach to software development that commonly builds upon **iterative and incremental development**, combining progressive refinement with the gradual addition of product capabilities. While iterative and incremental development describe how development work can be structured, Agile provides values and principles that guide how teams organize, perform, and adapt that work. These values and principles are established in the [Manifesto for Agile Software Development](https://agilemanifesto.org/), published in 2001 and commonly called the **Agile Manifesto**, which emphasizes collaboration, the delivery of valuable working software, and responsiveness to change. Its four fundamental values establish priorities that guide development decisions.
+**Agile software development** is an approach guided by the values and principles established in the [Manifesto for Agile Software Development](https://agilemanifesto.org/), published in 2001 and commonly called the **Agile Manifesto**. Although Agile commonly incorporates iterative and incremental development, its defining characteristics concern how teams collaborate, deliver value, and respond to change. The four fundamental values establish relative priorities that guide development decisions.
 
 | Agile value                      | Explanation                                                                                                                                    |
 | -------------------------------- | -----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -57,7 +81,7 @@ Although each increment extends the capabilities of the product, the decision to
 | **Customer collaboration**       | Value customer collaboration over contract negotiation, encouraging ongoing cooperation to establish and refine a shared understanding.        |
 | **Responding to change**         | Value responding to change over following a plan, enabling teams to adapt their work as requirements, priorities, and circumstances evolve.    |
 
-These values do not imply that processes, tools, documentation, contracts, or plans are unnecessary. Instead, they establish relative priorities that guide teams when making decisions about how to deliver value and adapt their work. The [12 principles behind the Agile Manifesto](https://agilemanifesto.org/principles.html) elaborate on how these values can be applied throughout software development. The following table summarizes each principle in its original order.
+These values do not imply that processes, tools, documentation, contracts, or plans are unnecessary, but that greater importance is placed on the corresponding elements on the left. The [12 principles behind the Agile Manifesto](https://agilemanifesto.org/principles.html) elaborate on how these values can be applied throughout software development. The following table summarizes each principle in its original order.
 
 | Principle                      | Explanation                                                                                                                               |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------|
@@ -74,26 +98,34 @@ These values do not imply that processes, tools, documentation, contracts, or pl
 | **11. Self-organizing teams**  | Recognize that effective architectures, requirements, and designs emerge from self-organizing teams.                                      |
 | **12. Regular improvement**    | Reflect regularly on how the team can become more effective and adjust its behavior accordingly.                                          |
 
-Unlike a development model that establishes a particular structure for development activities, Agile provides guidance that can be applied through different **frameworks, methods, and practices**, such as Scrum, Kanban, and Extreme Programming (XP). These approaches provide different mechanisms for organizing work, coordinating responsibilities, managing priorities, and incorporating feedback. Agile itself does not prescribe a fixed sequence of development activities, mandatory iteration lengths, specific roles, or a particular set of work products.
+Agile values and principles can be applied through different **frameworks, methods, and practices**, such as Scrum, Kanban, and Extreme Programming (XP), which provide mechanisms for organizing work, coordinating responsibilities, and managing priorities. Agile itself does not prescribe a fixed sequence of development activities, mandatory iteration lengths, specific roles, or a particular set of work products. Consequently, using iterations or increments does not by itself make development Agile.
 
-For example, an online shop team may apply incremental development by introducing a product catalogue followed by a shopping cart, while using iterative development to refine product search and filtering capabilities. Agile values and principles guide how the team determines which capabilities to develop or refine next, collaborates with stakeholders, evaluates the value of completed work, and adapts its priorities based on customer feedback. In this context, iterative and incremental development provide mechanisms for evolving the product, while Agile guides the decisions and collaborative practices through which that evolution takes place.
+In Agile development, the [Fundamentals of Testing: Whole Team Approach](../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md#whole-team-approach) is particularly relevant because testing is integrated into ongoing development activities. Testers collaborate with developers and business representatives when clarifying requirements, establishing acceptance criteria, and evaluating working software. This enables testing to contribute to development decisions before and during implementation rather than only after functionality has been developed.
 
-Testing supports Agile development by providing timely information about software quality and associated risks throughout development. Rather than treating testing as an isolated responsibility, Agile encourages collaboration among testers, developers, business representatives, and other relevant stakeholders. This supports a **shared responsibility for quality**, helping teams establish a common understanding of expected behavior, identify potential problems early, and evaluate working software as it evolves. Test findings and stakeholder feedback provide complementary perspectives on whether the software meets established expectations and continues to address customer needs, supporting informed decisions about corrections, further refinement, and subsequent development priorities.
-
-Using iterations or increments does not by itself make development Agile, as the way teams collaborate, deliver value, and respond to feedback must also reflect Agile values and principles. The following section compares **Iterative, Incremental, and Agile Approaches** to clarify their distinct characteristics and demonstrate how they can complement one another.
+The following section compares **Iterative, Incremental, and Agile Approaches** to clarify their distinct characteristics and complementary roles.
 
 ## Comparing Iterative, Incremental, and Agile Approaches
 
-**Iterative development**, **incremental development**, and **Agile software development** have distinct but complementary emphases. Iterative and incremental development describe ways of organizing development work, while Agile provides values and principles that guide how teams approach that work. The following table compares their characteristics.
+Although **iterative development**, **incremental development**, and **Agile software development** can complement one another, they differ in their primary emphasis and implications for organizing development and testing activities. The following table summarizes these distinctions.
 
-| Aspect                      | Iterative development                       | Incremental development                                                         | Agile software development                                                                     |
-| --------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **Primary emphasis**        | Refining a solution through repeated cycles | Adding functionality in successive portions                                     | Guiding development through values and principles                                              |
-| **Progress**                | The solution is evaluated and refined       | The product gains additional capabilities                                       | Working software is the primary measure of progress                                            |
-| **Feedback**                | Informs further refinement                  | Can influence later increments                                                  | Supports collaboration and adaptation throughout development                                   |
-| **Testing**                 | Evaluates refinements and their effects     | Evaluates added capabilities and their interactions with existing functionality | Emphasizes timely quality feedback and collaboration throughout development                    |
-| **Relationship to releases**| An iteration need not produce a release     | An increment need not be released separately                                    | Encourages frequent delivery of valuable software without prescribing a fixed release schedule |
+| Aspect                       | Iterative development                         | Incremental development                                                        | Agile software development                                                                     |
+| ---------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| **Primary emphasis**         | Refining a solution through repeated cycles   | Extending a product by adding functionality in successive portions             | Guiding development through values and principles                                              |
+| **Progress**                 | Progressive refinement of the solution        | Progressive extension of product functionality                                 | Working software as the primary measure of progress                                            |
+| **Feedback**                 | Informs subsequent refinements                | Influences the selection and development of subsequent increments              | Supports collaboration and adaptation throughout development                                   |
+| **Testing**                  | Evaluates refinements and their effects       | Evaluates added functionality and its interactions with existing functionality | Emphasizes timely quality feedback and collaboration throughout development                    |
+| **Relationship to releases** | An iteration need not result in a release     | An increment need not be released separately                                   | Encourages frequent delivery of valuable software without prescribing a fixed release schedule |
 
-A team can combine all three approaches when developing the same product. For example, an online shop team might add a shopping cart as an **increment**, then refine how customers update quantities over several **iterations**. The team may also apply **Agile values and principles** by collaborating with stakeholders, using feedback to adjust priorities, and delivering working software frequently. Testing can evaluate the new cart functionality, its interaction with the product catalogue, and the effects of subsequent refinements.
+!!! example "Combining iterative, incremental, and Agile approaches"
 
-These approaches are therefore not mutually exclusive, and using iterations or increments does not by itself make development Agile. Building on this comparison, [Iterative, Incremental, and Agile Approaches Level 2](../2_level/2_iterative_incremental_agile_approaches.md) examines how teams plan, prepare, perform, and adapt testing as software evolves, functionality is added, and feedback becomes available.
+    An online shop team may combine all three approaches when developing shopping cart functionality.
+
+    | Approach                    | Application within the online shop project                                                      |
+    | --------------------------- | ------------------------------------------------------------------------------------------------|
+    | Incremental development     | Introduce shopping cart functionality alongside the existing product catalogue.                 |
+    | Iterative development       | Refine how customers update product quantities based on evaluation findings.                    |
+    | Agile software development  | Collaborate with stakeholders to evaluate working software and adjust development priorities.   |
+
+    Testing supports these activities by evaluating the newly introduced shopping cart functionality, its integration with the product catalogue, and the effects of subsequent refinements on previously established behavior.
+
+Building on this comparison, [Iterative, Incremental, and Agile Approaches Level 2](../2_level/2_iterative_incremental_agile_approaches.md) examines how testing activities are planned, prepared, performed, and adapted throughout development.
