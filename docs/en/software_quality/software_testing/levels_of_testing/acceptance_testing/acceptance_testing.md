@@ -9,17 +9,15 @@
 - [Evaluating Acceptance Results and Making Acceptance Decisions](#evaluating-acceptance-results-and-making-acceptance-decisions)
 - [Acceptance Testing Across Development Approaches](#acceptance-testing-across-development-approaches)
 
-**Acceptance Testing** focuses on evaluating whether a system satisfies stakeholder needs and the conditions required for its acceptance. It begins by examining the purpose and characteristics of acceptance testing before introducing its different types and the responsibilities of those involved. It then explores how acceptance testing is prepared and performed, how its results support acceptance decisions, and how these activities are organized across different software development approaches.
+**Acceptance Testing** examines the purpose and forms of acceptance testing, the responsibilities of participating stakeholders, and the preparation and performance of acceptance evaluations. The chapter then considers how testing evidence supports acceptance decisions and how acceptance testing is organized across development approaches.
 
 ## Acceptance Testing in Software Testing
 
-**Acceptance testing** is a testing level that focuses on validating whether a system satisfies stakeholder needs and is suitable for its intended use. Its primary objective is to demonstrate that the system fulfills relevant acceptance requirements and is ready for its intended deployment or use. Acceptance testing ideally involves the intended users or other stakeholders whose needs and expectations the system is designed to satisfy **(ISTQB, 2024, Section 2.2.1)**.
-
-While system testing evaluates the overall behavior and quality characteristics of a system, acceptance testing examines these characteristics from the perspective of its intended use and the conditions required for acceptance. Although both testing levels may evaluate the same functionality, their objectives and perspectives differ. Successful system testing therefore does not necessarily establish that the system is acceptable to its intended stakeholders.
+**Acceptance testing** is a test level that focuses on validation and demonstrating whether a system satisfies stakeholder needs and is suitable for its intended use. It ideally involves intended users or other stakeholders whose needs and obligations govern acceptance **(ISTQB, 2024, Section 2.2.1)**. While system testing evaluates the overall behavior and quality characteristics of the system, acceptance testing emphasizes the suitability of that behavior for intended business, user, and operational activities. The two levels may evaluate the same functionality, but successful system testing does not independently establish acceptance.
 
 ![Acceptance testing focus](./assets/images/acceptance_testing_focus.png)
 
-The scope of acceptance testing depends on the nature of the system, its intended use, and the requirements governing its acceptance. The test basis may include business requirements, user requirements, user stories, acceptance criteria, business processes, operational procedures, contractual agreements, and regulatory requirements. These sources provide a foundation for identifying relevant test conditions and establishing the expected outcomes against which the system is evaluated.
+The scope and test basis depend on the intended use of the system and the conditions governing acceptance, as summarized in the following table.
 
 | Characteristic                   | Description                                                                                                |
 | -------------------------------- | -----------------------------------------------------------------------------------------------------------|
@@ -34,17 +32,13 @@ Acceptance testing may reveal defects in the implemented functionality, but it m
 
 !!! example "Evaluating the suitability of an online shop for its intended use"
 
-    During system testing of the online shop, testers evaluate individual capabilities and broader functional scenarios, including product selection, shopping cart management, checkout, payment processing, and order confirmation, against the specified requirements.
+    During system testing of the online shop, testers evaluate individual capabilities and broader functional scenarios, including product selection, shopping cart management, checkout, payment processing, and order confirmation, against the specified requirements, whereas during acceptance testing, business representatives and representative customers evaluate whether these capabilities collectively support the intended purchasing process. For example, although customers may be able to successfully complete a purchase, their evaluation may reveal that the available delivery information is insufficient for making an informed purchasing decision. If the system behaves according to the existing specifications, this finding may indicate an unmet stakeholder need rather than an implementation defect against an established requirement.
 
-    During acceptance testing, business representatives and representative customers evaluate whether these capabilities collectively support the intended purchasing process. For example, although customers may be able to successfully complete a purchase, their evaluation may reveal that the available delivery information is insufficient for making an informed purchasing decision.
-
-    If the system behaves according to the existing specifications, this finding may indicate an unmet stakeholder need rather than an implementation defect against an established requirement. Acceptance testing therefore provides additional insight into the suitability of the implemented system for its intended use.
-
-The evidence obtained through acceptance testing contributes to determining whether the system satisfies the conditions required for acceptance. However, these conditions are not limited to user needs and business processes, as acceptance may also depend on operational readiness, contractual obligations, regulatory requirements, and feedback obtained under realistic usage conditions. These different perspectives give rise to several **types of acceptance testing**, each addressing particular acceptance objectives.
+Since acceptance may also depend on operational readiness, contractual obligations, regulatory requirements, and feedback obtained under realistic usage conditions, the following section examines the different **types of acceptance testing** used to address these objectives.
 
 ## Types of Acceptance Testing
 
-As established in the preceding section, the conditions required for acceptance depend on the intended use of the system and the needs and obligations of its stakeholders. Consequently, acceptance testing can take different forms, including **User Acceptance Testing (UAT)**, **Operational Acceptance Testing (OAT)**, **contractual acceptance testing**, **regulatory acceptance testing**, **alpha testing**, and **beta testing** **(ISTQB, 2024, Section 2.2.1)**. Although these forms share the broader objective of evaluating the system's suitability for acceptance, they differ in their specific objectives, test bases, participants, and conditions under which the evaluation is performed. The following table summarizes their principal objectives and areas of evaluation.
+Acceptance testing can take different forms according to the conditions governing acceptance. These include **User Acceptance Testing (UAT)**, **Operational Acceptance Testing (OAT)**, **contractual acceptance testing**, **regulatory acceptance testing**, **alpha testing**, and **beta testing** **(ISTQB, 2024, Section 2.2.1)**. Their principal objectives and evaluation perspectives are summarized below.
 
 | Type of acceptance testing            | Primary objective                                                         | Evaluation focus                                                                                      |
 | --------------------------------------| --------------------------------------------------------------------------| ------------------------------------------------------------------------------------------------------|
@@ -55,36 +49,28 @@ As established in the preceding section, the conditions required for acceptance 
 | Alpha testing                         | Obtain feedback from representative users under controlled conditions.    | Product behavior, usability, suitability for intended use, and previously unidentified problems.      |
 | Beta testing                          | Obtain feedback from users under realistic conditions of use.             | Product behavior across actual usage scenarios, environments, and user configurations.                |
 
-User acceptance testing and operational acceptance testing emphasize different aspects of the system's readiness for intended use. While UAT evaluates whether the system adequately supports user activities and business processes, OAT examines whether the system can be deployed, operated, maintained, and recovered under the intended operational conditions. Both may require production-like environments and representative test data, although the specific environmental arrangements depend on the evaluation objectives.
-
-Contractual and regulatory acceptance testing are distinguished primarily by the source of the conditions governing acceptance. Contractual acceptance testing evaluates obligations established through agreements between relevant parties, whereas regulatory acceptance testing addresses requirements imposed by applicable laws, regulations, or mandatory standards. Depending on the nature of these obligations, acceptance may require specific testing procedures, documented evidence, independent evaluation, or formal approval.
-
-Alpha and beta testing are distinguished primarily by the conditions under which users evaluate the product. Alpha testing is typically conducted in an environment controlled by the developing organization, allowing problems and feedback to be investigated with closer support from the development team. Beta testing extends the evaluation to users operating the product in their own or otherwise representative environments, where differences in usage patterns, devices, configurations, and operating conditions may reveal problems that were not identified during controlled testing.
+UAT and OAT may both require representative data and production-like environments, but their environmental and participant requirements differ according to the evaluation objectives. Contractual and regulatory acceptance may additionally require prescribed procedures, independent evaluation, documented evidence, or formal approval. Alpha testing typically takes place in an environment controlled by the developing organization, with representative users or other independent participants, whereas beta testing involves external users evaluating the product in their own or otherwise representative environments. These arrangements allow different usage patterns and operating conditions to be explored.
 
 !!! example "Applying different forms of acceptance testing to an online shop"
 
-    Before introducing an updated version of the online shop containing shopping cart, checkout, and payment functionality, the team considers which forms of acceptance testing are relevant to the intended release. Each applicable form addresses different acceptance needs and contributes evidence concerning particular aspects of the product.
+    Before introducing an updated version of the online shop containing shopping cart, checkout, and payment functionality, the team considers which forms of acceptance testing are relevant to the intended release.
 
-    | Type of acceptance testing            | Example application                                                                                                                                               |
-    | --------------------------------------| ------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | User Acceptance Testing (UAT)         | Representative customers and business representatives evaluate whether the complete purchasing process supports intended customer activities and business needs.  |
-    | Operational Acceptance Testing (OAT)  | Operational personnel evaluate whether the online shop can be deployed, monitored, restored, and recovered following operational disruptions.                     |
-    | Contractual acceptance testing        | Relevant stakeholders evaluate whether the online shop satisfies functionality and service-level conditions established in the applicable delivery contract.      |
-    | Regulatory acceptance testing         | Relevant specialists evaluate compliance with applicable requirements concerning personal data protection, accessibility, and consumer protection.                |
-    | Alpha testing                         | Selected representative users evaluate the updated shopping and checkout functionality in a controlled environment before broader external availability.          |
-    | Beta testing                          | A selected group of external users evaluates the updated online shop using their own devices, browsers, and realistic purchasing scenarios.                       |
+    | Type of acceptance testing           | Example application                                                                                                                                              |
+    | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | User Acceptance Testing (UAT)        | Representative customers and business representatives evaluate whether the complete purchasing process supports intended customer activities and business needs. |
+    | Operational Acceptance Testing (OAT) | Operational personnel evaluate whether the online shop can be deployed, monitored, restored, and recovered following operational disruptions.                    |
+    | Contractual acceptance testing       | Relevant stakeholders evaluate whether the online shop satisfies functionality and service level conditions established in the applicable delivery contract.     |
+    | Regulatory acceptance testing        | Relevant specialists evaluate compliance with applicable requirements concerning personal data protection, accessibility, and consumer protection.               |
+    | Alpha testing                        | Selected representative users evaluate the updated shopping and checkout functionality in a controlled environment before broader external availability.         |
+    | Beta testing                         | A selected group of external users evaluates the updated online shop using their own devices, browsers, and realistic purchasing scenarios.                      |
 
-    The applicability of these forms depends on the acceptance requirements established for the online shop. For example, if the system is being developed internally without specific contractual acceptance conditions, a separate contractual acceptance testing activity may not be necessary. Similarly, alpha and beta testing may be selected when additional user feedback is valuable before broader product availability.
+    The applicability of these forms depends on the acceptance requirements established for the online shop. For example, if the system is being developed internally without specific contractual acceptance conditions, a separate contractual acceptance testing activity may not be necessary. Similarly, alpha and beta testing may be selected when additional user feedback is valuable before broader product availability. When several forms are applicable, individual evaluations may contribute to more than one form of acceptance testing. For example, evaluating the accessibility of the checkout interface may provide evidence concerning user needs, contractual obligations, and applicable regulatory requirements. However, the extent of the evaluation and the evidence required may differ according to the particular acceptance conditions.
 
-    Some evaluations may contribute to more than one form of acceptance testing. For example, evaluating the accessibility of the checkout interface may provide evidence concerning user needs, contractual obligations, and applicable regulatory requirements. However, the extent of the evaluation and the evidence required may differ according to the particular acceptance conditions.
-
-The different forms of acceptance testing are therefore not mutually exclusive and do not represent a mandatory sequence of testing activities. Teams select and combine relevant forms according to stakeholder needs, product risks, applicable obligations, and the intended deployment and use of the system. Since these considerations also determine who possesses the necessary knowledge, expertise, and authority to participate in the evaluation, the following section examines the **roles and responsibilities involved in acceptance testing**.
+Rather than following a mandatory sequence, teams select and combine relevant forms of acceptance testing according to stakeholder needs, product risks, and applicable obligations. These considerations also determine the knowledge, expertise, and authority required of participants, as examined in the following section on **roles and responsibilities**.
 
 ## Roles and Responsibilities
 
-The involvement of different stakeholders in acceptance testing depends on the type of acceptance testing being performed, the conditions governing acceptance, and the organizational context. Unlike testing activities that may be performed primarily by developers or software testers, acceptance testing often requires the involvement of individuals who possess knowledge of the intended business processes, user needs, operational activities, or applicable contractual and regulatory requirements.
-
-Although these stakeholders contribute different perspectives to the evaluation, their responsibilities may extend beyond executing acceptance tests. They may also participate in establishing acceptance requirements, preparing representative scenarios, evaluating findings, resolving identified problems, and making or supporting acceptance decisions.
+Acceptance testing requires participants with knowledge of the intended business processes, user activities, operational conditions, or applicable contractual and regulatory obligations. Their responsibilities may include establishing acceptance requirements, preparing and performing evaluations, investigating findings, and making or supporting acceptance decisions.
 
 | Role                                  | Responsibilities in acceptance testing                                                                                                            |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -98,135 +84,117 @@ Although these stakeholders contribute different perspectives to the evaluation,
 | Developers                            | Provide technical support, investigate unexpected behavior, correct defects, and assist with preparing the system for subsequent evaluation.      |
 | Authorized decision-makers            | Evaluate available acceptance evidence and remaining risks and make acceptance decisions within their assigned authority.                         |
 
-These roles do not necessarily represent separate individuals or organizational positions. For example, a product owner may also act as a business representative and possess authority to accept particular product increments, while operational personnel may participate in both preparing and executing operational acceptance tests. In smaller organizations, several responsibilities may be assigned to the same individual, whereas contractual or regulatory acceptance may require designated representatives, independent specialists, or formal approval authorities.
-
-Applying the principles discussed in [Fundamentals of Testing: Whole Team Approach](../../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md#whole-team-approach), collaboration between stakeholders, testers, and developers helps establish a shared understanding of acceptance requirements and the evidence needed to evaluate them. Software testers can contribute their expertise in test design, coverage evaluation, and results reporting, while stakeholders contribute knowledge of the conditions under which the system must operate and the needs it is intended to satisfy.
+These roles describe responsibilities rather than mandatory organizational positions. A product owner may also act as a business representative, while operational personnel may prepare and execute operational acceptance tests. Applying the whole team approach discussed in [Fundamentals of Testing Level 1 on Whole Team Approach](../../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md#whole-team-approach), testers contribute test design, coverage evaluation, and reporting expertise while stakeholders contribute knowledge of intended use. Authority to approve business, operational, contractual, or regulatory acceptance may nevertheless belong to different designated participants.
 
 !!! example "Assigning acceptance testing responsibilities for an online shop"
 
     Continuing the online shop example, the team prepares to evaluate the shopping cart, checkout, and payment functionality before its intended release. Responsibilities are distributed according to the knowledge, expertise, and authority required to evaluate the relevant acceptance conditions.
 
-    | Participant               | Assigned responsibilities                                                                                             |
-    | ------------------------- | ----------------------------------------------------------------------------------------------------------------------|
-    | Representative customers  | Perform realistic purchasing scenarios and evaluate the suitability of the shopping cart and checkout workflows.      |
-    | Business representative   | Evaluate whether the purchasing process supports established sales and order processing requirements.                 |
-    | Product owner             | Clarify expected behavior and prioritize corrections or improvements identified during acceptance testing.            |
-    | Operational personnel     | Evaluate deployment readiness, monitoring, backup and restoration, and operational recovery procedures.               |
-    | Software testers          | Prepare acceptance test scenarios and data, support participating stakeholders, and consolidate execution results.    |
-    | Development team          | Investigate reported problems, implement corrections, and provide technical support during subsequent evaluations.    |
-    | Test manager              | Coordinate acceptance testing activities, monitor progress, and communicate results, risks, and testing limitations.  |
-    | Business acceptance owner | Evaluate the available evidence and determine whether the established business acceptance conditions are satisfied.   |
+    | Participant               | Assigned responsibilities                                                                                            |
+    | ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+    | Representative customers  | Perform realistic purchasing scenarios and evaluate the suitability of the shopping cart and checkout workflows.     |
+    | Business representative   | Evaluate whether the purchasing process supports established sales and order processing requirements.                |
+    | Product owner             | Clarify expected behavior and prioritize corrections or improvements identified during acceptance testing.           |
+    | Operational personnel     | Evaluate deployment readiness, monitoring, backup and restoration, and operational recovery procedures.              |
+    | Software testers          | Prepare acceptance test scenarios and data, support participating stakeholders, and consolidate execution results.   |
+    | Development team          | Investigate reported problems, implement corrections, and provide technical support during subsequent evaluations.   |
+    | Test manager              | Coordinate acceptance testing activities, monitor progress, and communicate results, risks, and testing limitations. |
+    | Business acceptance owner | Evaluate the available evidence and determine whether the established business acceptance conditions are satisfied.  |
 
     For example, if representative customers identify difficulties completing the checkout process, software testers may help reproduce and document the observed behavior, while the business representative evaluates its significance to the intended purchasing process. The product owner considers the priority of the required changes, and the development team investigates and implements the appropriate corrections. The resulting evidence supports the business acceptance owner's evaluation without transferring responsibility for the acceptance decision to the testing or development team.
 
-Clearly defined responsibilities are particularly important when different forms of acceptance testing contribute to the same acceptance process. An individual authorized to accept the system from a business perspective may not possess the authority to approve its operational readiness or regulatory compliance. Consequently, the overall acceptance process may depend on evaluations and approvals from several responsible stakeholders.
-
-Once the relevant participants and their responsibilities have been established, the team needs to determine what will be evaluated, how the evaluation will be performed, and which arrangements are required to obtain reliable acceptance evidence. The following section examines how these considerations are addressed when **preparing and performing acceptance testing**.
+Once the relevant participants and their responsibilities have been established, the team can determine the acceptance conditions to evaluate and the arrangements required to obtain reliable evidence. The following section examines how these considerations are addressed during preparation and execution.
 
 ## Preparing and Performing Acceptance Testing
 
-Preparing acceptance testing involves translating the conditions governing acceptance into an evaluation that provides relevant and reliable evidence about the system's suitability for its intended use. Although the general testing activities discussed in [Fundamentals of Testing: Test Process and Activities](../../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md#test-process-and-activities) also apply to acceptance testing, their application places particular emphasis on stakeholder needs, representative usage conditions, and the evidence required to support acceptance decisions.
+The test activities established in [Fundamentals of Testing Level 1 on Test Process and Activities](../../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md#test-process-and-activities) also apply to acceptance testing. Applying [Test Planning](../../../test_managment/test_planning/test_planning.md), teams establish the acceptance objectives, scope, responsibilities, resources, and applicable entry and exit criteria. The selected forms of acceptance testing determine the required participants, environments, and evidence. For example, UAT may require representative customers and realistic purchasing scenarios, whereas OAT may require operational personnel and controlled conditions for evaluating recovery.
 
-Applying the principles discussed in [Test Management: Test Planning](../../../test_managment/test_planning/test_planning.md), the team establishes the objectives, scope, approach, responsibilities, resources, and arrangements required for acceptance testing. These considerations depend on the applicable forms of acceptance testing and the conditions governing acceptance. For example, user acceptance testing may require representative customers and realistic business scenarios, whereas operational acceptance testing may require operational personnel, production-like infrastructure, and controlled conditions for evaluating system recovery.
-
-Once the acceptance testing arrangements have been established, the team analyzes the relevant test basis to identify acceptance test conditions and derive appropriate test cases. Depending on the acceptance objectives, these tests may address complete business processes, individual user activities, operational procedures, contractual obligations, or regulatory requirements. Applying the principles discussed in [Test Case Design: Test Design Fundamentals](../../../test_case_design/test_design_fundamentals/test_design_fundamentals.md), teams establish the expected outcomes and the conditions under which they will be evaluated.
-
-Acceptance tests frequently represent broader usage scenarios involving several system capabilities rather than isolated functional operations. For example, an acceptance test evaluating an online purchasing process may involve selecting products, managing the shopping cart, providing delivery information, completing payment, and reviewing the resulting order. However, acceptance testing is not restricted to successful end-to-end scenarios, as the suitability of the system for its intended use may also depend on how it supports alternative workflows, exceptional situations, unsuccessful operations, and recovery from disruptions.
-
-Existing testware established at other testing levels may provide a foundation for acceptance testing when it addresses relevant acceptance objectives. Rather than duplicating tests solely because they belong to different testing levels, teams evaluate whether existing test cases and execution evidence adequately address the intended acceptance conditions or whether additional stakeholder-oriented evaluations are required.
+During test analysis and design, acceptance requirements are translated into test conditions and test cases using the practices established in [Test Design Fundamentals](../../../test_case_design/test_design_fundamentals/test_design_fundamentals.md). Acceptance tests may address complete business processes, alternative workflows, unsuccessful operations, and recovery from disruptions. Existing testware and evidence from other test levels can be reused where they address the same acceptance objectives under suitable conditions. Additional evaluations are needed where stakeholder perspectives, operational conditions, or acceptance requirements are not adequately covered.
 
 !!! example "Preparing acceptance testing for an online shop"
 
-    Continuing the online shop example, the team prepares user acceptance testing for the purchasing process and operational acceptance testing for the supporting system operation. The evaluation is intended to establish whether the implemented shopping cart, checkout, payment, and order processing capabilities adequately support the intended business and operational activities.
+    CContinuing the online shop example, the team prepares user acceptance testing for the purchasing process and operational acceptance testing for the supporting system operation. To evaluate whether the implemented shopping cart, checkout, payment, and order processing capabilities adequately support these activities, the team establishes the arrangements specific to UAT and OAT within the existing **Test Plan**, as illustrated in the following extract.
 
-    The team records the planned acceptance testing arrangements in the existing Test Plan or, where appropriate, a dedicated Acceptance Test Plan.
+    | Planning element            | Established arrangements                                                                                           |
+    | --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+    | Test objectives             | Evaluate the suitability of the purchasing process and the operational readiness of the online shop.               |
+    | Testing scope               | Product selection, shopping cart management, checkout, payment, order processing, and operational recovery.        |
+    | Forms of acceptance testing | User Acceptance Testing (UAT) and Operational Acceptance Testing (OAT).                                            |
+    | Participants                | Representative customers, business representatives, operational personnel, and supporting test professionals.      |
+    | Test environment            | Production-like environment with the required online shop components and supporting services.                      |
+    | Test data                   | Representative customer accounts, products, stock quantities, prices, delivery information, and test payment data. |
+    | Entry criteria              | Designated build, applicable environment, testware, and participants available for each selected test activity.    |
+    | Exit criteria               | Required acceptance tests executed, findings documented, and remaining limitations evaluated.                      |
+    | Reporting                   | Acceptance test execution results, identified defects, stakeholder feedback, and testing limitations.              |
 
-    **Acceptance Test Plan - Extract**
+    Based on the acceptance requirements, the team establishes the following test conditions within the existing test analysis records. The identifiers in this extract are introduced for the acceptance example and are not additional approved requirements.
 
-    | Planning element     | Established arrangements                                                                                          |
-    | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-    | Test objectives      | Evaluate the suitability of the purchasing process and the operational readiness of the online shop.              |
-    | Testing scope        | Product selection, shopping cart management, checkout, payment, order processing, and operational recovery.       |
-    | Testing types        | User Acceptance Testing (UAT) and Operational Acceptance Testing (OAT).                                           |
-    | Participants         | Representative customers, business representatives, operational personnel, and supporting test professionals.     |
-    | Test environment     | Production-like environment with the required online shop components and supporting services.                     |
-    | Test data            | Representative customer accounts, products, stock quantities, prices, delivery information, and test payment data.|
-    | Entry criteria       | Designated build available, required environments verified, testware prepared, and participants available.        |
-    | Exit criteria        | Designated acceptance tests executed, findings documented, and remaining limitations evaluated.                   |
-    | Reporting            | Acceptance test execution results, identified defects, stakeholder feedback, and testing limitations.             |
+    | Test condition ID | Test condition                                                | Test basis                                     |
+    | ----------------- | ------------------------------------------------------------- | ---------------------------------------------- |
+    | COND-AT-01        | Completion of a representative purchase.                      | Purchasing and order confirmation requirements |
+    | COND-AT-02        | Modification of cart quantities and totals.                   | Shopping cart requirements                     |
+    | COND-AT-03        | Customer information when stock restrictions apply.           | AC-CART-03                                     |
+    | COND-AT-04        | Recovery from an uncertain payment without duplicate charges. | Payment recovery requirements                  |
+    | COND-AT-05        | Restoration of required system data.                          | Agreed recovery requirements                   |
+    | COND-AT-06        | Detection and communication of an operational disruption.     | Operational monitoring requirements            |
 
-    Based on the established scope and acceptance requirements, the team identifies representative scenarios that address the intended customer activities and operational conditions.
+    Using these conditions, the team derives selected acceptance test cases and maintains them in the existing **Test Case Specification**, preserving their relationships with the test conditions through the established traceability records. The following extract summarizes the resulting cases.
 
-    **Acceptance Test Case Specification - Extract**
+    | Test case ID | Test condition ID | Acceptance testing type | Test scenario                          | Expected outcome                                                                                                                     |
+    | ------------ | ----------------- | ----------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+    | `AT-UAT-01`  | `COND-AT-01`      | UAT                     | Complete a purchase.                   | The customer completes a purchase using the available test payment arrangement and receives accurate order confirmation information. |
+    | `AT-UAT-02`  | `COND-AT-02`      | UAT                     | Modify the shopping cart.              | The customer can modify product quantities and review the resulting cart contents and totals.                                        |
+    | `AT-UAT-03`  | `COND-AT-03`      | UAT                     | Attempt to purchase unavailable stock. | The customer is informed of the restriction and can adjust the purchase accordingly.                                                 |
+    | `AT-UAT-04`  | `COND-AT-04`      | UAT                     | Recover from an uncertain payment.     | The customer receives appropriate information, and recovery does not result in duplicate charges.                                    |
+    | `AT-OAT-01`  | `COND-AT-05`      | OAT                     | Restore the system from a backup.      | Required system data is restored in accordance with the agreed recovery requirements.                                                |
+    | `AT-OAT-02`  | `COND-AT-06`      | OAT                     | Detect an operational disruption.      | The disruption is detected and communicated through the established operational monitoring arrangements.                             |
 
-    | Test case ID | Acceptance testing type | Test scenario                         | Expected outcome                                                                                         |
-    | ------------ | ----------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------|
-    | `AT-UAT-01`  | UAT                     | Complete a purchase.                  | The customer completes the purchasing process and receives accurate order confirmation information.      |
-    | `AT-UAT-02`  | UAT                     | Modify the shopping cart.             | The customer can modify product quantities and review the resulting cart contents and totals.            |
-    | `AT-UAT-03`  | UAT                     | Attempt to purchase unavailable stock.| The customer is informed of the restriction and can adjust the purchase accordingly.                     |
-    | `AT-UAT-04`  | UAT                     | Recover from an uncertain payment.    | The customer receives appropriate information, and recovery does not result in duplicate charges.        |
-    | `AT-OAT-01`  | OAT                     | Restore the system from a backup.     | Required system data is restored in accordance with the agreed recovery requirements.                    |
-    | `AT-OAT-02`  | OAT                     | Detect an operational disruption.     | The disruption is detected and communicated through the established operational monitoring arrangements. |
+    Before execution, the team supplements these summarized test cases with preconditions, test data, execution instructions, detailed expected results, and traceability references. The recovery and monitoring requirements must be established before the corresponding operational tests can be fully specified.
 
-    The specification illustrates selected acceptance scenarios rather than a complete set of executable test cases. Before execution, the team supplements these scenarios with the necessary preconditions, test data, execution instructions, detailed expected results, and traceability references to the relevant acceptance requirements.
-
-Preparing acceptance testing also requires establishing suitable execution arrangements. Depending on the evaluation objectives, this may involve configuring a production-like environment, preparing representative test data, establishing access permissions, verifying supporting services, and providing participants with the necessary instructions. Applying the principles discussed in [Test Management: Test Environment and Resource Planning](../../../test_managment/test_planning/test_planning.md#test-environment-and-resource-planning), teams evaluate whether the available arrangements adequately represent the conditions under which the system is intended to be used or operated. Any differences that may affect the reliability or applicability of the results need to be identified and documented.
-
-During acceptance testing, participants evaluate the system by performing the established test scenarios and comparing the observed outcomes with the relevant expectations. Structured test execution may be supplemented by exploratory evaluation and stakeholder feedback, particularly when assessing usability, workflow suitability, or previously unconsidered usage conditions. Participants should receive sufficient support to perform the evaluation without unnecessary guidance that could conceal difficulties they might encounter during actual use.
-
-The results obtained during acceptance testing may include satisfied or unsatisfied acceptance requirements, observed defects, unmet stakeholder needs, improvement opportunities, and limitations affecting the evaluation. These findings need to be distinguished because an unexpected observation does not necessarily represent an implementation defect. For example, a system may satisfy an established requirement while stakeholder feedback reveals that the requirement itself does not adequately address the intended business process.
+Test implementation prepares the testware, access permissions, supporting services, and representative environments needed for execution. Differences between test and intended operational conditions should be documented where they affect the applicability of the evidence. During execution, participants perform the prepared scenarios and compare observed outcomes with expectations, supplemented where appropriate by exploratory evaluation and stakeholder feedback. Testers provide support without concealing difficulties that participants might encounter during actual use.
 
 !!! example "Performing acceptance testing for an online shop"
 
-    Once the relevant entry criteria have been satisfied, representative customers and operational personnel begin executing the prepared acceptance tests. Software testers support the evaluation and record the observed outcomes, associated findings, and limitations in the Acceptance Test Execution Report.
+    For this example, the team evaluates a designated checkout build before the correction of DEF-CART-02 assumed in the later iterative development example. A simulated payment arrangement supports the ordinary purchasing scenario, but the external payment test environment required for recovery testing remains unavailable. The applicable entry criteria are evaluated separately for each test activity, allowing independent tests to proceed while dependent tests remain blocked.
 
-    **Acceptance Test Execution Report - Extract**
+    The team maintains the performed and attempted tests in the existing **Test Execution Records**, associating each execution with its test case and evaluated build. The following extract presents the outcomes recorded at this evaluation point.
 
-    | Execution ID | Test case ID | Actual result                                                                                       | Execution status | Related finding |
-    | ------------ | ------------ | --------------------------------------------------------------------------------------------------- | ---------------- | --------------- |
-    | `RUN-AT-01`  | `AT-UAT-01`  | The purchase is completed, and the order confirmation contains the expected order information.      | Passed           | —               |
-    | `RUN-AT-02`  | `AT-UAT-02`  | Product quantities can be modified, and the cart contents and totals are updated correctly.         | Passed           | `FB-AT-01`      |
-    | `RUN-AT-03`  | `AT-UAT-03`  | The unavailable quantity is rejected, but the customer receives no explanatory message.             | Failed           | `DEF-CART-02`   |
-    | `RUN-AT-04`  | `AT-UAT-04`  | The required external payment testing environment is unavailable.                                   | Blocked          | `IMP-CHK-01`    |
-    | `RUN-AT-05`  | `AT-OAT-01`  | Execution has not yet started.                                                                      | Not Run          | —               |
-    | `RUN-AT-06`  | `AT-OAT-02`  | The simulated operational disruption is detected, and the designated personnel receive an alert.    | Passed           | —               |
+    | Execution ID | Test case ID | Actual result                                                                                                    | Execution status | Related finding |
+    | ------------ | ------------ | ---------------------------------------------------------------------------------------------------------------- | ---------------- | --------------- |
+    | `RUN-AT-01`  | `AT-UAT-01`  | The purchase is completed using simulated payment, and the order confirmation contains the expected information. | Passed           | Not applicable  |
+    | `RUN-AT-02`  | `AT-UAT-02`  | Product quantities can be modified, and the cart contents and totals are updated correctly.                      | Passed           | `FB-AT-01`      |
+    | `RUN-AT-03`  | `AT-UAT-03`  | The unavailable quantity is rejected, but the customer receives no explanatory message.                          | Failed           | `DEF-CART-02`   |
+    | `RUN-AT-04`  | `AT-UAT-04`  | The required external payment testing environment is unavailable.                                                | Blocked          | `IMP-CHK-01`    |
+    | `RUN-AT-06`  | `AT-OAT-02`  | The simulated operational disruption is detected, and the designated personnel receive an alert.                 | Passed           | Not applicable  |
 
-    During the execution of `AT-UAT-02`, representative customers also indicate that they would prefer to enter the desired product quantity directly rather than repeatedly use the quantity adjustment controls. Although the test satisfies its established expected outcome, the feedback identifies a potential usability improvement, which is recorded separately as `FB-AT-01`.
+    While `AT-OAT-01` remains in the planned test set with a Not Run status because no execution attempt has occurred, the blocked payment recovery attempt is associated with `IMP-CHK-01` in the existing monitoring and control records. Neither status establishes whether the corresponding acceptance condition is satisfied.
 
-    In contrast, the result of `AT-UAT-03` represents a deviation from the established acceptance requirement and is associated with the existing defect report `DEF-CART-02`. The blocked execution of `AT-UAT-04` does not establish whether the expected payment recovery behavior is satisfied, as the required evaluation conditions are unavailable.
+    During AT-UAT-02, customers express a preference for direct quantity entry. The test passes because the available controls satisfy the established expected outcome, while the improvement opportunity is recorded as FB-AT-01 and associated with the existing quantity management backlog item US-CART-03 for refinement. This example assumes that quantity adjustment controls are available but direct entry is not yet implemented. In contrast to this improvement opportunity, the failed result of AT-UAT-03 is associated with DEF-CART-02 through the Defect Traceability and Defect Reporting Details worksheets of the Defect Register. The original defect record is retained, and the additional observation and execution reference extend its supporting evidence rather than create a duplicate defect.
 
-    These results demonstrate why acceptance testing needs to preserve not only execution statuses but also the associated observations, stakeholder feedback, and limitations affecting the available evidence.
-
-When corrections or intentional changes are introduced following acceptance testing, relevant tests may need to be re-executed to evaluate the corrected or modified behavior, together with appropriate regression tests addressing potentially affected functionality. Maintaining traceability between acceptance requirements, test cases, execution results, and identified findings helps preserve the relationship between the conditions governing acceptance and the evidence obtained through their evaluation.
-
-Completing acceptance testing activities does not necessarily establish that the system is acceptable. The available results need to be considered alongside outstanding defects, unexecuted tests, stakeholder feedback, remaining risks, and any limitations affecting the reliability of the evaluation. The following section examines how this information is used when **evaluating acceptance results and making acceptance decisions**.
+When corrections or intentional changes are introduced, the team selects relevant confirmation and regression tests and preserves the resulting execution history. The following section examines how the recorded outcomes and associated findings are evaluated against the conditions governing acceptance.
 
 ## Evaluating Acceptance Results and Making Acceptance Decisions
 
-The results obtained through acceptance testing provide evidence about the system's suitability for its intended use and the extent to which relevant acceptance requirements have been satisfied. However, individual test execution results do not independently establish whether the system is acceptable. The relevant stakeholders need to evaluate the available evidence in relation to the agreed acceptance conditions, intended business and operational activities, outstanding defects, and remaining risks.
+Applying the principles discussed in [Test Monitoring, Control, and Completion](../../../test_managment/test_monitoring_control_and_completion/test_monitoring_control_and_completion.md), teams consolidate acceptance evidence in relation to the agreed acceptance conditions. The evaluation emphasizes the significance of findings to intended users, business activities, operational readiness, and applicable obligations rather than relying solely on execution status distributions.
 
-Applying the principles discussed in [Test Management: Test Monitoring, Control, and Completion](../../../test_managment/test_monitoring_control_and_completion/test_monitoring_control_and_completion.md), the team consolidates the results obtained during acceptance testing and identifies any limitations affecting their completeness or reliability. This evaluation places particular emphasis on the significance of the findings to the stakeholders whose needs and obligations govern acceptance.
-
-| Evaluation consideration   | Assessment focus                                                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Acceptance requirements    | Determine which acceptance requirements have been satisfied and which remain unsatisfied or insufficiently evaluated. |
-| Test execution results     | Evaluate passed, failed, blocked, and unexecuted acceptance tests in relation to the acceptance objectives.         |
+| Evaluation consideration   | Assessment focus                                                                                                     |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------|
+| Acceptance requirements    | Determine which acceptance requirements have been satisfied and which remain unsatisfied or insufficiently evaluated.|
+| Test execution results     | Evaluate passed, failed, blocked, and unexecuted acceptance tests in relation to the acceptance objectives.          |
 | Acceptance test coverage   | Determine whether relevant business processes, usage scenarios, and other acceptance conditions have been evaluated. |
-| Outstanding defects        | Assess the significance of unresolved defects to the intended use and operation of the system.                    |
-| Stakeholder feedback       | Evaluate unmet needs, workflow limitations, and improvement opportunities identified during acceptance testing.    |
-| Remaining risks            | Assess the potential consequences of accepting the system with known limitations or insufficient evidence.         |
-| Testing limitations        | Consider environmental differences, unavailable dependencies, restricted test data, and other evaluation constraints. |
-| Required approvals         | Determine whether the necessary business, operational, contractual, or regulatory approvals have been obtained.    |
+| Outstanding defects        | Assess the significance of unresolved defects to the intended use and operation of the system.                       |
+| Stakeholder feedback       | Evaluate unmet needs, workflow limitations, and improvement opportunities identified during acceptance testing.      |
+| Remaining risks            | Assess the potential consequences of accepting the system with known limitations or insufficient evidence.           |
+| Testing limitations        | Consider environmental differences, unavailable dependencies, restricted test data, and other evaluation constraints.|
+| Required approvals         | Determine whether the necessary business, operational, contractual, or regulatory approvals have been obtained.      |
 
 The significance of these considerations depends on the conditions governing acceptance. For example, an unresolved defect affecting an essential business process may prevent acceptance even when most acceptance tests have passed, whereas a minor usability improvement may be deferred without preventing acceptance if the established requirements remain satisfied. Similarly, a blocked or unexecuted test does not demonstrate that the corresponding requirement has failed, but it may prevent stakeholders from establishing sufficient confidence that the requirement has been satisfied.
 
-The consolidated evaluation may be documented in an **Acceptance Test Summary Report**, which presents the achieved results, outstanding findings, remaining risks, and recommendations for acceptance. This information may also be incorporated into an existing Test Completion Report when a separate acceptance testing report is unnecessary.
+The consolidated evaluation may be presented within the existing **Test Completion Report**, with acceptance specific results, outstanding findings, remaining risks, and recommendations derived from the associated records. A separate acceptance report may be produced when required by the governing acceptance arrangements, without independently maintaining the underlying information.
 
 !!! example "Evaluating acceptance testing results for an online shop"
 
-    Continuing the online shop example, the team consolidates the results obtained through user acceptance testing and operational acceptance testing. The evaluation is based on the six acceptance test cases established in the preceding section and the associated execution results, stakeholder feedback, and testing limitations.
-
-    **Acceptance Test Summary Report - Execution Results Extract**
+    Continuing the online shop example, the team consolidates the results obtained through user acceptance testing and operational acceptance testing. The evaluation is based on the six acceptance test cases established in the preceding section and the associated execution results, stakeholder feedback, and testing limitations. The following **test execution status distribution** provides the foundation for calculating metrics for the selected acceptance test set.
 
     | Execution status | UAT | OAT | Total |
     | ---------------- | --- | --- | ----- |
@@ -236,94 +204,82 @@ The consolidated evaluation may be documented in an **Acceptance Test Summary Re
     | Not Run          | 0   | 1   | 1     |
     | Total            | 4   | 2   | 6     |
 
-    Although three acceptance tests have passed, the distribution of execution statuses alone does not establish whether the online shop satisfies the conditions required for acceptance. The team therefore evaluates the individual results and associated findings in relation to the intended purchasing process and operational readiness.
+    Applying the counting convention established in Test Execution Metrics, four of the six planned cases count as executed because their current statuses are Passed or Failed. The blocked attempt remains separate from the executed case count, while the unattempted case remains Not Run. The measurements are derived from the planned test set and execution records rather than maintained as independent results.
 
-    **Acceptance Test Summary Report - Acceptance Evaluation Extract**
+    | Metric             | Calculation | Result |
+    | ------------------ | ----------- | ------ |
+    | Execution progress | 4 / 6 × 100 | 66.7%  |
+    | Pass percentage    | 3 / 4 × 100 | 75%    |
+    | Fail percentage    | 1 / 4 × 100 | 25%    |
+    | Blocked percentage | 1 / 6 × 100 | 16.7%  |
+    | Not Run percentage | 1 / 6 × 100 | 16.7%  |
 
-    | Acceptance area             | Supporting evidence          | Evaluation finding                                                                                     | Assessment                |
-    | --------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------- |
-    | Purchasing process          | `AT-UAT-01`, `RUN-AT-01`      | The purchase is completed successfully, and accurate order confirmation information is provided.       | Satisfied                 |
-    | Shopping cart management    | `AT-UAT-02`, `RUN-AT-02`      | Product quantities, cart contents, and totals are updated correctly.                                    | Satisfied                 |
-    | Stock restriction handling  | `AT-UAT-03`, `RUN-AT-03`      | Unavailable quantities are rejected, but the required explanatory message is not displayed.            | Not satisfied             |
-    | Payment recovery            | `AT-UAT-04`, `RUN-AT-04`      | The external payment testing environment is unavailable, preventing the required evaluation.           | Not established           |
-    | Backup and restoration      | `AT-OAT-01`                  | The planned backup restoration test has not yet been executed.                                         | Not established           |
-    | Operational monitoring      | `AT-OAT-02`, `RUN-AT-06`      | The simulated disruption is detected, and the designated personnel receive an alert.                   | Satisfied                 |
+    Since these measurements describe the selected test set rather than the proportion of acceptance requirements satisfied, the team evaluates the evidence against the particular acceptance conditions and presents the resulting assessments in the **Test Completion Report**, as illustrated below.
 
-    The assessments apply to the particular acceptance conditions addressed by the selected tests rather than establishing complete acceptance of the corresponding system capabilities. For example, the successful operational monitoring test provides evidence about the evaluated disruption scenario but does not independently establish that all operational monitoring requirements have been satisfied.
+    | Acceptance area            | Supporting evidence      | Evaluation finding                                                                           | Assessment      |
+    | -------------------------- | ------------------------ | -------------------------------------------------------------------------------------------- | --------------- |
+    | Purchasing process         | `AT-UAT-01`, `RUN-AT-01` | The purchase succeeds with simulated payment and accurate order confirmation information.    | Satisfied       |
+    | Shopping cart management   | `AT-UAT-02`, `RUN-AT-02` | Product quantities, cart contents, and totals are updated correctly.                         | Satisfied       |
+    | Stock restriction handling | `AT-UAT-03`, `RUN-AT-03` | Unavailable quantities are rejected, but the required explanatory message is not displayed.  | Not satisfied   |
+    | Payment recovery           | `AT-UAT-04`, `RUN-AT-04` | The external payment testing environment is unavailable, preventing the required evaluation. | Not established |
+    | Backup and restoration     | `AT-OAT-01`              | The planned backup restoration test has not yet been executed.                               | Not established |
+    | Operational monitoring     | `AT-OAT-02`, `RUN-AT-06` | The simulated disruption is detected, and the designated personnel receive an alert.         | Satisfied       |
 
-    In addition to evaluating the acceptance conditions, the team considers the significance of the outstanding findings and determines what further work is required before an acceptance decision can be supported.
+    The assessments apply only to the selected acceptance conditions and evaluated arrangements. In particular, successful purchasing with simulated payment does not establish successful processing through the actual external service. Similarly, the successful operational monitoring test provides evidence about the evaluated disruption scenario but does not independently establish that all operational monitoring requirements have been satisfied.
 
-    **Acceptance Test Summary Report - Outstanding Findings Extract**
+    To determine what further work is required before an acceptance decision can be supported, the team supplements these assessments with the **outstanding findings and recommended actions** derived from the associated records.
 
-    | Finding reference | Outstanding finding                              | Implications for acceptance                                                                    | Recommended action                                                 |
-    | ----------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-    | `DEF-CART-02`     | Missing explanatory message for unavailable stock. | An established acceptance requirement concerning stock restriction handling is not satisfied.  | Correct the defect and perform confirmation and regression testing. |
-    | `FB-AT-01`        | Preference for direct product quantity entry.     | An improvement opportunity has been identified, although the evaluated requirement is satisfied. | Evaluate and prioritize the improvement separately.                 |
-    | `IMP-CHK-01`      | External payment testing environment unavailable. | Insufficient evidence is available concerning payment recovery and duplicate charge prevention. | Restore the environment and execute `AT-UAT-04`.                   |
-    | `AT-OAT-01`       | Backup restoration test not executed.             | The required restoration capability has not yet been demonstrated.                             | Execute the planned operational acceptance test.                    |
+    | Finding reference | Outstanding finding                                | Implications for acceptance                                                                      | Recommended action                                                  |
+    | ----------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+    | `DEF-CART-02`     | Missing explanatory message for unavailable stock. | An established acceptance requirement concerning stock restriction handling is not satisfied.    | Correct the defect and perform confirmation and regression testing. |
+    | `FB-AT-01`        | Preference for direct product quantity entry.      | An improvement opportunity has been identified, although the evaluated requirement is satisfied. | Evaluate and prioritize the improvement separately.                 |
+    | `IMP-CHK-01`      | External payment testing environment unavailable.  | Insufficient evidence is available concerning payment recovery and duplicate charge prevention.  | Restore the environment and execute `AT-UAT-04`.                    |
+    | `AT-OAT-01`       | Backup restoration test not executed.              | The required restoration capability has not yet been demonstrated.                               | Execute the planned operational acceptance test.                    |
 
     Based on the available evidence, the team recommends postponing overall acceptance until the required stock restriction behavior has been corrected and the outstanding payment recovery and backup restoration evaluations have been completed. The usability improvement recorded in `FB-AT-01` may be considered separately because it does not represent a failure to satisfy the currently established acceptance requirement.
 
 The recommendation resulting from acceptance testing provides input to the acceptance decision, but it does not replace the authority of the stakeholders responsible for making that decision. Depending on the organizational context and the conditions governing acceptance, different outcomes may be possible.
 
-![Evaluating Acceptance Results and Making Acceptance Decisions](./assets/images/evaluating_acceptance_results_and_making_acceptance_decisions.png)
-
-| Acceptance decision    | Description                                                                                                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Acceptance decision    | Description                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Acceptance             | The relevant acceptance conditions are satisfied, and any remaining limitations or risks are considered acceptable. |
-| Conditional acceptance | The system is accepted subject to explicitly agreed conditions, restrictions, or outstanding actions.              |
-| Deferred acceptance    | The decision is postponed until additional evidence, corrections, evaluations, or approvals become available.     |
-| Rejection              | The system is not accepted because the available evidence demonstrates unacceptable deficiencies or risks.        |
+| Conditional acceptance | The system is accepted subject to explicitly agreed conditions, restrictions, or outstanding actions.               |
+| Deferred acceptance    | The decision is postponed until additional evidence, corrections, evaluations, or approvals become available.       |
+| Rejection              | The system is not accepted because the available evidence demonstrates unacceptable deficiencies or risks.          |
 
-These outcomes represent possible acceptance decisions rather than a mandatory set of statuses applicable to every organization. In particular, conditional acceptance is only appropriate when the governing acceptance arrangements permit it and the responsible stakeholders possess the authority to accept the associated limitations and risks. Mandatory contractual or regulatory requirements cannot simply be disregarded through an internal acceptance decision.
-
-When acceptance decisions involve unresolved defects or incomplete evaluations, applying the principles discussed in [Test Management: Risk Management](../../../test_managment/risk_management/risk_management.md) helps stakeholders assess the potential consequences of accepting the system under the available conditions. Any agreed restrictions, outstanding actions, responsibilities, and conditions requiring further evaluation should be documented to ensure that the basis and implications of the decision remain understandable.
+These outcomes represent possible acceptance decisions rather than a mandatory set of statuses. Conditional acceptance is appropriate only when the governing arrangements permit it and the responsible stakeholders possess the necessary authority, since mandatory contractual or regulatory requirements cannot be disregarded through an internal decision. When considering unresolved defects or incomplete evaluations, applying the principles discussed in [Risk Management](../../../test_managment/risk_management/risk_management.md) helps stakeholders assess the potential consequences of accepting the system under the available conditions. Any agreed restrictions, outstanding actions, responsibilities, and conditions requiring further evaluation should be documented to ensure that the basis and implications of the decision remain understandable.
 
 !!! example "Recording an acceptance decision for an online shop"
 
-    Following the evaluation of the Acceptance Test Summary Report, the business acceptance owner and the responsible operational representative review the available evidence and the recommendation provided by the testing team. For this example, the agreed acceptance conditions require successful evaluation of stock restriction handling, payment recovery, and backup restoration before overall acceptance can be granted.
+    Following the evaluation presented in the Test Completion Report, the business acceptance owner and the responsible operational representative review the available evidence and the recommendation provided by the testing team. For this example, the agreed acceptance conditions require successful evaluation of stock restriction handling, payment recovery, and backup restoration before overall acceptance can be granted. The resulting decision is documented in the **Acceptance Decision Record**, as illustrated in the following extract.
 
-    **Acceptance Decision Record - Extract**
-
-    | Decision element         | Recorded information                                                                                              |
-    | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-    | Decision ID              | `ADR-01`                                                                                                          |
-    | System under evaluation  | Online Shop - designated release candidate.                                                                       |
-    | Decision scope           | Business and operational acceptance of the planned online shop release.                                           |
-    | Decision-makers          | Business acceptance owner and responsible operational representative.                                              |
-    | Supporting evidence      | Acceptance Test Summary Report and associated execution results, defect records, and stakeholder feedback.          |
-    | Acceptance decision      | Deferred acceptance.                                                                                              |
+    | Decision element         | Recorded information                                                                                                         |
+    | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+    | Decision ID              | `ADR-01`                                                                                                                     |
+    | System under evaluation  | Online Shop designated checkout build before correction of DEF-CART-02.                                                      |
+    | Decision scope           | Business and operational acceptance of the planned online shop release.                                                      |
+    | Decision makers          | Business acceptance owner and responsible operational representative.                                                        |
+    | Supporting evidence      | Test Completion Report and associated execution results, defect records, and stakeholder feedback.                           |
+    | Acceptance decision      | Deferred acceptance.                                                                                                         |
     | Decision basis           | An acceptance requirement remains unsatisfied, and required payment recovery and backup restoration evidence is unavailable. |
-    | Required corrective work | Resolve `DEF-CART-02` and perform the relevant confirmation and regression testing.                               |
-    | Required evaluation      | Execute `AT-UAT-04` and `AT-OAT-01` under the required conditions.                                                 |
-    | Improvement opportunity  | Evaluate and prioritize `FB-AT-01` separately from the outstanding acceptance requirements.                        |
-    | Subsequent review        | Reassess acceptance after the required actions have been completed and the resulting evidence has been evaluated. |
+    | Required corrective work | Resolve `DEF-CART-02` and perform the relevant confirmation and regression testing.                                          |
+    | Required evaluation      | Execute `AT-UAT-04` and `AT-OAT-01` under the required conditions.                                                           |
+    | Improvement opportunity  | Evaluate and prioritize `FB-AT-01` separately from the outstanding acceptance requirements.                                  |
+    | Subsequent review        | Reassess acceptance after the required actions have been completed and the resulting evidence has been evaluated.            |
 
-    The recorded decision does not reject the online shop or disregard the acceptance conditions that have already been satisfied. Instead, it identifies the outstanding conditions that prevent overall acceptance from being established at the current evaluation point.
+    Rather than rejecting the online shop, the decision postpones overall acceptance until the outstanding conditions have been addressed. Retaining it as a distinct authorized record associated with the Test Completion Report allows subsequent evaluations to support a new decision without replacing the original decision or its basis.
 
-    Once the required corrections and evaluations have been completed, the team updates the existing acceptance testing records and presents the additional evidence to the responsible stakeholders for reconsideration of the acceptance decision.
-
-Acceptance decisions should also be distinguished from broader release decisions. Although acceptance testing may establish that the system satisfies relevant stakeholder needs and acceptance requirements, releasing the system may depend on additional technical, organizational, operational, or delivery conditions. Conversely, completing the planned acceptance testing activities does not establish that acceptance has been granted. The relationship between testing evidence and release decisions is discussed in the chapter on software development lifecycles and testing.
-
-The timing, scope, and frequency of acceptance evaluations and decisions depend on how development and delivery activities are organized. While some projects establish a formal acceptance stage before delivery, others evaluate individual capabilities or product increments throughout development and consolidate the resulting evidence when broader acceptance is required. The following section examines how these activities are organized **across different software development approaches**.
+Acceptance decisions should also be distinguished from broader release decisions. Although acceptance testing may establish that the system satisfies relevant stakeholder needs and acceptance requirements, releasing the system may depend on additional technical, organizational, operational, or delivery conditions. Completing the planned acceptance testing activities likewise does not establish that acceptance has been granted. The following section examines how the timing and scope of acceptance evaluations and decisions vary **across different software development approaches**.
 
 ## Acceptance Testing Across Development Approaches
 
-The objectives of acceptance testing remain relevant regardless of the development approach, but the way acceptance testing is organized depends on how requirements are established, functionality is developed, and software is delivered. In some projects, acceptance testing is organized as a distinct evaluation preceding system delivery, whereas in others, acceptance-related evaluations are performed throughout development as individual capabilities or product increments become available.
+The organization of acceptance testing depends on how requirements are established, functionality becomes available, and delivery is planned. The development approaches introduced in the software development lifecycle chapters influence the timing and scope of acceptance evaluations, as summarized below. Acceptance requirements and test preparation may be established before executable software becomes available, regardless of the development approach.
 
-In sequential development, acceptance testing is commonly performed after system testing has established sufficient confidence in the implemented system. Although execution may take place during a later development stage, the acceptance requirements, evaluation objectives, and supporting arrangements can be established much earlier. This enables stakeholders to clarify the conditions governing acceptance and prepare appropriate tests before the complete system becomes available.
-
-In iterative development, acceptance-related evaluations may be performed repeatedly as the system or particular capabilities are refined. Stakeholder participation provides feedback about whether the evolving solution adequately supports its intended use, allowing unmet needs and unsuitable workflows to be identified before development is completed. In incremental development, the introduction of additional capabilities enables acceptance testing to address newly available functionality while progressively extending the evaluation to interactions between increments and broader business processes.
-
-Agile development emphasizes continuous collaboration between stakeholders and the development team, enabling acceptance requirements and expected behavior to be clarified throughout development. As discussed in the chapter on Iterative, Incremental, and Agile Approaches, acceptance criteria provide a shared foundation for implementing and evaluating individual work items. However, satisfying the acceptance criteria of an individual user story does not necessarily establish that the resulting product increment or complete system satisfies all relevant acceptance requirements.
-
-The following table summarizes how different development approaches may influence the organization of acceptance testing.
-
-| Development approach    | Organization of acceptance testing                                              | Evaluation focus                                                        |
-| ----------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Sequential development  | Acceptance testing is commonly organized as a distinct evaluation before delivery. | Suitability of the integrated system for its intended use.               |
-| Iterative development   | Acceptance-related evaluations are repeated as the solution is refined.          | Suitability of refined functionality and effectiveness of improvements. |
-| Incremental development | Acceptance testing progressively addresses newly introduced capabilities.        | Suitability of individual increments and their combined functionality.  |
+| Development approach    | Organization of acceptance testing                                                 | Evaluation focus                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Sequential development  | Acceptance testing is commonly organized as a distinct evaluation before delivery. | Suitability of the integrated system for its intended use.              |
+| Iterative development   | Acceptance-related evaluations are repeated as the solution is refined.            | Suitability of refined functionality and effectiveness of improvements. |
+| Incremental development | Acceptance testing progressively addresses newly introduced capabilities.          | Suitability of individual increments and their combined functionality.  |
 | Agile development       | Acceptance-related evaluations are integrated into ongoing development activities. | Satisfaction of evolving stakeholder needs and acceptance requirements. |
 
 These approaches do not represent mutually exclusive arrangements. For example, an Agile team may develop functionality incrementally, refine it through successive iterations, and conduct a formal acceptance evaluation before a major release. The need for such an evaluation depends on the applicable acceptance requirements, product risks, organizational arrangements, and contractual or regulatory obligations rather than solely on the development approach.
@@ -332,22 +288,16 @@ These approaches do not represent mutually exclusive arrangements. For example, 
 
     Continuing the online shop example, the development team introduces shopping cart and checkout functionality through successive builds. As these capabilities become available, representative users and business stakeholders participate in evaluations that provide progressively broader evidence about the suitability of the evolving purchasing process.
 
-    | Development stage                | Acceptance-related evaluation                                                                                       | Evaluation limitations                                                                 |
-    | -------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-    | Build A - Shopping cart service  | Review established shopping cart requirements and expected business behavior.                                      | Customer interaction cannot yet be evaluated because the user interface is unavailable. |
-    | Build B - Refined cart service   | Review the corrected stock restriction behavior against established business rules.                                 | Evidence concerns service behavior rather than the complete customer experience.       |
-    | Build C - Shopping cart interface | Evaluate product selection, shopping cart interactions, displayed information, and workflow suitability.           | The complete purchasing process cannot yet be evaluated because checkout is unavailable. |
-    | Build D - Integrated checkout   | Evaluate the purchasing process across shopping cart, checkout, payment, and order processing capabilities as they become available. | Evaluation remains dependent on the availability of the required components and supporting services. |
-    | Release candidate                | Consolidate relevant acceptance evidence and perform outstanding business and operational acceptance evaluations. | Overall acceptance depends on satisfying the applicable acceptance conditions.          |
+    | Development stage                 | Acceptance-related evaluation                                                                                                        | Evaluation limitations                                                                               |
+    | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+    | Build A (shopping cart service)   | Review established shopping cart requirements and expected business behavior.                                                        | Customer interaction cannot yet be evaluated because the user interface is unavailable.              |
+    | Build B (refined cart service)    | Review the corrected stock restriction behavior against established business rules.                                                  | Evidence concerns service behavior rather than the complete customer experience.                     |
+    | Build C (shopping cart interface) | Evaluate product selection, shopping cart interactions, displayed information, and workflow suitability.                             | The complete purchasing process cannot yet be evaluated because checkout is unavailable.             |
+    | Build D (integrated checkout)     | Evaluate the purchasing process across shopping cart, checkout, payment, and order processing capabilities as they become available. | Evaluation remains dependent on the availability of the required components and supporting services. |
+    | Release candidate                 | Consolidate relevant acceptance evidence and perform outstanding business and operational acceptance evaluations.                    | Overall acceptance depends on satisfying the applicable acceptance conditions.                       |
 
-    The evaluations performed during earlier builds provide information that can influence subsequent development and testing activities. For example, feedback obtained during the evaluation of the shopping cart interface in Build C may lead to changes in the quantity management workflow before the complete purchasing process becomes available.
+    Reviews of requirements and service behavior during Builds A and B support acceptance preparation but do not independently constitute completed user acceptance testing. Build C enables evaluation of customer interactions, while the availability of integrated checkout enables broader purchasing scenarios. The acceptance evaluation illustrated earlier takes place before the assumed correction of DEF-CART-02. Its deferred decision remains applicable to that evaluation point until further evidence is obtained and the authorized stakeholders reconsider acceptance.
 
-    However, evidence obtained from individual capabilities does not necessarily demonstrate that the integrated purchasing process is suitable for its intended use. Once the relevant capabilities and supporting services become available, the team needs to evaluate their combined behavior and address acceptance conditions that could not be adequately evaluated during earlier development stages.
+Evidence obtained during earlier evaluations may remain relevant when the evaluated behavior and conditions have not changed. Traceability between acceptance requirements, testware, execution records, and evaluated builds helps determine where additional testing is required following changes or integration. To establish expectations before such changes are implemented, collaborative development approaches such as **Acceptance Test-Driven Development (ATDD)** and **Behavior-Driven Development (BDD)** can use tests or behavioral examples to guide development. These approaches are examined in the chapter on Testing as a Driver for Development. Although they contribute to establishing and evaluating expected behavior, their application does not eliminate the need for broader acceptance testing when additional business, operational, contractual, or regulatory conditions must be evaluated.
 
-    The acceptance testing results established in the preceding sections illustrate this distinction. Although several purchasing and operational scenarios have been evaluated successfully, overall acceptance remains deferred because the stock restriction requirement is not satisfied and the required payment recovery and backup restoration evidence is unavailable. Earlier evaluations therefore contribute to the acceptance decision without replacing the outstanding evaluations required for the planned release.
-
-As acceptance-related evaluations accumulate throughout development, teams need to maintain traceability between acceptance requirements, associated testware, execution results, and the versions of the system against which the evidence was obtained. Previously obtained evidence may remain relevant when the evaluated behavior has not been affected by subsequent changes, whereas modified functionality, newly introduced interactions, or changed acceptance requirements may require additional evaluation.
-
-Collaborative development approaches such as **Acceptance Test-Driven Development (ATDD)** and **Behavior-Driven Development (BDD)** can further support this process by establishing shared expectations before implementation and using tests or behavioral examples to guide development. These approaches are examined in the chapter on Testing as a Driver for Development. Although they contribute to establishing and evaluating expected behavior, their application does not eliminate the need for broader acceptance testing when additional business, operational, contractual, or regulatory conditions must be evaluated.
-
-Regardless of the development approach, acceptance testing contributes evidence about whether the system satisfies the conditions governing its acceptance. Organizing these evaluations throughout development can provide earlier feedback and reduce the likelihood of discovering significant acceptance problems only before delivery. Nevertheless, the scope and timing of acceptance testing must remain aligned with the availability of suitable test objects, the applicable acceptance requirements, and the evidence needed by the stakeholders responsible for making acceptance decisions.
+Organizing acceptance evaluations throughout development can provide earlier feedback and reduce the likelihood of discovering significant acceptance problems only before delivery, provided that their scope and timing reflect the availability of suitable test objects and the evidence required by the stakeholders responsible for acceptance decisions.
