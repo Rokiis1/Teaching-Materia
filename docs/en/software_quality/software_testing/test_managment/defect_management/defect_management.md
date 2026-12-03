@@ -9,11 +9,11 @@
 - [Defect Triage](#defect-triage)
 - [Defect Metrics](#defect-metrics)
 
-Testing activities may reveal unexpected application behavior, inconsistencies with specified requirements, and other problems that require investigation. Identifying these problems alone does not ensure that they will be appropriately addressed, as the information obtained through testing must be communicated, evaluated, and used to determine further action. **Defect management** provides a structured approach to handling reported problems throughout software development and testing, supporting their documentation, classification, prioritization, investigation, resolution, and verification. It also helps establish clear responsibilities, maintain visibility into unresolved problems, and support informed decisions about corrective actions and remaining product risks. We begin by examining the purpose of defect management and its relationship with software testing.
+Testing may reveal unexpected application behavior, inconsistencies with specified requirements, and other problems that require investigation. **Defect management** connects these observations to decisions about corrective action and remaining product risks.
 
 ## Defect Management in Software Testing
 
-**Defect management** is the systematic process of documenting, evaluating, tracking, and resolving reported problems throughout software development and testing. Its purpose is to ensure that identified problems are appropriately investigated, assigned clear responsibilities, and managed until an agreed outcome is reached, while providing information about unresolved defects, corrective actions, and remaining product risks. As discussed in [Fundamentals of Testing Level 1](../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md), defects may exist in requirements, designs, source code, configurations, and other work products and may be identified through static testing, dynamic testing, development activities, or the operational use of the application.
+**Defect management** is the systematic process of documenting, evaluating, classifying, prioritizing, tracking, investigating, resolving, and verifying reported problems throughout software development and testing. It establishes responsibilities and maintains visibility until an agreed outcome is reached. As discussed in [Fundamentals of Testing Level 1](../../fundamentals_of_testing/1_level/1_fundamentals_of_testing.md), defects may exist in requirements, designs, source code, configurations, and other work products and may be identified through static testing, dynamic testing, development activities, or operational use.
 
 However, an unexpected testing result does not necessarily indicate a defect in the application under evaluation. An **anomaly** is an observed condition that deviates from expectations and may require investigation to determine its nature and appropriate handling. Depending on the investigation findings, the observed problem may be associated with the application itself, the supporting testing conditions, or the work products used to establish and evaluate expected behavior. The following table illustrates how different observed problems within an online shop may require different handling decisions.
 
@@ -25,9 +25,7 @@ However, an unexpected testing result does not necessarily indicate a defect in 
 | External payment integration testing cannot begin.                                     | The external payment provider's test environment is unavailable.                      | Manage the environment issue or testing blocker.                          |
 | A checkout result differs from the tester's expectations.                              | The applicable calculation requirements are incomplete or ambiguous.                  | Clarify the requirements and address any identified requirements defect.  |
 
-Depending on the established workflow, these problems may be recorded within the same issue-tracking system or managed through separate processes. A reported anomaly may initially be recorded as a suspected defect and subsequently reclassified as additional information becomes available. To maintain this information throughout defect management, teams commonly use a **defect management system** or an **issue-tracking system** that supports the recording of reported problems, supporting evidence, classifications, responsibilities, and handling decisions. A **defect register** provides a consolidated representation of these records and their current management attributes, allowing teams to monitor individual problems and evaluate the overall defect management situation.
-
-When the defect register is maintained as a workbook, its information may be organized into several related worksheets that distinguish principal defect records from detailed reporting information, assessments, handling decisions, and management history. The principal **Defect Register** worksheet establishes a unique identifier for each reported problem together with its identifying information, while additional worksheets maintain the information established through subsequent defect management activities. By associating related records through their defect identifiers, the team can progressively extend the register without independently maintaining the same information in several places.
+Depending on the established workflow, these problems may be recorded within the same issue-tracking system or managed through separate processes. A reported anomaly may initially be recorded as a suspected defect and subsequently reclassified as additional information becomes available. To maintain this information throughout defect management, teams commonly use a **defect management system** or an **issue-tracking system** that supports the recording of reported problems, supporting evidence, classifications, responsibilities, and handling decisions. A **defect register** provides a consolidated representation of these records and their current management attributes, allowing teams to monitor individual problems and evaluate the overall defect management situation. In a workbook-based register, the principal **Defect Register** worksheet identifies each reported problem by a unique identifier, while related worksheets maintain detailed reports, assessments, decisions, and management history. Linking records by defect identifier avoids duplicate maintenance and preserves earlier observations and decisions as new information becomes available.
 
 One of the activities that contributes to the development of these records is **defect classification**, which supports the organization of reported problems, the assignment of appropriate responsibilities, and the identification of recurring patterns. Defects may be classified according to several complementary dimensions, each describing a different aspect of the problem, as illustrated in the following table.
 
@@ -66,11 +64,11 @@ The available classification dimensions and categories depend on the application
     | DEF-001   | Affected work product or component | Discount calculation component                                   |
     | DEF-001   | Underlying cause                   | Incorrect implementation of the applicable discount percentage.  |
 
-    By recording subsequent classification findings without overwriting the initial assessments, the team preserves the distinction between the information available when the problem was first reported and the information established through further investigation. The principal defect record remains associated with the same identifier, while its current classification can be derived from the latest applicable assessment records.
+    By recording subsequent classification findings without overwriting the initial assessments, the team preserves the information available at the time of reporting alongside the findings established through further investigation. The principal defect record retains its identifier, and its current classification is derived from the latest applicable assessment records.
 
-As illustrated in the preceding example, defect classification should reflect available evidence rather than assumptions about the underlying cause. Further investigation and root cause analysis may provide additional information about why a defect occurred and help identify opportunities for improving development and testing practices. Where applicable, defect records should also be associated with relevant requirements, test cases, execution results, application builds, and other work products to maintain traceability between the observed problem and its subsequent resolution.
+The preceding example illustrates why defect classification should reflect available evidence rather than assumptions about the underlying cause. Further investigation and root cause analysis may provide additional information about why a defect occurred and help identify opportunities for improving development and testing practices. Where applicable, defect records should also be associated with relevant requirements, test cases, execution results, application builds, and other work products to maintain traceability between the observed problem and its subsequent resolution.
 
-As reported problems are evaluated and addressed, their status, ownership, and required actions may change, requiring an established workflow that defines how these problems progress and under which conditions they can be considered resolved or closed. The following section examines the **defect life cycle** and how its stages and transitions are represented within the defect management process and maintained in the existing defect register.
+As reported problems are investigated and addressed, their status, ownership, and required actions may change. The following section examines the **defect life cycle**, which describes how these problems progress through the established defect management workflow.
 
 ## Defect Life Cycle
 
@@ -91,7 +89,7 @@ The activities illustrated in the diagram do not necessarily correspond to indiv
 | Closed                 | The applicable closure conditions have been satisfied.                                       |
 | Reopened               | Further investigation or corrective work is required after a previous resolution or closure. |
 
-While a defect status represents the current state of a reported problem within the workflow, its **resolution outcome** describes how the problem has been addressed, while a handling outcome may establish the intended direction of further action. For example, a defect record may have a Closed status because a correction has been successfully verified or because investigation has established that the report duplicates an existing defect. Although both records may have the same status, their resolution outcomes describe different reasons for closure. The following table illustrates common resolution or handling outcomes.
+A defect status represents the current state of a reported problem within the workflow, whereas its **resolution outcome** describes how the problem has been addressed. A handling outcome may instead establish the intended direction of further action. For example, a defect record may have a Closed status because a correction has been successfully verified or because investigation has established that the report duplicates an existing defect. Although both records may have the same status, their resolution outcomes describe different reasons for closure. The following table illustrates common resolution or handling outcomes.
 
 | Resolution or handling outcome | Meaning                                                                                      |
 |--------------------------------|----------------------------------------------------------------------------------------------|
@@ -106,9 +104,7 @@ Depending on the configured workflow, some of these outcomes may be represented 
 
 Not every reported problem follows the complete correction and verification path illustrated in the diagram. For example, a duplicate report may be associated with an existing defect, while a deferred defect may remain open for consideration during a subsequent release. Similarly, a report that cannot be reproduced may require additional evidence before an appropriate handling decision can be made. Even when a correction has been implemented, recording a defect as resolved does not necessarily establish that its correction has been successfully verified. If verification reveals that the original problem remains, the defect may be reopened and returned for further investigation or corrective work. A previously closed defect may also be reopened if the same problem reappears, depending on the established workflow.
 
-As reported problems progress through their life cycles, changes to their statuses and assigned responsibilities should be recorded together with the circumstances supporting those changes. When the defect register is maintained as a workbook, this information may be organized in a **Defect Life Cycle History** worksheet, with each management event associated with the corresponding defect identifier. Individual records may establish the previous and resulting statuses, the participant responsible for the next action, the date of the event, and its supporting justification or reference. The current status and assigned responsibility presented in the principal Defect Register worksheet may then be derived from the latest applicable history records, providing visibility into the current state of each reported problem without overwriting its previous management information.
-
-Detailed investigation findings, implemented corrections, resolution outcomes, and verification results may be maintained in a **Defect Resolution and Verification** worksheet. These records are associated with the corresponding defect identifiers and, where applicable, with relevant application builds, test execution records, and supporting evidence. When investigation findings establish new information about the affected component or underlying cause, the corresponding classification records may also be extended in the Defect Assessments worksheet. By maintaining relationships between these records, the team can distinguish the progression of a defect through its life cycle from the technical findings and evidence supporting that progression. The following example illustrates how this information may be maintained for the discount calculation defect introduced in the preceding section.
+As reported problems progress through their life cycles, changes to their statuses and assigned responsibilities should be recorded together with the circumstances supporting those changes. When the defect register is maintained as a workbook, this information may be organized in a **Defect Life Cycle History** worksheet, with each management event associated with the corresponding defect identifier. Individual records may establish the previous and resulting statuses, the participant responsible for the next action, the date of the event, and its supporting justification or reference. The current status and assigned responsibility presented in the principal Defect Register worksheet may then be derived from the latest applicable history records, providing visibility into the current state of each reported problem without overwriting its previous management information. Detailed investigation findings, implemented corrections, resolution outcomes, and verification results may be maintained in a **Defect Resolution and Verification** worksheet. These records are associated with the corresponding defect identifiers and, where applicable, with relevant application builds, test execution records, and supporting evidence. When investigation findings establish new information about the affected component or underlying cause, the corresponding classification records may also be extended in the Defect Assessments worksheet. By maintaining relationships between these records, the team can distinguish the progression of a defect through its life cycle from the technical findings and evidence supporting that progression. The following example illustrates how this information may be maintained for the discount calculation defect introduced in the preceding section.
 
 !!! example "Recording the life cycle of a discount calculation defect"
 
@@ -140,9 +136,9 @@ Detailed investigation findings, implemented corrections, resolution outcomes, a
 
     Although the recorded resolution outcome indicates that a correction has been implemented, the defect remains Ready for Verification until the applicable verification activities have been performed. If subsequent confirmation testing establishes that the original problem has been corrected and the applicable closure conditions have been satisfied, a corresponding verification record and closure event can be added. If the problem remains, the defect may instead be reopened for further investigation and corrective work.
 
-    These illustrative records demonstrate how the defect life cycle history and the associated resolution information may develop without replacing the original defect record or its initial classification. The subsequent events and resolution records represent possible future developments rather than completed activities at the time of initial reporting.
+    Together, these illustrative events and resolution records show how the defect history may develop without replacing the original record or its initial classification. They represent possible subsequent activities rather than work completed at the time of initial reporting.
 
-The progression of a defect through its life cycle depends not only on the completion of particular activities but also on decisions about its validity, impact, urgency, and appropriate handling. These decisions may influence the assigned responsibilities, the timing of corrective work, and the conditions under which a reported problem can be considered resolved or closed. The following section examines **defect severity and priority**, two important attributes that support these decisions, and how their assessments are maintained within the existing defect register.
+The progression of a defect through its life cycle depends not only on the completion of particular activities but also on decisions about its validity and appropriate handling. Assessing the impact of a defect and the urgency with which it should be addressed helps establish responsibilities and determine the timing of corrective work. The following section examines **defect severity and priority**, the attributes supporting these assessments, and how they are maintained within the existing defect register.
 
 ## Defect Severity and Priority
 
@@ -225,7 +221,7 @@ Before establishing a new defect record, the participant identifying the problem
 
 These information elements do not necessarily need to be maintained as separate fields. For example, preconditions, test data, and reproduction steps may be combined within a structured description, while environment information and supporting evidence may be available through a referenced test execution record. Other information, such as the unique identifier, reporter, and creation date, may be generated automatically by the defect management system. When the defect register is maintained as a workbook, the principal identifying and reporting information may be maintained in the existing **Defect Register** worksheet, while detailed observations, reproduction conditions, expected and actual results, and supporting evidence may be organized in a **Defect Reporting Details** worksheet. By associating these details with the corresponding defect identifier, the team can preserve the original observation and supplement it with additional information as further reproduction attempts or investigations are performed.
 
-Beyond documenting the initial observation, an individual defect report may present additional information supporting the management of the reported problem throughout its life cycle. Much of this information is established through the classification, assessment, and management activities examined in the preceding sections. Rather than maintaining these attributes independently within each defect report, they may be retrieved from the corresponding records within the defect register. The following table illustrates additional information that may be presented in a defect report and the worksheets in which its underlying records may be maintained.
+Beyond documenting the initial observation, an individual defect report may present additional information supporting the management of the reported problem throughout its life cycle. Much of this information is established through the classification, assessment, and management activities examined in the preceding sections. Rather than maintaining these attributes independently within each defect report, they may be retrieved from the corresponding records within the defect register. The following table illustrates additional information that may be presented in a defect report.
 
 | Additional field                   | Purpose                                                                                                 |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
@@ -258,9 +254,7 @@ By maintaining the information required for defect reporting within related work
 
 !!! example "Recording detailed defect information and preparing a defect report"
 
-    The discount calculation defect represented by DEF-001 was introduced in the preceding sections to illustrate the establishment of principal defect records, classification assessments, and life cycle information. To establish the detailed reporting information associated with this defect, the team examines the circumstances under which the problem was originally identified and subsequently reproduced.
-
-    During system testing of the online shop release, Tester A executes test case TC-DISC-01 against Build A to evaluate whether an eligible 10% discount is correctly applied to a shopping cart containing products worth €100. Although the expected shopping cart total is €90, the application displays €95. The tester records the execution result as RUN-001, checks that the problem is not already represented by an existing defect record, and establishes the principal record for DEF-001. A subsequent reproduction attempt recorded as RUN-002 establishes that the same discrepancy occurs under the same recorded conditions.
+    To extend the existing records for DEF-001 with detailed reporting information, the team examines the circumstances under which the discount calculation problem was identified and reproduced. During system testing of the online shop release, Tester A executes test case TC-DISC-01 against Build A to evaluate whether an eligible 10% discount is correctly applied to a shopping cart containing products worth €100. Although the expected shopping cart total is €90, the application displays €95. The tester records the execution result as RUN-001, checks that the problem is not already represented by an existing defect record, and establishes the principal record for DEF-001. A subsequent reproduction attempt recorded as RUN-002 establishes that the same discrepancy occurs under the same recorded conditions.
 
     The reporting information identifying the participant responsible for the original report is associated with the existing principal record in the Defect Register worksheet.
 
@@ -461,9 +455,7 @@ While defect triage establishes how individual reported problems should be handl
 
 ## Defect Metrics
 
-**Defect metrics** are quantitative measurements derived from defect information that support the evaluation of reported problems, their significance, distribution, and progression throughout the defect management process. They provide a consolidated perspective that complements the evaluation of individual defect records, enabling teams to identify recurring problems, monitor outstanding corrective work, and recognize patterns requiring further investigation. These measurements are derived from information accumulated within the defect register throughout defect reporting, classification, assessment, triage, resolution, and verification activities.
-
-When the defect register is maintained as a workbook, the records established in the preceding sections provide the underlying information required to derive these measurements. The following table illustrates common defect metrics, their measurement focus, and the principal sources from which the corresponding information may be obtained.
+**Defect metrics** are quantitative measurements that support the evaluation of reported problems, their significance, distribution, and progression throughout the defect management process. Derived from information accumulated during defect reporting, classification, assessment, triage, resolution, and verification, they complement the evaluation of individual defect records by enabling teams to identify recurring problems, monitor outstanding corrective work, and recognize patterns requiring further investigation. When the defect register is maintained as a workbook, the records established in the preceding sections provide the basis for these measurements. The following table illustrates common defect metrics and their measurement focus.
 
 | Defect metric                | Measurement focus                                                                                          |
 | ---------------------------- | -----------------------------------------------------------------------------------------------------------|
@@ -510,14 +502,23 @@ When deriving these measurements, the team needs to establish consistent rules f
 The **defect reopening rate** provides additional information about defects that require further investigation or corrective work following a previous resolution or closure. It may be calculated using the following formula.
 
 $$
-\text{Defect Density} =
-\frac{\text{Number of Confirmed Defects}}
-{\text{Size of the Evaluated Test Object}}
+\text{Defect Reopening Rate} =
+\frac{\text{Eligible Defects Reopened}}
+{\text{Total Eligible Defects}}
+\times 100\%
 $$
 
 The eligible population and evaluation period should be defined consistently according to the measurement objectives and established defect management workflow. For example, the population may consist of defect records that reached a resolved or closed state during a specified period and were subsequently observed for reopening within a defined interval. Where a defect is reopened more than once, it should be counted once when measuring the proportion of reopened defects, while individual reopening events may be counted separately when evaluating the frequency of reopening activities.
 
 Other defect metrics support comparisons relative to a defined measurement basis. **Defect density** relates the number of confirmed defects to the size of the evaluated test object and can be calculated using the following formula.
+
+$$
+\text{Defect Density} =
+\frac{\text{Number of Confirmed Defects}}
+{\text{Size of the Evaluated Test Object}}
+$$
+
+**Defect removal effectiveness (DRE)** measures the proportion of known defects removed before a defined milestone relative to the known defect population. It can be calculated using the following formula.
 
 $$
 \text{DRE} =
@@ -546,16 +547,14 @@ For measurements involving proportions, rates, or normalized values, the corresp
     | Defects accepted for correction | 2                  | Defect Triage                  |
     | Deferred confirmed defect count | 1                  | Defect Triage                  |
 
-    These measurements distinguish the overall population of reported problems from the smaller population of confirmed defects and those accepted for correction. To examine the distribution of the reviewed reports according to their handling outcomes, the team calculates the proportion associated with each outcome using the decision records maintained in the Defect Triage worksheet. For example, two of the eight reviewed reports were assigned the Accepted outcome.
+    Having distinguished reported problems from confirmed defects and those accepted for correction, the team examines the distribution of the reviewed reports according to their handling outcomes by calculating the proportion associated with each outcome using the decision records maintained in the Defect Triage worksheet. For example, two of the eight reviewed reports were assigned the Accepted outcome.
 
     $$
     \text{Accepted Report Proportion} =
     \frac{2}{8} \times 100\% = 25\%
     $$
 
-    Applying the same calculation to the remaining handling outcomes produces the following distribution, which is maintained as an additional measurement table within the Defect Metrics worksheet.
-
-    **Distribution of Defect Triage Outcomes**
+    Applying the same calculation to the remaining handling outcomes produces the following **distribution of defect triage outcomes**, which is maintained in the Defect Metrics worksheet.
 
     | Triage outcome         | Number of reports | Proportion of reviewed reports |
     |------------------------|-------------------|--------------------------------|
@@ -570,9 +569,7 @@ For measurements involving proportions, rates, or normalized values, the corresp
 
     While this distribution describes how the eight reviewed reports are being handled, the significance and urgency of the three distinct confirmed defects can be evaluated using the information maintained in the Defect Assessments worksheet. During triage, the participants confirmed the High severity and High priority assessments for DEF-001 and the Critical severity and Critical priority assessments for DEF-002. The Low severity and Low priority assessments for DEF-003 remain proposed rather than confirmed.
 
-    To preserve this distinction, the team derives the following distribution using only confirmed severity and priority assessments, while retaining defects without confirmed assessments as a separate category.
-
-    **Distribution of Confirmed Severity and Priority Assessments**
+    To preserve this distinction, the team derives the following **distribution of confirmed severity and priority assessments**, retaining defects without confirmed assessments as a separate category.
 
     | Classification level | Severity count | Priority count |
     |----------------------|----------------|----------------|
@@ -583,7 +580,7 @@ For measurements involving proportions, rates, or normalized values, the corresp
     | Not yet confirmed    | 1              | 1              |
     | **Total**            | **3**          | **3**          |
 
-    The distribution indicates that two of the three confirmed defects have confirmed severity and priority assessments. The completeness of these assessments can therefore be expressed as an additional measurement.
+    Since two of the three confirmed defects have confirmed severity and priority assessments, the completeness of these assessments can be expressed as an additional measurement.
 
     $$
     \text{Assessment Confirmation Proportion} =
@@ -598,9 +595,7 @@ For measurements involving proportions, rates, or normalized values, the corresp
     |--------------------------|--------------------|-----------------------------------------------------------------------|
     | Outstanding defect count | 3                  | Two defects accepted for correction and one deferred confirmed defect.|
 
-    Although the available records support these measurements, other defect metrics require additional information about the management histories, classification assessments, evaluated test object, and relevant reporting periods. The team identifies these information requirements within the Defect Metrics worksheet so that the corresponding measurements can be derived when the necessary records become available.
-
-    **Additional Defect Measurement Requirements**
+    Although the available records support these measurements, other defect metrics require additional information about management histories, classification assessments, the evaluated test object, and relevant reporting periods. The following **additional defect measurement requirements** are recorded in the Defect Metrics worksheet to support subsequent calculations.
 
     | Defect metric                | Additional information required                                                                         | Information source                                                     |
     |------------------------------|---------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------|
