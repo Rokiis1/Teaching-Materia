@@ -1395,6 +1395,27 @@ The input `"42"` passes the check and is converted to the integer `42`. The alte
 
     `isdigit()` is not a universal test for every numeric format. For example, `"-5".isdigit()` and `"3.14".isdigit()` both return `False` because the minus sign and decimal point are not digits. Some Unicode digit characters also pass `isdigit()` even though `int()` cannot convert them, so use exception handling when conversion must be reliable.
 
+While `isdigit()` checks for digits, `isalpha()` checks whether a string contains only alphabetic characters. It returns `True` when the string is not empty and all of its characters are letters. This is useful when validating input that should not contain numbers, spaces, or other nonalphabetic characters.
+
+```py
+user_input = "Admin"
+
+if user_input.isalpha():
+    print("Valid input") # Valid input
+else:
+    print("Invalid input")
+
+print("Admin123".isalpha()) # False
+print("Admin User".isalpha()) # False
+print("".isalpha()) # False
+```
+
+The input `"Admin"` passes the check because it contains only letters. The remaining examples return `False` because they contain digits, spaces, or no characters.
+
+!!! note "isalpha() supports Unicode letters"
+
+    The `isalpha()` method is not limited to English letters. For example, `"Ąžuolas".isalpha()` returns `True`. However, it is not sufficient for validating full names, which may contain spaces, hyphens, or apostrophes.
+
 Strings provide ordered access to textual data while remaining immutable. Tuples share those two characteristics but are designed to group multiple values rather than represent text, which makes them the next sequence type to examine.
 
 ## Tuple Data Type
