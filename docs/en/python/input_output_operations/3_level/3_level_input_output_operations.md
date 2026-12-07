@@ -410,29 +410,31 @@ These patterns connect file reading with the operations programs commonly perfor
 
 ## Writing to Files
 
-**Writing to a file** allows a program to save data for later use. After opening a text file in a mode that permits writing, the program can use the `write()` method to store a string in it. The `"w"` mode creates the file if it does not exist or removes its existing contents when it is opened. Python closes the file automatically when the `with` block ends.
+**Writing to a file** allows a program to save data for later use. After opening a text file in a mode that permits writing, the program can use the `write()` method to store a string in it. The `"w"` mode creates the file if it does not exist or removes its existing contents when it is opened. Python closes the file automatically when the `with` block ends. The following examples use `results.txt` to store data and processing results.
 
 ```py
-with open("data.txt", "w") as file:
-    file.write("Hello, Python")
+with open("results.txt", "w") as file:
+    file.write("Student results")
 
-# Contents of data.txt
-# Hello, Python
+# Contents of results.txt
+# Student results
 ```
 
 Unlike `print()`, **`write()` does not add a newline** after the text. Multiple calls write their strings consecutively, so newline characters must be included when the text should appear on separate lines.
 
 ```py
-with open("data.txt", "w") as file:
-    file.write("First line\n")
-    file.write("Second line\n")
+with open("results.txt", "w") as file:
+    file.write("Student results\n")
+    file.write("Name Score\n")
 
-# Contents of data.txt
-# First line
-# Second line
+# Contents of results.txt
+# Student results
+# Name Score
 ```
 
-A common practical task is to **convert values into text** before writing them. The `write()` method in text mode accepts a string, so a number must be converted using `str()` or included in a formatted string. For example, the program can combine a student's name and integer score into one record.
+Opening the file again in `"w"` mode replaces its previous contents. To **add content without replacing existing data**, open the file in append mode using `"a"`. This mode writes at the end of the file and creates it if it does not exist.
+
+When reading from a text file, numeric values are retrieved as strings and converted into integers or floating point numbers when calculations are needed. Writing performs the opposite operation. The program must **convert values into text** before storing them. For example, a student's name and integer score can be combined into a single record and appended to the existing file.
 
 ```py
 name = "Jonas"
@@ -440,192 +442,302 @@ score = 85
 
 record = name + " " + str(score)
 
-with open("student.txt", "w") as file:
+with open("results.txt", "a") as file:
     file.write(record + "\n")
 
-# Contents of student.txt
+# Contents of results.txt
+# Student results
+# Name Score
 # Jonas 85
 ```
 
-The variable `score` remains an integer that can be used in calculations, while `record` contains the text prepared for the file. A formatted string provides another way to prepare the complete line using `f"{name} {score}\n"`.
+The variable `score` remains an integer that can be used in calculations, while `record` contains the text prepared for the file. A formatted string provides another way to prepare the complete line using `f"{name} {score}\n"`. Append mode does not insert a newline before writing, so the existing content must end with a newline if the new record should appear on a separate line.
 
-When several values need to be written on one line, the program can collect their string representations in a list and combine them using `join()`. The following example converts a list of integer scores into text separated by spaces.
+The program can also retrieve existing data from the `scores.txt` file introduced in the previous section and save it to `results.txt`. The input file contains a student count followed by individual student records.
 
 ```py
-scores = [85, 72, 94]
-score_texts = []
-
-for score in scores:
-    score_texts.append(str(score))
-
-line = " ".join(score_texts)
+with open("scores.txt", "r") as file:
+    student_count = int(file.readline())
+    students = file.read().splitlines()
 
 with open("results.txt", "w") as file:
-    file.write(line + "\n")
+    file.write(str(student_count) + "\n")
+    file.write("\n".join(students) + "\n")
 
 # Contents of results.txt
-# 85 72 94
-```
-
-The loop converts each integer before adding it to `score_texts`, because `join()` requires strings. The separator determines how the values are arranged in the file. Using `"\n".join(score_texts)` instead would place each score on a separate line. Since `join()` inserts separators only between elements, a final newline must be added separately when one is required.
-
-The `writelines()` method writes multiple strings from an iterable, such as a list. Like `write()`, it does not insert spaces or newline characters between the strings. This makes it useful when the program has already prepared a list of complete records.
-
-```py
-names = ["Jonas", "Matas", "Ieva"]
-scores = [85, 72, 94]
-records = []
-
-for i in range(len(names)):
-    record = f"{names[i]} {scores[i]}\n"
-    records.append(record)
-
-with open("students.txt", "w") as file:
-    file.writelines(records)
-
-# Contents of students.txt
-# Jonas 85
-# Matas 72
-# Ieva 94
-```
-
-Each iteration combines a name and its corresponding score into a string, including the newline that separates it from the next record. The resulting list can be written directly with `writelines()`. This example assumes that `names` and `scores` contain the same number of elements in the same order.
-
-Some text files begin with a **record count** that tells the reading program how many records follow. To create the `scores.txt` format from the previous section, the program can calculate the number of prepared records using `len()` and write that count before the records.
-
-```py
-student_count = len(records)
-
-with open("scores.txt", "w") as file:
-    file.write(str(student_count) + "\n")
-    file.writelines(records)
-
-# Contents of scores.txt
 # 3
 # Jonas 85
 # Matas 72
 # Ieva 94
 ```
 
-The first call writes the count as text on its own line, and the second writes the records prepared in the previous example. Calculating the count from the list helps keep the first line consistent with the data that follows. A reading program can then retrieve the count with `readline()` and process the remaining records separately.
+The reading operation retrieves the student count and records separately. The writing operation converts the count into text and combines the records using `join()`. Since `splitlines()` removes the line endings, `"\n".join(students)` inserts newline characters between the records. The final newline is added separately. The original `scores.txt` file remains unchanged.
 
-The program can also **sort records before writing them**. For example, it can create a ranking in which the student with the highest score appears first. The `sorted()` function accepts a `key` function that extracts the numeric score from each record, while `reverse=True` arranges the records in descending order.
+A **condition** can determine which information should be saved. For example, the program can check whether the number of student records matches the count declared in the input file and append the corresponding message.
 
 ```py
-def get_score(record):
-    fields = record.split()
+if len(students) == student_count:
+    message = "Student count matches"
+else:
+    message = "Student count does not match"
+
+with open("results.txt", "a") as file:
+    file.write(message + "\n")
+
+# Appended content
+# Student count matches
+```
+
+Preparing the message before opening the file keeps the decision separate from the writing operation. Opening the file in append mode preserves the previously saved records and adds the selected message after them. The condition reports whether the count matches but does not prevent further processing.
+
+As demonstrated in the reading section, the program can use functions to extract individual fields from student records. The following functions retrieve a student's name and convert the score into an integer.
+
+```py
+def get_name(student):
+    return student.split()[0]
+
+
+def get_score(student):
+    fields = student.split()
     return int(fields[1])
 
 
-ranked_records = sorted(records, key=get_score, reverse=True)
+names = []
+scores = []
 
-with open("ranking.txt", "w") as file:
-    file.writelines(ranked_records)
-
-# Contents of ranking.txt
-# Ieva 94
-# Jonas 85
-# Matas 72
+for student in students:
+    names.append(get_name(student))
+    scores.append(get_score(student))
 ```
 
-The key function converts each score into an integer for comparison, but `sorted()` returns the complete records in their new order. Each student's name therefore remains connected to the correct score. The original `records` list is unchanged, and the program saves the ranking to a separate file.
+The loop collects names and numeric scores into separate lists. These lists can then be used to prepare different representations of the data and perform calculations without reading the input file again. The following examples assume that the file contains the three valid student records introduced in the previous section.
 
-A **condition** can be used to decide which result should be saved. For example, the program can calculate the average score and prepare a different message depending on whether the average meets a chosen minimum.
+When several strings need to be written on one line, the program can combine them using `join()`. For example, the student names can be separated by commas and appended to the results file.
 
 ```py
-average = sum(scores) / len(scores)
+with open("results.txt", "a") as file:
+    file.write("\nNames\n")
+    file.write(", ".join(names) + "\n")
 
+# Appended content
+#
+# Names
+# Jonas, Matas, Ieva
+```
+
+The `join()` method requires strings. If the program needs to combine integer scores into text, it must first convert each score using `str()`.
+
+```py
+score_texts = []
+
+for score in scores:
+    score_texts.append(str(score))
+
+with open("results.txt", "a") as file:
+    file.write("\nScores\n")
+    file.write(" ".join(score_texts) + "\n")
+
+# Appended content
+#
+# Scores
+# 85 72 94
+```
+
+The loop converts each integer before adding it to `score_texts`. The original `scores` list continues to contain integers, allowing the program to perform calculations using those values.
+
+The program can calculate the total, average, highest, and lowest scores using the same operations introduced in the reading section and append the calculated results to the file.
+
+```py
+total = sum(scores)
+average = total / len(scores)
+highest = max(scores)
+lowest = min(scores)
+
+with open("results.txt", "a") as file:
+    file.write(f"\nTotal {total}\n")
+    file.write(f"Average {average:.2f}\n")
+    file.write(f"Highest {highest}\n")
+    file.write(f"Lowest {lowest}\n")
+
+# Appended content
+#
+# Total 251
+# Average 83.67
+# Highest 94
+# Lowest 72
+```
+
+The calculations use numeric values, while the formatted strings convert the results into text. The `.2f` format specification represents the average with two decimal places. The average, highest score, and lowest score calculations require a nonempty score list.
+
+A condition can also determine which message should accompany the calculated results. For example, the program can check whether the average meets a chosen minimum.
+
+```py
 if average >= 80:
     message = "Average meets the minimum"
 else:
     message = "Average is below the minimum"
 
-with open("summary.txt", "w") as file:
-    file.write(f"Average {average:.2f}\n")
+with open("results.txt", "a") as file:
     file.write(message + "\n")
 
-# Contents of summary.txt
-# Average 83.67
+# Appended content
 # Average meets the minimum
 ```
 
-The calculation uses numeric values, while the formatted string converts the average into text with two decimal places. Preparing the message before opening the file keeps the decision separate from the writing operation. This calculation assumes that the score list is not empty.
+The selected message is appended immediately after the previously saved calculations.
 
-To **add content without replacing existing data**, open a file in append mode using `"a"`. This mode writes at the end of the file and creates it if it does not exist. If the following example runs after the earlier `students.txt` example, it adds another student record.
+The program can also **sort values before writing them**. For example, it can arrange the numeric scores in ascending order, convert them into strings, and save the resulting sequence.
 
 ```py
-name = "Lukas"
-score = 88
+scores.sort()
+score_texts = []
 
-with open("students.txt", "a") as file:
-    file.write(f"{name} {score}\n")
+for score in scores:
+    score_texts.append(str(score))
 
-# Contents of students.txt
-# Jonas 85
-# Matas 72
-# Ieva 94
-# Lukas 88
+with open("results.txt", "a") as file:
+    file.write("\nAscending scores\n")
+    file.write(" ".join(score_texts) + "\n")
+
+# Appended content
+#
+# Ascending scores
+# 72 85 94
 ```
 
-Append mode does not insert a newline before writing. If the existing content does not end with `\n`, the new text continues on the same line. Appending a record to a file that begins with a record count also does not update that count automatically.
+The `sort()` method changes the order of the numeric values in the list. The previously written scores remain unchanged because sorting only modifies the list in memory, and append mode adds the new arrangement to the file.
 
-For a small file such as `scores.txt`, the program can **read, update, and rewrite** the data. The following example reads the existing count and records, adds Lukas to the list, and writes the complete list with its new count.
+To arrange complete student records by score, the program can reuse the previously defined `get_score()` function as the sorting key.
 
 ```py
-with open("scores.txt", "r") as file:
-    student_count = int(file.readline())
-    records = file.readlines()
+students.sort(key=get_score, reverse=True)
 
-records.append("Lukas 88\n")
+with open("results.txt", "a") as file:
+    file.write("\nRanked students\n")
+    file.write("\n".join(students) + "\n")
 
-with open("scores.txt", "w") as file:
+# Appended content
+#
+# Ranked students
+# Ieva 94
+# Jonas 85
+# Matas 72
+```
+
+The key function extracts the numeric score from each record, while `reverse=True` places the highest score first. Sorting complete records keeps each student's name connected to the correct score.
+
+Since the records are now arranged in descending score order, the program can retrieve the highest scoring student directly from the first element and save that record separately.
+
+```py
+with open("results.txt", "a") as file:
+    file.write("\nBest student\n")
+    file.write(students[0] + "\n")
+
+# Appended content
+#
+# Best student
+# Ieva 94
+```
+
+A different key function can arrange the same records by student name. The following example reuses `get_name()` to sort the records in reverse alphabetical order.
+
+```py
+students.sort(key=get_name, reverse=True)
+
+with open("results.txt", "a") as file:
+    file.write("\nReverse alphabetical order\n")
+    file.write("\n".join(students) + "\n")
+
+# Appended content
+#
+# Reverse alphabetical order
+# Matas 72
+# Jonas 85
+# Ieva 94
+```
+
+Each call to `sort()` changes the current order of the list. Opening the file in append mode allows the program to save different arrangements of the same records without replacing previously written results.
+
+The **`writelines()` method** writes multiple strings from an iterable, such as a list. Like `write()`, it does not insert spaces or newline characters between the strings. This makes it useful when the program has already prepared a list of complete lines.
+
+For example, the program can add another student to the existing list, sort the updated records by score, and prepare each record with its ending newline before writing.
+
+```py
+students.append("Lukas 88")
+students.sort(key=get_score, reverse=True)
+
+records = []
+
+for student in students:
+    records.append(student + "\n")
+
+with open("results.txt", "a") as file:
+    file.write("\nUpdated student records\n")
     file.write(str(len(records)) + "\n")
     file.writelines(records)
 
-# Contents of scores.txt
+# Appended content
+#
+# Updated student records
 # 4
-# Jonas 85
-# Matas 72
 # Ieva 94
 # Lukas 88
+# Jonas 85
+# Matas 72
 ```
 
-The program finishes reading and closes the file before opening it in `"w"` mode. It calculates the new count from the updated list rather than simply increasing the old count. This keeps the count consistent with the number of records being written. Running the example again would add Lukas again, because the program does not check for duplicate records.
+Each iteration adds a newline to the student record before collecting it in `records`. The resulting list can be written directly using `writelines()`. Calculating the record count with `len()` ensures that the updated count matches the number of records being written. The original input file and previously saved calculations remain unchanged.
 
-When the same writing operation is needed in several places, it can be placed inside a **function**. The following function accepts a file path and a list of prepared records, then writes the record count and the records in the expected format.
+The program can also modify an existing record before saving another result. For example, it can retrieve the first student's name and score, increase the score by five, and replace the corresponding element in the list.
 
 ```py
-def write_students(path, records):
-    with open(path, "w") as file:
-        file.write(str(len(records)) + "\n")
-        file.writelines(records)
+name = get_name(students[0])
+score = get_score(students[0])
 
+score += 5
+students[0] = f"{name} {score}"
 
-records = ["Jonas 85\n", "Matas 72\n", "Ieva 94\n"]
-records.append("Lukas 88\n")
+with open("results.txt", "a") as file:
+    file.write("\nModified student records\n")
+    file.write("\n".join(students) + "\n")
 
-write_students("scores.txt", records)
-
-# Contents of scores.txt
-# 4
+# Appended content
+#
+# Modified student records
+# Ieva 99
+# Lukas 88
 # Jonas 85
 # Matas 72
-# Ieva 94
-# Lukas 88
 ```
 
-The function calculates the student count from the list each time it writes the file, while the calling code prepares each record with its ending newline. Keeping these tasks separate allows the same function to save different student lists without repeating the file operations. For example, the program can sort the records and pass the result to the same function to create a ranked file that also includes a record count.
+The program converts the original score into an integer, performs the calculation, and constructs a replacement record. Assigning the new string to `students[0]` changes only that element of the list. Appending the updated records preserves the earlier results while saving the modified data.
+
+When the same writing operation is needed in several places, it can be placed inside a **function**. The following function accepts a file path and a list of student records, then appends their count and contents to the specified file.
 
 ```py
-ranked_records = sorted(records, key=get_score, reverse=True)
-write_students("ranked_scores.txt", ranked_records)
+def write_students(path, students):
+    content = "\n".join(students)
 
-# Contents of ranked_scores.txt
+    with open(path, "a") as file:
+        file.write("\nStudent records\n")
+        file.write(str(len(students)) + "\n")
+        file.write(content + "\n")
+
+
+write_students("results.txt", students)
+
+# Appended content
+#
+# Student records
 # 4
-# Ieva 94
+# Ieva 99
 # Lukas 88
 # Jonas 85
 # Matas 72
 ```
 
-Reading and writing files allows programs to retrieve data, process it, and save the results for later use. In [Inputs and Outputs Operations Level 4](../4_level/4_level_input_output_operations.md), we will build on these skills by exploring text and binary files, encoding and decoding, and structured data formats such as JSON.
+The function calculates the student count from the supplied list and inserts newline characters between the records. The calling code does not need to prepare those newline characters separately. This example assumes that the list contains at least one record and that its elements do not already contain line endings. Since the file path and records are supplied as arguments, the same function can be reused to save different student lists.
+
+Reading and writing files can be combined to perform complete data processing operations. A program can retrieve existing records, convert values into appropriate data types, perform calculations, modify or sort records, and save the processed results. Separating reading, processing, and writing into distinct operations makes programs easier to organize and allows the same functions to be reused for different tasks.
+
+In [Inputs and Outputs Operations Level 4](../4_level/4_level_input_output_operations.md), we will build on these skills by exploring text and binary files, encoding and decoding, and structured data formats such as JSON.
