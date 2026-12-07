@@ -7,7 +7,6 @@
 - [Acceptance Test-Driven Development (ATDD)](#acceptance-test-driven-development-atdd)
 - [Behavior-Driven Development (BDD)](#behavior-driven-development-bdd)
 - [Comparing TDD, ATDD, and BDD](#comparing-tdd-atdd-and-bdd)
-- [Applying Test-Driven Approaches Across Development Lifecycles](#applying-test-driven-approaches-across-development-lifecycles)
 
 **Testing as a Driver for Development** concerns the contribution of testing to the specification, design, and implementation of software. Establishing expected behavior before implementation enables participants to clarify requirements and obtain feedback as functionality evolves. Understanding how these expectations influence development provides a foundation for examining the practices through which testing guides the creation of software.
 
@@ -316,7 +315,7 @@ The scope of the resulting behavioral specifications depends on the examples dis
 
 The emphasis on shared behavioral specifications distinguishes BDD from approaches primarily concerned with technical implementation or the establishment of acceptance tests, although these practices can overlap considerably. Comparing their objectives, specification formats, and feedback mechanisms helps explain how they can address complementary development needs without requiring separate or mutually exclusive processes.
 
-## Comparing and Applying TDD, ATDD, and BDD
+## Comparing TDD, ATDD, and BDD
 
 Although TDD, ATDD, and BDD share the principle of establishing expectations before implementing the corresponding functionality, they differ in their primary objectives, perspectives, and methods of expressing expected behavior. Understanding these differences helps determine how each approach contributes to software development and how their complementary practices can be incorporated into the same development process, as summarized in the following table.
 
