@@ -1,0 +1,20 @@
+- Architectural Styles and Patterns:
+    - architecture_patterns/overview.md
+
+    - Layered Architecture:
+        - architecture_patterns/layered_architecture/overview.md
+
+    - Hexagonal Architecture:
+        - architecture_patterns/hexagonal_architecture/overview.md
+
+    - Clean Architecture:
+        - architecture_patterns/clean_architecture/overview.md
+
+    - Event-Driven Architecture:
+        - architecture_patterns/event_driven_architecture/overview.md
+
+    - Microservices Architecture:
+        - architecture_patterns/microservices_architecture/overview.md
+
+    - REST Architectural Style:
+        - architecture_patterns/rest/overview.md

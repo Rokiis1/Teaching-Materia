@@ -1,21 +1,42 @@
+- software_engineering/design_principles/index.md
+
 - Design Principles:
-    - design_principles/index.md
+    - design_principles/overview.md
+    - design_principles/summary.md
 
 - Design Patterns:
-    - design_patterns/index.md
+    - design_patterns/overview.md
+    - design_patterns/summary.md
 
 - Component Design:
-    - component_design/index.md
+    - component_design/overview.md
+    - component_design/summary.md
 
 - Software Interface Design:
     - Interface Fundamentals:
         - software_interface_design/interface_fundamentals/overview.md
+        - software_interface_design/interface_fundamentals/summary.md
 
     - Interface Contracts:
         - software_interface_design/interface_contracts/overview.md
+        - software_interface_design/interface_contracts/summary.md
 
     - Internal Interface Design:
         - software_interface_design/internal_interface_design/overview.md
+        - software_interface_design/internal_interface_design/summary.md
 
     - Public Interface Design:
         - software_interface_design/public_interface_design/overview.md
+
+        - API Design:
+            - software_interface_design/public_interface_design/api_design/overview.md
+
+            - API Styles:
+                - software_interface_design/public_interface_design/api_design/api_styles/overview.md
+
+                - REST:
+                    - software_interface_design/public_interface_design/api_design/api_styles/rest/overview.md
+                    - software_interface_design/public_interface_design/api_design/api_styles/rest/1_level/1_level_rest.md
+                    - software_interface_design/public_interface_design/api_design/api_styles/rest/2_level/2_level_rest.md
+                    - software_interface_design/public_interface_design/api_design/api_styles/rest/3_level/3_level_rest.md
+                    - software_interface_design/public_interface_design/api_design/api_styles/rest/summary.md

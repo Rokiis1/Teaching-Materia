@@ -88,7 +88,7 @@ The dotted connections show how the five areas share knowledge and support one a
 
 ## Where to Go Next
 
-The five areas introduced above provide a starting point for exploring Software Quality in greater depth. Begin with **[Quality Fundamentals](quality_fundamentals/index.md)** to establish the shared concepts and terminology. From there, continue with **[Software Testing](software_testing/index.md)**, **[Quality Engineering](quality_engineering/index.md)**, **[Quality Management](quality_management/index.md)**, or **[Quality Attributes & Evaluation](quality_attributes_and_evaluation/index.md)**, depending on which aspects of software quality you want to explore.
+The five areas introduced above provide a starting point for exploring Software Quality in greater depth. Begin with [Quality Fundamentals](quality_fundamentals/index.md) to establish the shared concepts and terminology. From there, continue with [Software Testing](software_testing/index.md), [Quality Engineering](quality_engineering/index.md), [Quality Management](quality_management/index.md), or [Quality Attributes & Evaluation](quality_attributes_and_evaluation/index.md), depending on which aspects of software quality you want to explore.
 
 The remaining areas can be explored in any order, with each providing an introduction and modules covering related topics. Together, they build on shared concepts and practices drawn from established quality management and software engineering literature, as reflected in the following references.
 

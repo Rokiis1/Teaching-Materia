@@ -6,7 +6,6 @@
     - software_quality/software_testing/fundamentals_of_testing/2_level/2_fundamentals_of_testing.md
     - software_quality/software_testing/fundamentals_of_testing/summary.md
 
-
 - Software Development Lifecycle & Testing:
     - software_quality/software_testing/software_development_lifecycle_and_testing/overview.md
 
@@ -28,8 +27,6 @@
         - software_quality/software_testing/software_development_lifecycle_and_testing/iterative_incremental_agile_approaches/overview.md
         - software_quality/software_testing/software_development_lifecycle_and_testing/testing_as_a_driver_for_development/testing_as_a_driver_for_development.md
         - software_quality/software_testing/software_development_lifecycle_and_testing/iterative_incremental_agile_approaches/summary.md
-
-    - software_quality/software_testing/software_development_lifecycle_and_testing/summary.md
 
 - Test Management:
     - software_quality/software_testing/test_managment/overview.md

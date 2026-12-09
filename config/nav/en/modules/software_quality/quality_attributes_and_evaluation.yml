@@ -4,7 +4,6 @@
     - software_quality/quality_attributes_and_evaluation/quality_models_and_characteristics/overview.md
     - software_quality/quality_attributes_and_evaluation/quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md
     - software_quality/quality_attributes_and_evaluation/quality_models_and_characteristics/2_level/2_quality_models_and_characteristics.md
-    - software_quality/quality_attributes_and_evaluation/quality_models_and_characteristics/3_level/3_quality_models_and_characteristics.md
     - software_quality/quality_attributes_and_evaluation/quality_models_and_characteristics/summary.md
 
 - Software Quality Evaluation and Testing:
@@ -55,4 +54,3 @@
         - software_quality/quality_attributes_and_evaluation/quality_evaluation_and_testing/maintainability_testing/2_level/2_maintainability_testing.md
         - software_quality/quality_attributes_and_evaluation/quality_evaluation_and_testing/maintainability_testing/summary.md
 
-    - software_quality/quality_attributes_and_evaluation/quality_evaluation_and_testing/summary.md
