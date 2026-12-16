@@ -2,7 +2,7 @@
 
 ## Table of Contents: Accessibility Testing
 
-- [Accessibility Testing Tools and Automation](#accessibility-testing-tools-and-automation)
+- [Accessibility Testing Tools](#accessibility-testing-tools)
 - [Accessibility Test Design and Preparation](#accessibility-test-design-and-preparation)
 - [Text Alternatives and Non-Text Content](#text-alternatives-and-non-text-content)
 - [Color Contrast and Visual Presentation](#color-contrast-and-visual-presentation)
@@ -21,7 +21,7 @@
 
 **Accessibility Testing Level 2** focuses on the practical application of accessibility testing techniques and tools to evaluate web applications against established accessibility requirements. We examine how to design and prepare accessibility tests, evaluate content presentation and semantic structure, verify interaction mechanisms, and assess accessibility through assistive technologies. We also explore how to combine individual testing techniques within complete user processes, investigate and document accessibility failures, and evaluate testing results against applicable requirements and conformance criteria. To establish a foundation for these activities, we begin with accessibility testing tools and their automation capabilities.
 
-## Accessibility Testing Tools and Automation
+## Accessibility Testing Tools
 
 **Accessibility testing tools** support the identification of accessibility barriers, inspection of implementation properties, evaluation of interaction behavior, and collection of testing evidence. Their selection depends on the applicable accessibility requirements, evaluation objectives, application technologies, and supported interaction conditions. Tool categories are not mutually exclusive because individual tools may provide several evaluation capabilities, as demonstrated by browser developer tools that incorporate accessibility inspection, contrast analysis, and automated auditing.
 
@@ -32,7 +32,7 @@
 | Color contrast analyzers          | Measurement of contrast ratios between foreground and background colors.                         | WebAIM Contrast Checker, CCA       |
 | Assistive technologies            | Evaluation of actual interaction through alternative input and output mechanisms.                | NVDA, VoiceOver, TalkBack          |
 
-**Automated accessibility analyzers** differ in their rule coverage, evaluation mechanisms, and presentation of findings. WAVE, developed by WebAIM, is available as an [online evaluation tool](https://wave.webaim.org/) and a [browser extension](https://wave.webaim.org/extension/), presenting detected errors, contrast errors, alerts, structural elements, and accessibility properties directly alongside the evaluated page. While WAVE emphasizes the visual presentation of findings within their context, [axe DevTools](https://www.deque.com/axe/devtools/) supports automated accessibility analysis through browser extensions and other testing integrations. Its underlying [axe-core](https://github.com/dequelabs/axe-core) testing engine evaluates implemented accessibility rules and identifies violations, affected elements, and findings requiring further review. Accessibility analysis is also available through [Lighthouse](https://developer.chrome.com/docs/lighthouse/), which incorporates automated accessibility audits into a broader evaluation of web application properties. However, its accessibility score reflects the results of the included automated audits rather than the percentage of applicable WCAG success criteria satisfied by the application.
+**Automated accessibility analyzers** differ in their rule coverage, evaluation mechanisms, and presentation of findings. WAVE, developed by WebAIM, is available as an [online evaluation tool](https://wave.webaim.org/) and a [browser extension](https://wave.webaim.org/extension/), presenting detected errors, contrast errors, alerts, structural elements, and accessibility properties directly alongside the evaluated page. While WAVE emphasizes the visual presentation of findings within their context, [axe DevTools](https://www.deque.com/axe/devtools/) supports automated accessibility analysis through browser extensions and other testing integrations. Its underlying [axe-core](https://github.com/dequelabs/axe-core) testing engine evaluates content against implemented accessibility rules and identifies violations, affected elements, and findings requiring further review. Accessibility analysis is also available through [Lighthouse](https://developer.chrome.com/docs/lighthouse/), which incorporates automated accessibility audits into a broader evaluation of web application properties. However, its accessibility score reflects the results of the included automated audits rather than the percentage of applicable WCAG success criteria satisfied by the application.
 
 !!! example "Interpreting Automated Accessibility Findings"
 
@@ -62,32 +62,23 @@
 | Voice Access                                                      | Windows               | Navigation and operation through speech input.             |
 | Voice Control                                                     | macOS and iOS         | Navigation and operation through speech input.             |
 
-**Accessibility test automation** incorporates accessibility evaluations into repeatable testing workflows using general-purpose browser automation tools and specialized accessibility testing engines. Tools such as [Playwright](https://playwright.dev/), [Selenium](https://www.selenium.dev/), and [Cypress](https://www.cypress.io/) can execute interaction sequences, prepare application states, and verify explicitly defined accessibility properties and behavior. When integrated with an accessibility testing engine such as axe-core, they can also initiate automated rule-based analysis of rendered content. These complementary capabilities support three distinct automation mechanisms.
+The effective application of accessibility testing tools requires consideration of the application states and interaction conditions being evaluated. Automated accessibility analysis should not be limited to the content available immediately after a page loads, since dialogs, validation messages, expanded navigation elements, and dynamically loaded content may only become available following particular interactions. Testers should therefore perform accessibility checks under representative application states and combine automated analysis with implementation inspection and assistive technology testing according to the properties being evaluated.
 
-| Automation mechanism               | Evaluation purpose                                                                       |
-| ---------------------------------- | ---------------------------------------------------------------------------------------- |
-| Automated accessibility analysis   | Evaluation of rendered content against implemented accessibility rules.                  |
-| Automated interaction sequences    | Preparation of application states and execution of interactions required for evaluation. |
-| Automated accessibility assertions | Verification of explicitly defined accessibility properties and expected behavior.       |
+!!! example "Accessibility Evaluation of Dynamic Content"
 
-These mechanisms can be applied to individual components, pages, application states, and selected stages of complete user processes. Particular attention should be given to content that is not available immediately after a page loads, such as dialogs, validation messages, expanded navigation elements, and dynamically loaded content. By incorporating these evaluations into repeatable test suites, teams can perform accessibility regression testing across selected browser configurations and integrate accessibility checks into continuous integration workflows.
+    An online shopping application displays a delivery address form within a dialog after a customer selects a delivery option. The tester opens the dialog and uses an automated accessibility analyzer to identify detectable accessibility violations within the displayed content. Browser developer tools support the investigation of reported findings, while keyboard and screen reader testing establish whether focus is managed appropriately and the dialog can be understood and operated. Additional evaluation after submitting invalid information can reveal accessibility barriers associated with validation messages and updated interface properties.
 
-!!! example "Automated Accessibility Evaluation of Application States"
+When interpreting automated accessibility findings, testers must determine whether reported violations correspond to applicable accessibility requirements, while alerts and findings requiring manual review should be treated as potential concerns rather than confirmed accessibility failures. Since automated accessibility analyzers cannot adequately evaluate all properties involving contextual meaning and interaction behavior, their findings must be complemented by manual evaluation.
 
-    An online shopping application displays a delivery address form within a dialog that becomes available after a customer selects a delivery option. Because an automated accessibility check performed immediately after the checkout page loads may not evaluate the dialog if its content has not yet been rendered, a browser automation tool such as Playwright can perform the interaction required to open it and verify whether keyboard focus moves to the expected element. An integrated accessibility testing engine such as axe-core can then evaluate the rendered dialog against its implemented accessibility rules, with additional checks performed after invalid information is submitted to examine the resulting validation messages and updated interface properties.
+| Automated evaluation capabilities           | Complementary manual evaluation                                        |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| Detection of missing accessible names       | Determining whether accessible names communicate the intended purpose. |
+| Detection of missing text alternatives      | Determining whether alternatives convey the intended information.      |
+| Detection of measurable contrast violations | Evaluating contrast under conditions requiring manual measurement.     |
+| Detection of certain semantic errors        | Determining whether document structure is meaningful and logical.      |
+| Detection of invalid ARIA attributes        | Determining whether exposed semantics represent component behavior.    |
 
-Although automation increases the repeatability and efficiency of accessibility testing, its coverage is limited to properties and behavior that can be evaluated through implemented rules and assertions. Testers must determine whether reported violations correspond to applicable accessibility requirements, while alerts and findings requiring manual review should be treated as potential concerns rather than confirmed accessibility failures. Complementary manual evaluation is necessary when determining accessibility depends on contextual meaning, interaction quality, or the interpretation of user needs.
-
-| Automated evaluation capabilities             | Complementary manual evaluation                                          |
-| --------------------------------------------- | ------------------------------------------------------------------------ |
-| Detection of missing accessible names         | Determining whether accessible names communicate the intended purpose.   |
-| Detection of missing text alternatives        | Determining whether alternatives convey the intended information.        |
-| Detection of measurable contrast violations   | Evaluating whether visual presentation communicates information clearly. |
-| Detection of certain semantic errors          | Determining whether document structure is meaningful and logical.        |
-| Verification of specified keyboard behavior   | Evaluating whether keyboard interaction is understandable and usable.    |
-| Verification of selected accessibility states | Evaluating whether state changes are communicated appropriately.         |
-
-Selecting an appropriate combination of automated and manual evaluation methods requires systematic test design and preparation, through which accessibility requirements are translated into test conditions, interaction scenarios, configurations, and expected results.
+Selecting an appropriate combination of accessibility testing tools and evaluation methods requires systematic test design and preparation, through which accessibility requirements are translated into test conditions, interaction scenarios, configurations, and expected results.
 
 ## Accessibility Test Design and Preparation
 
