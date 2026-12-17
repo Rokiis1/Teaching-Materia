@@ -259,9 +259,9 @@ The evaluation of text alternatives combines automated accessibility checks, imp
 | Normal text   | 4.5:1                  | Text that does not qualify as large text. |
 | Large text    | 3:1                    | Text at least 18 pt or 14 pt when bold.   |
 
-For web content, 18 points correspond to 24 CSS pixels, while 14 points correspond to approximately 18.7 CSS pixels. The classification of large text should account for the actual font size and weight rather than its apparent visual size. Exceptions apply to incidental text, including text within inactive interface components, purely decorative text, and text that forms part of logos or brand names.
+For web content, large text is defined as text of at least 18 points (24 CSS pixels) or bold text of at least 14 points (approximately 18.7 CSS pixels). This distinction determines which minimum contrast ratio applies and should therefore be based on the actual font size and weight rather than its apparent visual size. Contrast requirements do not apply to incidental text, such as text within inactive interface components, purely decorative text, or text forming part of logos or brand names.
 
-A **contrast ratio** expresses the relationship between the relative luminances of two colors and ranges from **1:1**, when both colors have identical relative luminance, to **21:1**, when comparing black and white. The ratio is calculated using the following formula.
+Whether text satisfies the applicable contrast requirement is determined by calculating the **contrast ratio** between the foreground and background colors. This ratio expresses the relationship between their relative luminances and ranges from **1:1** for colors with identical relative luminance to **21:1** for black and white. The contrast ratio is calculated using the following formula.
 
 $$
 C = \frac{L_1 + 0.05}{L_2 + 0.05}
@@ -312,6 +312,8 @@ Sufficient contrast does not necessarily establish that visually communicated in
 | Required fields   | Required fields identified by color.      | Text or symbols with an explanation.  |
 | Charts and graphs | Data series distinguished by color.       | Labels, patterns, or distinct shapes. |
 | Navigation        | Current page indicated only by color.     | Underlining or another visual cue.    |
+
+These aspects should be evaluated throughout an interaction rather than through isolated checks of individual controls. Activating a control may change the application state, update available information, or modify the scanning sequence, affecting the user's ability to continue and complete the intended operation.
 
 !!! example "Evaluating Color-Dependent Validation Information"
 

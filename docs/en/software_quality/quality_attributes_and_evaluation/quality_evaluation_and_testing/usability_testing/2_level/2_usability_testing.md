@@ -21,17 +21,17 @@
 
 Usability test design and preparation translate requirements, evaluation objectives, and identified risks into practical evaluation activities. Building on [Usability Requirements, Scope, and Coverage](../1_level/1_usability_testing.md#usability-requirements-scope-and-coverage), preparation establishes which interactions will be evaluated, under what conditions, and what evidence is needed to assess their quality. The evaluation basis determines which criteria can be applied and how findings should be interpreted. Failure to satisfy an approved requirement can establish a requirement violation, whereas deviation from a heuristic generally indicates a potential usability problem requiring further consideration.
 
-| Evaluation basis            | Application in usability test design                                             |
-| --------------------------- | -------------------------------------------------------------------------------- |
-| Usability requirements      | Derive checks and measurements for explicitly required usability outcomes.       |
-| Acceptance criteria         | Establish expected interaction behavior and acceptable task outcomes.            |
-| Business requirements       | Identify important user goals and business processes.                            |
-| Interaction specifications  | Evaluate intended navigation, control behavior, feedback, and interaction flows. |
-| Design systems              | Evaluate consistency with established interface components and conventions.      |
-| Usability heuristics        | Identify potential interaction problems through systematic inspection.           |
-| Interaction principles      | Establish broader criteria for evaluating interaction quality.                   |
-| User research findings      | Identify representative user needs, expectations, and interaction difficulties.  |
-| Previous evaluation results | Target previously identified usability problems and areas requiring improvement. |
+| Evaluation basis            | Application in usability test design                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------|
+| Usability requirements      | Define what must be evaluated and how usability requirements will be measured.          |
+| Acceptance criteria         | Define the expected interaction behavior and successful task outcomes.                  |
+| Business requirements       | Identify important business processes and the tasks users must be able to complete.     |
+| Interaction specifications  | Derive test conditions for navigation, controls, feedback, and interaction flows.       |
+| Design systems              | Derive checks for consistent use of interface components and design conventions.        |
+| Usability heuristics        | Define checks for identifying potential usability problems within the interface.        |
+| Interaction principles      | Define criteria for evaluating how easily users understand and use the interface.       |
+| User research findings      | Select representative users, tasks, needs, and previously observed difficulties.        |
+| Previous evaluation results | Design tests that re-examine known usability problems and areas requiring improvement.  |
 
 Usability requirements should be examined to determine whether they provide a sufficiently clear basis for evaluation. Requirements such as *the application shall be intuitive* or *the purchasing process shall be easy to use* express intended quality but do not establish how their fulfilment will be determined. Where necessary, testers should collaborate with relevant stakeholders to clarify the intended users, interaction conditions, tasks, and acceptable outcomes. The refinement of quality requirements into measurable evaluation criteria is discussed in [Quality Requirements and Quality Attribute Scenarios](../../../quality_models_and_characteristics/2_level/2_quality_models_and_characteristics.md#quality-requirements-and-quality-attribute-scenarios).
 
@@ -43,17 +43,17 @@ The establishment of evaluation criteria requires representative user profiles a
 
 Within the selected interaction conditions, task scenarios translate user goals into activities suitable for inspection or participant sessions. When evaluating discoverability, learnability, or independent task completion, scenarios should describe what users need to accomplish without prescribing how they should accomplish it. However, predefined interaction steps may be appropriate when the evaluation focuses on a particular control, interaction mechanism, or procedure.
 
-| Task scenario element  | Purpose                                                                    |
-| ---------------------- | -------------------------------------------------------------------------- |
-| Scenario identifier    | Provide a reference for execution, evidence collection, and traceability.  |
-| User profile           | Identify the intended user characteristics relevant to the activity.       |
-| User goal              | Describe what the user intends to accomplish.                              |
-| Starting conditions    | Establish the initial interface state and relevant circumstances.          |
-| Task description       | Present the activity without unnecessarily revealing the interaction path. |
-| Supporting information | Provide information required to perform the activity.                      |
-| Completion criteria    | Establish how successful achievement of the user goal will be determined.  |
-| Evaluation criteria    | Identify the interaction properties and outcomes to be assessed.           |
-| Evidence requirements  | Establish the observations and measurements to be collected.               |
+| Task scenario element  | Purpose                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------|
+| Scenario identifier    | Uniquely identify the scenario and link it to test results and evidence.             |
+| User profile           | Describe the intended user's experience, knowledge, abilities, and needs.            |
+| User goal              | Define what the user wants to achieve by completing the task.                        |
+| Starting conditions    | Specify the interface state and circumstances before the task begins.                |
+| Task description       | Describe what the user must accomplish without explaining how to do it.              |
+| Supporting information | Provide the data and information the user needs to perform the task.                 |
+| Completion criteria    | Define the conditions that indicate whether the task was completed successfully.     |
+| Evaluation criteria    | Define which aspects of usability will be assessed during the task.                  |
+| Evidence requirements  | Specify which user actions, difficulties, observations, and measurements to record.  |
 
 !!! example "Preparing a Product Discovery Task"
 
@@ -147,32 +147,32 @@ Heuristic evaluation is an inspection-based usability evaluation technique in wh
 
 Heuristic evaluation can be performed on design representations, interactive prototypes, and implemented software, provided that the available functionality supports the intended evaluation activities. Evaluators should consider the intended user profiles, context of use, and representative task scenarios established during [Usability Test Design and Preparation](#usability-test-design-and-preparation) rather than assess the interface solely according to personal preferences. The evaluation typically progresses from establishing its scope and exploring the interface to examining representative interactions, identifying potential problems, and assessing their consequences.
 
-| Evaluation activity           | Practical application                                                                     |
-| ----------------------------- | ----------------------------------------------------------------------------------------- |
-| Establish evaluation scope    | Identify the interfaces, interaction states, features, and processes to be examined.      |
-| Select applicable heuristics  | Determine which usability principles are relevant to the evaluated interactions.          |
-| Explore the interface         | Examine the overall information structure, available actions, and interaction flow.       |
-| Perform representative tasks  | Interact with the interface while attempting to achieve intended user goals.              |
-| Examine interaction states    | Evaluate normal, alternative, intermediate, and erroneous interaction conditions.         |
-| Identify usability problems   | Record observed interface properties or behavior that may introduce difficulties.         |
-| Associate relevant heuristics | Identify the usability principles related to each observed problem.                       |
-| Assess potential impact       | Consider how the problem may affect intended users and their activities.                  |
-| Consolidate findings          | Combine related observations and distinguish individual problems from recurring patterns. |
+| Evaluation activity           | Practical application                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------|
+| Establish evaluation scope    | Identify which pages, features, and user processes will be evaluated.             |
+| Select applicable heuristics  | Select the usability principles to apply during the evaluation.                   |
+| Explore the interface         | Examine how information, navigation, and available actions are organized.         |
+| Perform representative tasks  | Perform tasks that intended users would normally carry out.                       |
+| Examine interaction states    | Examine interface behavior during normal use, alternative actions, and errors.    |
+| Identify usability problems   | Record interface elements or behavior that may cause difficulties for users.      |
+| Associate relevant heuristics | Determine which usability principles relate to each identified problem.           |
+| Assess potential impact       | Determine how each problem may affect users and their ability to complete tasks.  |
+| Consolidate findings          | Group related findings and identify problems that occur repeatedly.               |
 
 Evaluation should extend beyond the initial presentation of an interface because usability problems may become apparent only after an action changes the system state, produces an unexpected result, or requires the user to make another decision. Examining representative tasks under different interaction conditions allows evaluators to investigate how usability principles apply to actual interface behavior rather than isolated design elements. The following checks demonstrate how Nielsen's heuristics can be translated into practical evaluation activities and should be adapted to the evaluated interface, intended tasks, and applicable requirements.
 
-| Usability heuristic                                     | Representative evaluation checks                                                                                  |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Visibility of system status                             | Examine whether loading, processing, completion, and changes in system state are communicated.                    |
-| Match between system and the real world                 | Examine whether terminology, information organization, and interaction sequences correspond to user expectations. |
-| User control and freedom                                | Examine whether users can cancel, reverse, modify, or leave interactions where appropriate.                       |
-| Consistency and standards                               | Examine whether terminology, controls, presentation, and behavior follow established conventions.                 |
-| Error prevention                                        | Examine whether the interface helps users avoid invalid, unintended, or consequential actions.                    |
-| Recognition rather than recall                          | Examine whether relevant information and available actions remain identifiable when needed.                       |
-| Flexibility and efficiency of use                       | Examine whether interaction mechanisms accommodate different experience levels and avoid unnecessary effort.      |
-| Aesthetic and minimalist design                         | Examine whether presented information supports the intended activity without unnecessary distraction.             |
-| Help users recognize, diagnose, and recover from errors | Examine whether error feedback communicates the problem and supports appropriate corrective action.               |
-| Help and documentation                                  | Examine whether relevant assistance is available, understandable, and appropriate to the user's activity.         |
+| Usability heuristic                                     | Representative evaluation checks                                                              |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Visibility of system status                             | Check whether users are informed when an operation starts, progresses, completes, or fails.   |
+| Match between system and the real world                 | Check whether terminology, information, and actions correspond to familiar user concepts.     |
+| User control and freedom                                | Check whether users can cancel actions, undo changes, and leave unwanted interaction states.  |
+| Consistency and standards                               | Check whether similar controls, terms, and actions are presented and behave consistently.     |
+| Error prevention                                        | Check whether the interface prevents invalid input, accidental actions, and avoidable errors. |
+| Recognition rather than recall                          | Check whether users can find required information and actions without remembering them.       |
+| Flexibility and efficiency of use                       | Check whether users with different experience levels can complete tasks without extra effort. |
+| Aesthetic and minimalist design                         | Check whether relevant information is presented without unnecessary content or distractions.  |
+| Help users recognize, diagnose, and recover from errors | Check whether error messages explain what went wrong and how users can correct the problem.   |
+| Help and documentation                                  | Check whether users can easily find and understand the assistance needed to complete tasks.   |
 
 These checks can be maintained in the **Test Checklist** worksheet of the **Test Analysis, Design and Implementation** workbook and supplemented with checks derived from specific usability requirements and interaction risks. However, the checklist should support rather than restrict heuristic evaluation because exploratory interaction may reveal unexpected problems that were not anticipated during preparation.
 
@@ -213,9 +213,7 @@ These questions distinguish interaction difficulties that may otherwise appear t
 
 !!! example "Cognitive Walkthrough of a Product Return Process"
 
-    An online shopping application allows customers to initiate returns for eligible products. The evaluation focuses on returning customers who are familiar with purchasing products but have not previously used the return functionality. Their goal is to initiate a return for an eligible product from a completed order, starting from the customer account page.
-
-    The evaluator identifies the following valid interaction path.
+    An online shopping application allows customers to initiate returns for eligible products. The evaluation focuses on returning customers who are familiar with purchasing products but have not previously used the return functionality. Their goal is to initiate a return for an eligible product from a completed order, starting from the customer account page. To examine whether these customers can complete the task independently, the evaluator identifies the following valid interaction path.
 
     | Step | Intended action           | Available interaction mechanism             | System response                                  |
     | ---- | ------------------------- | ------------------------------------------- | ------------------------------------------------ |
@@ -235,9 +233,7 @@ These questions distinguish interaction difficulties that may otherwise appear t
     | 4    | Yes            | Yes                    | Yes                  | Yes                  |
     | 5    | Yes            | Yes                    | Yes                  | No                   |
 
-    At step 3, the return mechanism is presented as an unlabeled circular arrow icon. Although the icon is visible, the evaluator identifies insufficient information for associating it with the intended product return action. At step 5, the application returns the customer to the order details page without displaying a confirmation message or an updated return status, making it difficult to determine whether the request was successfully submitted.
-
-    These observations identify two distinct potential barriers to independent task completion. The first concerns understanding the purpose of an available action, while the second concerns recognizing its outcome. The evaluator continues examining subsequent actions on the assumption that the customer has reached the corresponding interface state.
+    The evaluation identifies two potential barriers to independent task completion. At step 3, the return mechanism is presented as an unlabeled circular arrow icon that customers may notice without understanding its purpose, indicating a problem with action comprehension. At step 5, the application returns the customer to the order details page without displaying a confirmation message or an updated return status, indicating a problem with progress recognition because customers cannot easily determine whether their return request was successfully submitted.
 
 Responses to the walkthrough questions should be supported by reasoning rather than recorded solely as positive or negative assessments. A positive assessment should identify the interface information or expected user knowledge that supports the interaction, whereas a negative assessment should explain what information is missing, misleading, or insufficient. When the available evidence does not support a confident assessment, the uncertainty should be recorded together with the need for additional inspection or user-based evaluation.
 
@@ -260,32 +256,32 @@ Navigation and information architecture influence how users understand the organ
 
 Information architecture should reflect the terminology, expectations, and activities of intended users rather than the internal technical or organizational structure of the application. Evaluation should examine whether category names communicate their contents, related information is grouped appropriately, and distinctions between categories provide sufficient guidance for selecting relevant destinations. Where information reasonably belongs to several categories, alternative discovery paths may accommodate different user expectations. For example, customers may look for waterproof hiking shoes under either `Footwear` or `Outdoor Equipment`. The suitability of the navigation mechanisms through which these categories are accessed depends on the intended activities, available interaction space, and relationships between destinations.
 
-| Navigation mechanism  | Representative evaluation considerations                                           |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| Primary navigation    | Discoverability and clarity of access to principal application areas.              |
-| Secondary navigation  | Understandable access to related functionality within a particular area.           |
-| Breadcrumb navigation | Recognition of the current location and access to relevant hierarchical levels.    |
-| Contextual navigation | Meaningful access to related information and actions within the current activity.  |
-| Tab navigation        | Clear distinctions between available views and identification of the active view.  |
-| Expandable navigation | Discoverability of additional options and recognition of expanded states.          |
-| Pagination            | Understandable movement between portions of a larger information collection.       |
-| Footer navigation     | Predictable access to supplementary information and relevant supporting resources. |
-| Back navigation       | Predictable return to a previous location or relevant interaction state.           |
-| Step navigation       | Understandable movement between stages of a structured user process.               |
+| Navigation mechanism  | Representative evaluation considerations                                                  |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Primary navigation    | Check whether users can easily find and access the main areas of the application.         |
+| Secondary navigation  | Check whether users can find related features within the current application area.        |
+| Breadcrumb navigation | Check whether users can identify their current location and return to higher levels.      |
+| Contextual navigation | Check whether users can access information and actions related to their current task.     |
+| Tab navigation        | Check whether users understand the available tabs and can identify the selected tab.      |
+| Expandable navigation | Check whether users can find additional options and identify expanded or collapsed menus. |
+| Pagination            | Check whether users can move between pages and identify their current page.               |
+| Footer navigation     | Check whether users can easily find supporting information and resources in the footer.   |
+| Back navigation       | Check whether users can return to the expected previous page or interaction state.        |
+| Step navigation       | Check whether users can identify their current step and move between process stages.      |
 
 The suitability of a navigation mechanism depends on its contribution to the intended activity rather than its presence alone. Breadcrumb navigation, for example, may support orientation within a hierarchical product catalog but provide limited value where meaningful hierarchical relationships do not exist. Similarly, combining several navigation mechanisms may improve discoverability when they address different user needs, whereas unnecessary duplication may introduce competing choices. Evaluation should examine how navigation mechanisms work together with page titles, contextual headings, selected navigation states, and process indicators to communicate the user's current location and available destinations. These orientation cues should remain meaningful when users enter an interface directly through a saved link, notification, search result, or another application rather than follow an expected path from the home page.
 
 While **user orientation** helps users understand their current location, **navigation continuity** allows them to move between related interfaces without unnecessarily losing information or interaction context. Returning to a previous location should not require users to reconstruct valid selections, repeat completed activities, or locate information that was already available. However, the suitability of state preservation depends on the intended activity because some transitions may legitimately reset information or establish a new context. Evaluation should therefore examine representative navigation scenarios in relation to both the destination and the resulting interaction state.
 
-| Interaction scenario                  | Representative evaluation consideration                                          |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| Returning from product details        | Whether relevant search results, filters, and browsing position are preserved.   |
-| Moving between related account areas  | Whether users retain sufficient context to continue their intended activity.     |
-| Returning to an earlier process stage | Whether previously entered information remains available where appropriate.      |
-| Following a contextual link           | Whether users can return to the original activity without unnecessary effort.    |
-| Opening a directly linked page        | Whether the destination provides sufficient orientation and navigation options.  |
-| Cancelling an activity                | Whether users return to a meaningful location with an appropriate system state.  |
-| Recovering from incorrect navigation  | Whether users can recognize the unintended destination and return effectively.   |
+| Interaction scenario                  | Representative evaluation consideration                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Returning from a product details page | Check whether search results, selected filters, and browsing position are retained.          |
+| Moving between account sections       | Check whether users can continue their activity without losing relevant information.         |
+| Returning to a previous process step  | Check whether previously entered information is retained where appropriate.                  |
+| Following a link during a task        | Check whether users can easily return to the task they were performing.                      |
+| Opening a page through a direct link  | Check whether users can identify their location and navigate to other relevant pages.        |
+| Cancelling an ongoing task            | Check whether users return to an appropriate page and whether changes are handled correctly. |
+| Navigating to the wrong page          | Check whether users can recognize their mistake and return to the intended page.             |
 
 !!! example "Evaluating Navigation Continuity During Product Discovery"
 
@@ -325,30 +321,30 @@ Forms and data entry mechanisms enable users to provide information required for
 
 Once the necessary information has been established, field identification and input expectations should be evaluated together because recognizing the purpose of a field does not necessarily establish that users understand what constitutes an acceptable value. Labels should communicate the requested information, while supplementary instructions should clarify requirements that are not apparent from the label alone.
 
-| Field characteristic   | Representative evaluation consideration                                              |
-| ---------------------- | ------------------------------------------------------------------------------------ |
-| Field label            | Whether the label clearly communicates the requested information.                    |
-| Required field         | Whether users can recognize that providing a value is necessary.                     |
-| Optional field         | Whether users can determine that a value may be omitted.                             |
-| Input format           | Whether applicable formatting expectations are communicated when necessary.          |
-| Input restrictions     | Whether relevant length, range, or content restrictions are understandable.          |
-| Placeholder            | Whether supplementary examples assist data entry without replacing necessary labels. |
-| Default value          | Whether the initial value is appropriate and does not create misleading assumptions. |
-| Supporting explanation | Whether unfamiliar information requests are accompanied by relevant guidance.        |
+| Field characteristic   | Representative evaluation consideration                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| Field label            | Check whether users understand what information they need to enter.                       |
+| Required field         | Check whether users can identify which fields must be completed.                          |
+| Optional field         | Check whether users can identify which fields may be left empty.                          |
+| Input format           | Check whether users understand the expected format, such as a date or phone number.       |
+| Input restrictions     | Check whether users understand limits on input length, values, or allowed characters.     |
+| Placeholder            | Check whether placeholders provide useful examples without replacing field labels.        |
+| Default value          | Check whether prefilled values are appropriate and do not mislead users.                  |
+| Supporting explanation | Check whether users receive sufficient guidance when unfamiliar information is requested. |
 
 Input expectations should reflect applicable regional conventions, business rules, and interaction conditions. Telephone numbers, postal codes, dates, and addresses may follow different conventions, so guidance and restrictions should accommodate supported variations rather than assume that all users provide information in the same format. These expectations should also influence the organization of the form because related values and their dependencies determine the sequence in which information can be provided conveniently. Evaluation should examine field grouping, ordering, section headings, and conditional fields, together with the suitability of the mechanisms through which users provide individual values.
 
-| Input mechanism      | Representative evaluation consideration                                           |
-| -------------------- | --------------------------------------------------------------------------------- |
-| Text field           | Whether unrestricted entry is appropriate for the requested information.          |
-| Text area            | Whether longer responses can be entered, reviewed, and modified conveniently.     |
-| Radio buttons        | Whether mutually exclusive options can be recognized and compared.                |
-| Checkboxes           | Whether independent or multiple selections are understandable.                    |
-| Dropdown list        | Whether available options can be located and selected without unnecessary effort. |
-| Searchable selection | Whether users can efficiently locate values within extensive option collections.  |
-| Date picker          | Whether dates can be selected conveniently for the intended activity.             |
-| Numeric input        | Whether numerical values can be entered and adjusted using appropriate controls.  |
-| File upload          | Whether users can select, review, replace, or remove files before submission.     |
+| Input mechanism      | Representative evaluation consideration                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| Text field           | Check whether entering text freely is appropriate for the requested information.                |
+| Text area            | Check whether users can easily enter, review, and edit longer text.                             |
+| Radio buttons        | Check whether users can compare available options and understand that only one can be selected. |
+| Checkboxes           | Check whether users understand which options can be selected independently.                     |
+| Dropdown list        | Check whether users can easily find and select the required option.                             |
+| Searchable selection | Check whether users can quickly find the required option by searching a large list.             |
+| Date picker          | Check whether users can easily find, select, and change the required date.                      |
+| Numeric input        | Check whether users can easily enter and adjust numerical values.                               |
+| File upload          | Check whether users can select, review, replace, and remove files before submission.            |
 
 The suitability of an input mechanism depends on the nature of the requested information, the available options, and the circumstances under which users provide it. A date picker may support the selection of a nearby delivery date but introduce considerable effort when users must navigate through several decades to enter a date of birth. Similarly, a dropdown list may be suitable for a small collection of recognizable options, whereas a searchable selection mechanism may better support extensive collections. Alongside selecting appropriate input mechanisms, interaction effort can be reduced through autofill, autocomplete, suggestions, input masks, saved information, and automatically derived values. Evaluation should examine whether these mechanisms accommodate valid alternatives, pasting, and browser autofill without disrupting manual entry or editing. Automatically supplied values should remain recognizable, reviewable, and modifiable so that reduced interaction effort does not come at the expense of user control.
 
@@ -358,13 +354,13 @@ The suitability of an input mechanism depends on the nature of the requested inf
 
 While input assistance helps users provide information, validation feedback helps them recognize and correct incorrect or incomplete values. Its timing should correspond to the nature of the requested information because immediate feedback may prevent unnecessary progression with invalid values, whereas validation performed before users have had a reasonable opportunity to complete an entry may introduce distraction and confusion.
 
-| Validation approach           | Representative evaluation consideration                                              |
-| ----------------------------- | ------------------------------------------------------------------------------------ |
-| Validation during entry       | Whether feedback assists data entry without prematurely reporting incomplete values. |
-| Validation after entry        | Whether users receive relevant feedback after completing an individual field.        |
-| Validation during progression | Whether problems are communicated before users proceed to dependent activities.      |
-| Validation on submission      | Whether remaining problems are clearly identified when submission is attempted.      |
-| Cross-field validation        | Whether relationships between incompatible or dependent values are understandable.   |
+| Validation approach               | Representative evaluation consideration                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Validation while entering data    | Check whether feedback helps users enter valid data without reporting errors too early.           |
+| Validation after leaving a field  | Check whether users receive clear feedback after completing and leaving a field.                  |
+| Validation before the next step   | Check whether users are informed of errors before proceeding to the next step.                    |
+| Validation when submitting a form | Check whether users can identify and correct all remaining errors after attempting submission.    |
+| Validation across related fields  | Check whether users understand why related field values are incompatible and how to correct them. |
 
 When validation identifies a problem, users should be able to locate the affected information, understand the applicable restriction, and correct the value without losing unrelated entries. This becomes particularly important in multistage forms, where dividing information into manageable sections may reduce cognitive effort but introduce navigation difficulties and obscure relationships between earlier and subsequent entries. Evaluation should examine whether users can recognize their current stage, understand remaining requirements, and return to previous stages without repeating completed work. Valid information should also be preserved during unsuccessful submissions, temporary interruptions, and modifications to dependent values, provided that its retention complies with applicable security and privacy requirements. Before consequential submission, users should have an appropriate opportunity to review and correct the provided information, while processing and completion feedback should communicate the resulting state. These considerations are developed further in [Interaction Controls and Feedback](#interaction-controls-and-feedback) and [Error Prevention, Recovery, and User Assistance](#error-prevention-recovery-and-user-assistance).
 
