@@ -2,52 +2,62 @@
 
 ## Table of Contents: Software Quality Models and Characteristics
 
-- [Boehm Quality Model](#boehm-quality-model)
-- [McCall Quality Model](#mccall-quality-model)
-- [Evolution of ISO/IEC Quality Models and SQuaRE](#evolution-of-isoiec-quality-models-and-square)
-- [ISO/IEC Product Quality and Quality-in-Use Models](#isoiec-product-quality-and-quality-in-use-models)
+- [Early Software Quality Models](#early-software-quality-models)
+- [Standardization of Software Quality Models](#standardization-of-software-quality-models)
 
-**Software Quality Models and Characteristics Level 1** examines individual quality models in their historical context, focusing on their structure, terminology, and relationships between quality properties. Comparing early approaches with contemporary standardized models helps explain how the classification of software quality has evolved and establishes the foundation for applying these models in practice. The examination begins with the hierarchical representation of software quality introduced by Boehm and his colleagues.
+**Software Quality Models and Characteristics Level 1** examines the historical development, structure, and terminology of software quality models, focusing on how they classify quality properties and establish relationships between them. This provides a foundation for applying quality models in practice.
 
-## Boehm Quality Model
+## Early Software Quality Models
 
-The **Boehm Quality Model** was presented by **Barry W. Boehm, John R. Brown, and Myron Lipow (1976)** in *Quantitative Evaluation of Software Quality* and developed further in *Characteristics of Software Quality* (1978). Recognizing that software satisfying its functional requirements could still be difficult to use, expensive to maintain, or dependent on a particular computing environment, the authors investigated software quality characteristics and their associated metrics, initially concentrating on Fortran source code. Their research resulted in a hierarchical representation in which **general utility** encompasses three principal characteristics, each addressing a practical question that arises when acquiring and evaluating software.
+Early software quality research addressed the difficulty of evaluating broad quality characteristics that cannot be measured directly. The Boehm and McCall models approached this problem by relating these characteristics to more specific software properties that could be examined and measured. One of these approaches, the **Boehm Quality Model**, was presented by **Barry W. Boehm, John R. Brown, and Myron Lipow (1976)** in *Quantitative Evaluation of Software Quality* and developed further in *Characteristics of Software Quality* (1978). Their research investigated software quality characteristics and associated metrics, initially concentrating on Fortran source code, and resulted in a hierarchical model in which **general utility** encompasses three principal characteristics.
 
-| Characteristic  | Question addressed                                                  | Description                                                                |
-| --------------- | --------------------------------------------------------------------| -------------------------------------------------------------------------- |
-| As-is utility   | How well can the software be used in its existing form?             | Ability to use the software easily, reliably, and efficiently.             |
-| Maintainability | How easily can the software be understood, modified, and retested?  | Ease with which software changes and corrections can be performed.         |
-| Portability     | Can the software still be used if its environment changes?          | Ability to operate effectively in different computing environments.        |
+| Principal characteristic | Question addressed                                                     |
+| ------------------------ | ---------------------------------------------------------------------- |
+| As-is utility            | How effectively can the software be used in its existing form?         |
+| Maintainability          | How easily can the software be understood, modified, and retested?     |
+| Portability              | How easily can the software be transferred to a different environment? |
 
-The relationships between these characteristics and more specific quality properties form the *software quality characteristics tree*, reproduced below from the model presented by **Boehm et al. (1976, p. 595)**.
+A program may operate reliably and efficiently in its existing environment while remaining difficult to modify or transfer elsewhere. Boehm distinguishes the properties contributing to these different aspects of general utility through the *software quality characteristics tree*, shown below according to **Boehm et al. (1976, p. 595)**.
 
 ```mermaid
 flowchart TB
-    GU["General Utility"]
-    P["Portability"]
-    AU["As-is Utility"]
-    M["Maintainability"]
-    R["Reliability"]
-    E["Efficiency"]
-    HE["Human Engineering"]
-    T["Testability"]
-    U["Understandability"]
-    MO["Modifiability"]
-    DI["Device Independence"]
-    SC["Self-containedness"]
-    AC["Accuracy"]
-    CO["Completeness"]
-    RI["Robustness / Integrity"]
-    CS["Consistency"]
-    AT["Accountability"]
-    DE["Device Efficiency"]
-    AS["Accessibility"]
-    CM["Communicativeness"]
-    SD["Self-descriptiveness"]
-    ST["Structuredness"]
-    CN["Conciseness"]
-    L["Legibility"]
-    AG["Augmentability"]
+    subgraph L1["Overall Quality"]
+        GU["General Utility"]
+    end
+
+    subgraph L2["Principal Characteristics"]
+        P["Portability"]
+        AU["As-is Utility"]
+        M["Maintainability"]
+    end
+
+    subgraph L3["Intermediate Characteristics"]
+        R["Reliability"]
+        E["Efficiency"]
+        HE["Human Engineering"]
+        T["Testability"]
+        U["Understandability"]
+        MO["Modifiability"]
+    end
+
+    subgraph L4["Primitive Characteristics"]
+        DI["Device Independence"]
+        SC["Self-containedness"]
+        AC["Accuracy"]
+        CO["Completeness"]
+        RI["Robustness / Integrity"]
+        CS["Consistency"]
+        AT["Accountability"]
+        DE["Device Efficiency"]
+        AS["Accessibility"]
+        CM["Communicativeness"]
+        SD["Self-descriptiveness"]
+        ST["Structuredness"]
+        CN["Conciseness"]
+        L["Legibility"]
+        AG["Augmentability"]
+    end
+
     GU --> P
     GU --> AU
     GU --> M
@@ -84,19 +94,46 @@ flowchart TB
     MO --> AG
 ```
 
-The hierarchical structure connects broader quality characteristics with the more specific properties required to achieve them. As-is utility encompasses the **intermediate characteristics** of reliability, efficiency, and human engineering, while maintainability encompasses testability, understandability, and modifiability. Portability, however, is connected directly to device independence and self-containedness, which concern the software's ability to operate across different computing environments and perform its explicit and implicit functions within itself.
+The hierarchy distinguishes broad quality expectations from the properties used to evaluate them. As-is utility and maintainability are divided into intermediate characteristics, whereas portability is associated directly with primitive characteristics. The following table describes the intermediate characteristics.
 
-At the lowest level, the model identifies **primitive characteristics**, such as accuracy, completeness, consistency, structuredness, legibility, and augmentability, which provide a foundation for defining quality metrics and may contribute to several higher-level characteristics. The arrows connecting these properties represent **logical implications**, indicating that the associated lower-level characteristics are necessary but not necessarily sufficient conditions for achieving broader quality characteristics. Maintainability, for example, requires testability, understandability, and modifiability, all of which depend on structuredness because the organization of software affects how easily its implementation can be examined, understood, and changed.
+| Intermediate characteristic | Description                                                                               |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| Reliability                 | Ability of software to perform its intended functions consistently.                       |
+| Efficiency                  | Ability of software to perform its functions while using computing resources efficiently. |
+| Human engineering           | Ease with which users can learn and operate the software.                                 |
+| Testability                 | Ease with which software behavior and implementation can be tested.                       |
+| Understandability           | Ease with which the purpose, structure, and behavior of software can be understood.       |
+| Modifiability               | Ease with which software can be changed to meet new or changing requirements.             |
+
+The decomposition of maintainability reflects the different difficulties that may arise during maintenance. A developer may understand where a change is required, yet dependencies between components may make it difficult to implement. Even after implementing the change, the developer may struggle to test the affected functionality. To examine the software properties contributing to these difficulties, the model identifies the following primitive characteristics.
+
+| Primitive characteristic | Description                                                                                                              | Example                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Device independence      | Ability of software to operate without depending on specific hardware.                                                   | An application can save and retrieve files using either an HDD or an SSD without requiring changes to its code.                                                |
+| Self-containedness       | Ability of software to perform its functions without relying on external components.                                     | An application calculates order totals and discounts using its own code rather than relying on an external calculation service.                                |
+| Accuracy                 | Ability of software to produce correct and precise results.                                                              | An order calculation produces a total of 121.00 when applying 21% tax to an amount of 100.00.                                                                  |
+| Completeness             | Extent to which software provides all required functions and information.                                                | An order report includes product quantities, prices, discounts, taxes, and the final payable amount.                                                           |
+| Robustness / Integrity   | Ability of software to handle errors and unexpected conditions appropriately.                                            | When a user enters an invalid product quantity, the application displays an error message instead of crashing or changing the existing order.                  |
+| Consistency              | Use of the same terminology, conventions, structures, and behavior throughout software.                                  | Application components follow the same naming conventions and error handling mechanisms.                                                                       |
+| Accountability           | Ability to determine how much CPU time, memory, or other computing resources are used by individual software operations. | An application records how much memory is used when generating a sales report or processing an order.                                                          |
+| Device efficiency        | Ability of software to use hardware resources without wasting them.                                                      | A report processes records incrementally instead of loading the entire database into memory.                                                                   |
+| Accessibility            | Ease with which individual parts of software can be accessed and used separately.                                        | A tester can test the order total calculation without adding products to the shopping cart or completing the checkout process.                                 |
+| Communicativeness        | Ability of software to provide clear and useful information to its users.                                                | When a user enters an incorrect postal code, the application explains what is wrong and shows the expected postal code format.                                 |
+| Self-descriptiveness     | Extent to which software explains what it does and how it works.                                                         | The documentation of a discount calculation function explains which discounts it applies, what information it requires, and how the final price is calculated. |
+| Structuredness           | Extent to which software is organized into clearly defined and related components.                                       | Order calculation, payment processing, and inventory management are organized into distinct components.                                                        |
+| Conciseness              | Ability to implement software functionality without unnecessary code or complexity.                                      | The discount calculation is written once and reused wherever needed instead of writing the same code in several places.                                        |
+| Legibility               | Ease with which developers can read source code.                                                                         | A variable is named `totalPrice` instead of `x`, and the code uses consistent indentation and spacing.                                                         |
+| Augmentability           | Ease with which new functionality can be added to existing software.                                                     | An online shop can support a new payment method without changing how its existing payment methods work.                                                        |
+
+Some primitive characteristics address closely related but distinct properties. An application may provide detailed information about memory consumption, demonstrating accountability, while continuing to consume excessive amounts of memory, indicating poor device efficiency. Similarly, source code may be easy to read without providing enough information for developers to understand its purpose, illustrating the distinction between legibility and self-descriptiveness.
+
+The arrows in the model represent **logical implications**, indicating that lower-level characteristics are necessary but not necessarily sufficient conditions for achieving the associated broader characteristics. For example, structuredness may contribute to testability by allowing individual components to be tested separately, understandability by making their responsibilities easier to identify, and modifiability by limiting the parts of the software affected by a change. However, organizing software into distinct components does not guarantee maintainability if those components remain difficult to understand, test, or modify.
 
 !!! info "Historical Terminology"
 
-    Human engineering concerns the ability of software to fulfil its purpose without imposing unnecessary effort on users, while accessibility refers to the ease with which individual parts of a program can be selectively used. This historical meaning of accessibility differs from its contemporary interpretation, which concerns enabling people with disabilities to access and use software.
+    Accessibility in the Boehm Quality Model concerns the selective use of individual program elements rather than the contemporary understanding of accessibility for people with disabilities. Human engineering is more closely related to what contemporary quality models describe through usability and interaction capability.
 
-Although individual characteristics and their associated metrics provide a structured basis for evaluating software quality, the authors recognized that these characteristics may conflict with one another and that individual metrics provide only partial evidence of overall quality. Optimizing execution efficiency, for example, may reduce understandability, maintainability, or portability, making it necessary to evaluate relationships between quality characteristics according to the needs and priorities of intended users rather than relying on a single universal quality metric. By connecting broader quality expectations with measurable properties and recognizing the interdependencies between them, the Boehm Quality Model established an important conceptual foundation for software quality evaluation. Another contribution to the development of software quality models was made by McCall and his colleagues, who organized quality according to different perspectives of the software product.
-
-## McCall Quality Model
-
-The **McCall Quality Model** was introduced by **Jim A. McCall, Paul K. Richards, and Gene F. Walters (1977)** in the technical report *Factors in Software Quality*. Developed by General Electric in support of the United States Air Force, the model addressed the need to establish software quality expectations during acquisition and evaluate their fulfilment throughout development rather than relying solely on the evaluation of completed software. To support this approach, the authors identified eleven quality factors organized according to three complementary perspectives of the software product. **Product operation** concerns the properties that influence how effectively software performs its intended functions during use, while **product revision** addresses the effort required to examine, modify, and test software. **Product transition** complements these perspectives by considering the ability to transfer software between computing environments, reuse its components, and integrate it with other systems.
+The **McCall Quality Model** was introduced by **Jim A. McCall, Paul K. Richards, and Gene F. Walters (1977)** in the technical report *Factors in Software Quality*. Developed by General Electric in support of the United States Air Force, the model addressed the need to establish software quality expectations during acquisition and evaluate their fulfilment throughout development rather than relying solely on the evaluation of completed software. To support this purpose, the model organizes eleven quality factors according to three product perspectives. **Product operation** concerns software properties during use, **product revision** addresses the examination, modification, and testing of software, and **product transition** considers the transfer, reuse, and integration of software across different applications and computing environments.
 
 ```mermaid
 flowchart TB
@@ -118,87 +155,132 @@ flowchart TB
     PT --> IN["Interoperability"]
 ```
 
-The following table describes the eleven quality factors according to their original meaning within the model.
+The eleven quality factors shown in the diagram identify what is evaluated within each product perspective. Their historical meanings are described in the following table.
 
-| Product perspective | Quality factor   | Description                                                                             |
-| ------------------- | ---------------- | --------------------------------------------------------------------------------------- |
-| Product operation   | Correctness      | Degree to which software satisfies its specifications and intended objectives.          |
-| Product operation   | Reliability      | Degree to which software performs its intended functions with required precision.       |
-| Product operation   | Efficiency       | Computing resources and code required to perform the intended functions.                |
-| Product operation   | Integrity        | Ability to control unauthorized access to software and data.                            |
-| Product operation   | Usability        | Effort required to learn, operate, prepare input, and interpret the output of software. |
-| Product revision    | Maintainability  | Effort required to locate and correct defects in software.                              |
-| Product revision    | Flexibility      | Effort required to modify operational software.                                         |
-| Product revision    | Testability      | Effort required to test whether software performs its intended functions.               |
-| Product transition  | Portability      | Effort required to transfer software between computing environments.                    |
-| Product transition  | Reusability      | Extent to which software or its components can be reused in other applications.         |
-| Product transition  | Interoperability | Effort required to connect one software system with another.                            |
+| Product perspective | Quality factor   | Description                                                                                               |
+| ------------------- | ---------------- | --------------------------------------------------------------------------------------------------------- |
+| Product operation   | Correctness      | Extent to which software satisfies its specified requirements and fulfils the user's intended objectives. |
+| Product operation   | Reliability      | Ability of software to perform its intended functions with the required level of accuracy and precision.  |
+| Product operation   | Efficiency       | Amount of computing resources and program code required to perform the intended software functions.       |
+| Product operation   | Integrity        | Ability to control access to software and data and prevent unauthorized use.                              |
+| Product operation   | Usability        | Ease with which users can learn to use the software, operate it, prepare input, and interpret its output. |
+| Product revision    | Maintainability  | Ease with which developers can locate and correct defects in existing software.                           |
+| Product revision    | Flexibility      | Ease with which existing operational software can be modified to meet new or changing needs.              |
+| Product revision    | Testability      | Ease with which software can be tested to determine whether it performs its intended functions.           |
+| Product transition  | Portability      | Ease with which software can be transferred from one hardware or software environment to another.         |
+| Product transition  | Reusability      | Extent to which existing software or its components can be used in other software applications.           |
+| Product transition  | Interoperability | Ease with which software can be connected to other systems to exchange information and work together.     |
+
+The distinction between maintainability and flexibility reflects the different purposes of software modification within the McCall model. Correcting an incorrect order calculation concerns maintainability, whereas changing a correct calculation to support a new pricing policy concerns flexibility. Similarly, product transition distinguishes between moving an entire application to another computing environment (portability), using one of its components in another application (reusability), and enabling it to exchange information with another system (interoperability).
 
 !!! info "Historical Meaning of Integrity"
 
     McCall's definition of integrity encompasses the control of unauthorized access to software and data. In modern information security, protection against unauthorized disclosure is associated with confidentiality, while integrity concerns protection against unauthorized modification or destruction of information.
 
-The internal structure of the model connects desirable software properties with measurable evidence through relationships between **quality factors**, **quality criteria**, and **quality metrics**, commonly referred to as the *Factor-Criteria-Metric (FCM) approach*. While user-oriented quality factors represent desirable properties of the software product, software-oriented quality criteria describe the underlying properties that contribute to these factors and can be assessed through appropriate metrics. Although measurement serves different purposes in software product evaluation and test management, both rely on clearly defined measurement objectives, scopes, calculation methods, and interpretation criteria, as discussed in [Test Managment: Test Monitoring, Control, and Completion](../../../software_testing/test_managment/test_monitoring_control_and_completion/test_monitoring_control_and_completion.md). Within this structure, the model identifies twenty-three quality criteria associated with the eleven quality factors, whose relationships are illustrated in the following matrix based on the classification presented by **McCall et al. (1977, Table 4.1-1)**, with each marked cell indicating an association between a criterion and a factor.
+McCall distinguishes between identifying an aspect of quality, identifying the software properties that contribute to it, and determining how those properties can be measured. This distinction is commonly referred to as the *Factor-Criteria-Metric (FCM) approach*.
+
+| Model element     | Purpose                                                               |
+| ----------------- | --------------------------------------------------------------------- |
+| Quality factor    | Defines what aspect of software quality is being evaluated.           |
+| Quality criterion | Identifies a specific software property that contributes to a factor. |
+| Quality metric    | Defines how a specific software property is measured.                 |
+
+The model identifies twenty-three quality criteria associated with the eleven quality factors. While some criteria correspond to primitive characteristics introduced in the Boehm model, others address additional software properties, including the relationship between requirements and implementation, access control, software operation, and communication between systems.
+
+| Quality criterion            | Description                                                                         | Example                                                                                                      |
+| ---------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Traceability                 | Ability to establish relationships between requirements and their implementation.   | A developer can identify which software component implements a particular checkout requirement.              |
+| Completeness                 | Extent to which all required software functions are implemented.                    | An online shop implements all payment methods specified in its requirements.                                 |
+| Consistency                  | Use of consistent terminology, conventions, and implementation practices.           | All application components use the same date format and naming conventions.                                  |
+| Accuracy                     | Ability of software to produce correct and precise results.                         | The application calculates the correct total after applying discounts and taxes.                             |
+| Error tolerance              | Ability of software to continue operating appropriately when errors occur.          | If a payment fails, the customer can retry the payment without losing the shopping cart.                     |
+| Simplicity                   | Extent to which software can be understood without unnecessary difficulty.          | A discount calculation uses straightforward conditions instead of several levels of nested conditions.       |
+| Modularity                   | Extent to which software is divided into components with separate responsibilities. | Payment processing is implemented separately from order calculation and inventory management.                |
+| Generality                   | Extent to which software can be used for different purposes or situations.          | A discount calculation function supports different product categories instead of only one specific category. |
+| Expandability                | Ease with which new functionality can be added to existing software.                | A new delivery method can be added without rewriting the existing delivery functionality.                    |
+| Instrumentation              | Ability of software to provide information about its operation.                     | The application records which processing steps were completed before an error occurred.                      |
+| Self-descriptiveness         | Extent to which software explains its purpose and implementation.                   | Function documentation explains what information the function requires and what result it returns.           |
+| Execution efficiency         | Extent to which software uses processing resources efficiently.                     | The application calculates an order total without repeatedly performing the same calculations.               |
+| Storage efficiency           | Extent to which software uses memory and storage resources efficiently.             | The application stores each product image once instead of creating a separate copy for every order.          |
+| Access control               | Ability of software to restrict access to authorized users.                         | Only users with administrator permissions can change product prices.                                         |
+| Access audit                 | Ability of software to record and review access to software and data.               | The application records which administrator accessed customer information and when.                          |
+| Operability                  | Ease with which users can operate the software.                                     | Customers can complete a purchase by following clearly presented checkout steps.                             |
+| Training                     | Extent to which software helps users learn how to use it.                           | The application provides instructions explaining how employees can process customer returns.                 |
+| Communicativeness            | Ability of software to provide clear and useful information to its users.           | The application explains why a payment was unsuccessful and what the customer can do next.                   |
+| Software system independence | Ability of software to operate without depending on specific supporting software.   | An application can operate on different supported operating systems without requiring changes to its code.   |
+| Machine independence         | Ability of software to operate without depending on specific hardware.              | An application can run on different supported computer models without requiring changes to its code.         |
+| Communications commonality   | Use of common communication methods when interacting with other systems.            | An online shop and an external delivery system exchange information using HTTP.                              |
+| Data commonality             | Use of common data formats and representations across software systems.             | An online shop and an accounting system exchange order information using an agreed JSON structure.           |
+| Conciseness                  | Extent to which software avoids unnecessary code and implementation complexity.     | A calculation function is reused instead of duplicating its implementation in several components.            |
+
+The relationships between quality factors and criteria are illustrated in the following matrix based on the classification presented by **McCall et al. (1977, Table 4.1-1)**. Each marked cell indicates an association between a criterion and a factor, with columns identifying the criteria associated with individual quality factors and rows identifying the factors associated with individual criteria.
 
 ![McCall Quality Model relationships between quality factors and criteria](./assets/images/mccall_quality_factors_and_criteria.png)
 
-The relationships illustrated in the matrix demonstrate that an individual quality criterion may contribute to several quality factors, while a single factor may depend on several criteria. Modularity, for example, is associated with maintainability, flexibility, testability, portability, reusability, and interoperability because the organization of software into relatively independent components influences how easily those components can be examined, modified, tested, transferred, reused, and integrated. In addition to these relationships, the authors examined how improvements in one quality factor may positively or negatively affect another, recognizing that increasing portability by reducing dependence on a particular computing environment may introduce compromises in execution or storage efficiency.
+The maintainability column illustrates how several criteria contribute to a single quality factor. Consistency and self-descriptiveness may reduce the effort required to understand an unfamiliar implementation, simplicity and conciseness may reduce the complexity and amount of code that must be examined, and modularity may help isolate the components affected by a defect. The modularity row illustrates the reverse relationship, showing how a single criterion contributes to several quality factors. Separating payment processing from the remaining functionality of an online shop may make it easier to correct payment defects (maintainability), introduce new payment methods (flexibility), test payment processing separately (testability), replace implementations that depend on a particular computing environment (portability), use the payment component in another application (reusability), and connect it to external payment systems (interoperability).
 
-Although both the Boehm and McCall models represent software quality hierarchically, a distinctive contribution of McCall's approach is the explicit separation of user-oriented quality expectations from the software-oriented criteria used to characterize them. Many of the properties identified in these early models remain recognizable in contemporary quality models, although their definitions and classification have evolved. Differences in terminology, structure, and scope between early approaches highlighted the need for a common foundation for describing, specifying, and evaluating software quality, which was later established through international standardization.
+Although the matrix identifies which criteria are relevant to each quality factor, it does not indicate their relative importance, the strength of their influence, or the level of quality achieved by the software. Quality metrics provide a means of obtaining evidence about individual criteria, as illustrated by the following example.
 
-## Evolution of ISO/IEC Quality Models and SQuaRE
+| Model element     | Example                                            |
+| ----------------- | -------------------------------------------------- |
+| Quality factor    | Maintainability                                    |
+| Quality criterion | Modularity                                         |
+| Quality metric    | Number of dependencies between software components |
 
-International standardization of software quality models began with the publication of **ISO/IEC 9126:1991**, which established a common terminology for describing and evaluating software quality through six characteristics known as functionality, reliability, usability, efficiency, maintainability, and portability. This classification was retained and developed further in **ISO/IEC 9126-1:2001**, which distinguished between internal quality, external quality, and quality in use. While internal quality concerns properties that can be examined without executing the software and external quality concerns properties demonstrated through its execution, quality in use considers the outcomes achieved when stakeholders use the software within a specified context. The accompanying parts of the ISO/IEC 9126 series provided measures for evaluating these different aspects of quality, while the ISO/IEC 14598 series addressed software product evaluation processes. The need to integrate these complementary areas led to the establishment of the **Systems and Software Quality Requirements and Evaluation (SQuaRE)** series of standards, which replaced both series by bringing quality models, measurement, evaluation, quality requirements, and quality management together within a common framework.
+Consider two implementations of an online shop. In the first implementation, correcting a defect in payment processing may require examining several other components because payment processing depends on their functionality. In the second implementation, fewer components depend on one another, potentially making the defect easier to locate and correct. Counting dependencies provides an illustrative metric for examining modularity, although the number of dependencies alone cannot establish the level of maintainability because their nature and the responsibilities of the connected components also influence the difficulty of making changes.
 
-Within this framework, **ISO/IEC 25010:2011** expanded the product quality model from six to eight characteristics by establishing compatibility and security as independent characteristics, while explicitly recognizing accessibility as a subcharacteristic of usability and defining a separate perspective of quality in use through a model consisting of five characteristics. The continued development of these models resulted in **ISO/IEC 25010:2023**, which expanded the product quality model to nine characteristics by replacing usability with interaction capability, replacing portability with flexibility, and introducing safety as an independent characteristic. Alongside these changes, the standards governing quality models were reorganized by establishing the quality-in-use model separately in **ISO/IEC 25019:2023** and providing general guidance on understanding and applying quality models in **ISO/IEC 25002:2024**.
+Although many properties identified by Boehm and McCall remain relevant today, the models differ in how they name, group, and relate these properties. International standardization provided a common terminology and structure for specifying and evaluating software quality across projects and organizations.
 
-The organization of the SQuaRE series of standards reflects the complementary activities involved in specifying and evaluating quality through five principal divisions and an extension division. The following table presents their respective purposes, with the notation *n* representing the final digit of a standard identifier within the corresponding division.
+## Standardization of Software Quality Models
 
-| Division             | Standard identifiers | Purpose                                                                        |
-| -------------------- | -------------------- | ------------------------------------------------------------------------------ |
-| Quality Management   | ISO/IEC 2500n        | Provides common terminology and guidance for organizing quality activities.    |
-| Quality Model        | ISO/IEC 2501n        | Defines models for representing and classifying quality properties.            |
-| Quality Measurement  | ISO/IEC 2502n        | Establishes measurement frameworks, quality measures, and application guidance.|
-| Quality Requirements | ISO/IEC 2503n        | Provides guidance for specifying expected quality properties and levels.       |
-| Quality Evaluation   | ISO/IEC 2504n        | Establishes requirements and guidance for conducting quality evaluations.      |
-| Extension            | ISO/IEC 25050–25099  | Addresses specialized applications and complementary quality concerns.         |
+International standardization of software quality models began with **ISO/IEC 9126:1991**, which established six quality characteristics: functionality, reliability, usability, efficiency, maintainability, and portability. **ISO/IEC 9126-1:2001** retained this classification and distinguished between internal quality, external quality, and quality in use. Internal quality concerns properties that can be examined without executing software, external quality concerns properties demonstrated through execution, and quality in use concerns the outcomes achieved by stakeholders within a specified context. The accompanying parts of the ISO/IEC 9126 series provided measures for these aspects of quality, while the **ISO/IEC 14598** series addressed software product evaluation processes. These complementary areas were subsequently integrated into the **Systems and Software Quality Requirements and Evaluation (SQuaRE)** series, bringing quality models, measurement, evaluation, requirements, and management together within a common framework.
 
-While **ISO/IEC 25002:2024** within the Quality Management division provides general guidance on understanding and applying quality models, the standards within the Quality Model division define individual models according to their respective subjects of evaluation.
+Within this framework, **ISO/IEC 25010:2011** expanded the product quality model from six to eight characteristics by establishing compatibility and security as independent characteristics. It also explicitly recognized accessibility within usability and defined a separate quality-in-use model consisting of five characteristics. **ISO/IEC 25010:2023** subsequently expanded the product quality model to nine characteristics by replacing usability with interaction capability, replacing portability with flexibility, and introducing safety. The quality-in-use model was published separately as **ISO/IEC 25019:2023**.
 
-| Standard             | Quality model          | Subject of evaluation                                                         |
-| -------------------- | ---------------------- | ------------------------------------------------------------------------------|
-| ISO/IEC 25010:2023   | Product quality model  | Quality properties of ICT products and software products.                     |
-| ISO/IEC TS 25011:2017| Service quality models | Quality properties of information technology services.                        |
-| ISO/IEC 25012:2008   | Data quality model     | Quality properties of data maintained within computer systems.                |
-| ISO/IEC 25019:2023   | Quality-in-use model   | Outcomes and consequences of product or system use within a given context.    |
+The organization of the SQuaRE series reflects the complementary activities involved in specifying, measuring, and evaluating quality through five principal divisions and an extension division. The following table presents their respective purposes, with the notation *n* representing the final digit of a standard identifier within the corresponding division.
 
-Among these models, the product quality and quality-in-use models form the focus of this module because they provide complementary perspectives for evaluating product properties and the outcomes associated with product use.
+| Division             | Standard identifiers | Description                                                                                              | Example                                                                                       |
+| -------------------- | -------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Quality Management   | ISO/IEC 2500n        | Provides common definitions and guidance on how to plan quality activities and use the SQuaRE standards. | Determining which quality standards to apply and how quality activities should be organized.  |
+| Quality Model        | ISO/IEC 2501n        | Defines the quality characteristics and subcharacteristics that can be used to describe quality.         | Identifying performance efficiency, reliability, and security as relevant quality properties. |
+| Quality Measurement  | ISO/IEC 2502n        | Defines how to obtain measurable values that describe the quality properties of a product.               | Measuring how many seconds the application takes to process an order.                         |
+| Quality Requirements | ISO/IEC 2503n        | Provides guidance on specifying which quality properties are required and what levels must be achieved.  | Specifying that the application must process an order within two seconds.                     |
+| Quality Evaluation   | ISO/IEC 2504n        | Provides guidance on assessing quality using collected evidence and established evaluation criteria.     | Comparing the measured order processing time with the required response time.                 |
+| Extension            | ISO/IEC 25050–25099  | Provides additional standards for quality concerns that require more specific guidance.                  | Defining quality requirements for ready-to-use software products or evaluating data quality.  |
 
-## ISO/IEC Product Quality and Quality-in-Use Models
+The standards most relevant to this level are those that provide general guidance on quality models or define models for particular subjects of evaluation. The following table presents these standards and illustrates their application.
 
-The **ISO/IEC 25010:2023 product quality model** and the **ISO/IEC 25019:2023 quality-in-use model** provide complementary perspectives on quality by distinguishing between the properties of a product and the benefits, risks, and stakeholder responses associated with using a product, system, or service within a specified context. The product quality model applies to software and other information and communication technology (ICT) products, including components such as hardware, firmware, data, and communication infrastructure. It organizes product quality into nine **quality characteristics** and forty **quality subcharacteristics**, establishing a hierarchical structure through which broad quality expectations can be refined into more specific properties for specification and evaluation. The following diagram illustrates this structure, highlighting the characteristics and subcharacteristics introduced or renamed since the 2011 edition.
+| Standard              | Focus                  | Description                                                                                               | Example                                                                                                |
+| --------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| ISO/IEC 25002:2024    | Quality model guidance | Explains how to understand quality models, select an appropriate model, and apply it in practice.         | Selecting the product quality model to specify and evaluate the quality of an online shop.             |
+| ISO/IEC 25010:2023    | Product quality model  | Defines the characteristics used to describe and evaluate the quality of software and other ICT products. | Evaluating whether an online shop provides correct functionality, responds quickly, and protects data. |
+| ISO/IEC TS 25011:2017 | Service quality models | Defines the characteristics used to describe and evaluate the quality of information technology services. | Evaluating whether a hosting service is available when needed and provides adequate technical support. |
+| ISO/IEC 25012:2008    | Data quality model     | Defines the characteristics used to determine whether data is accurate, complete, consistent, and usable. | Evaluating whether product prices, stock quantities, and customer records are accurate and up to date. |
+| ISO/IEC 25019:2023    | Quality-in-use model   | Defines the characteristics used to evaluate the benefits, risks, and stakeholder responses during use.   | Evaluating whether customers can complete purchases successfully, safely, and with confidence.         |
+
+This module focuses on the **ISO/IEC 25010:2023 product quality model** and the **ISO/IEC 25019:2023 quality-in-use model**, drawing on the general guidance provided by **ISO/IEC 25002:2024**. Together, they distinguish the properties of a product from the outcomes associated with its use. The product quality model applies to software and other information and communication technology (ICT) products, including components such as hardware, firmware, data, and communication infrastructure. It organizes product quality into nine **quality characteristics** and forty **quality subcharacteristics**, establishing a hierarchical structure through which broad quality expectations can be refined into more specific properties for specification and evaluation. The following diagram illustrates this structure, highlighting the characteristics and subcharacteristics introduced or renamed since the 2011 edition.
 
 ![ISO/IEC 25010:2023 Product Quality Model](./assets/images/product_quality_model_hierarchy.png)
 
 The relevance of individual quality characteristics depends on the purpose of the product, its intended operating conditions, and stakeholder expectations. The following table describes the nine product quality characteristics and illustrates their meaning using an online shopping application as a common example.
 
-| Quality characteristic | Description                                                                 | Example                                                                      |
-| ---------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Functional suitability | Ability to provide appropriate, complete, and correct functionality.        | The application provides the required purchasing and payment capabilities.   |
-| Performance efficiency | Ability to operate within expected time, resource, and capacity limits.     | The application processes orders within the required response time.          |
-| Compatibility          | Ability to coexist and exchange information with other products.            | The application exchanges payment information with an external service.      |
-| Interaction capability | Ability to support effective interaction between users and the product.     | The checkout interface provides understandable navigation and instructions.  |
-| Reliability            | Ability to perform required functions consistently under given conditions.  | Order processing recovers following a service interruption.                  |
-| Security               | Ability to protect information and resist unauthorized actions.             | Access controls prevent customers from viewing other customers' orders.      |
-| Maintainability        | Ability to be examined, modified, and tested effectively and efficiently.   | Discount calculation rules can be modified without extensive changes.        |
-| Flexibility            | Ability to accommodate changes in requirements and operating environments.  | The application can accommodate increasing transaction volumes.              |
-| Safety                 | Ability to avoid unacceptable risks of harm arising from product operation. | The application prevents the purchase of products subject to safety recalls. |
+| Quality characteristic | Description                                                                                                                       | Example                                                                                                                          |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Functional suitability | Ability of a product to provide all required functions, produce correct results, and support the intended tasks.                  | The online shop allows customers to add products to their cart, calculates the correct total, and completes payments.            |
+| Performance efficiency | Ability of a product to perform its functions within the required time while efficiently using computing resources.               | The online shop processes orders within two seconds under the expected workload without excessive CPU or memory usage.           |
+| Compatibility          | Ability of a product to operate alongside other products and exchange and use information with other systems.                     | The online shop exchanges payment information with an external payment service and correctly processes its responses.            |
+| Interaction capability | Ability of a product to help users understand, learn, and operate its functions and prevent or correct user errors.               | The checkout interface clearly identifies required fields, explains incorrect inputs, and guides customers through payment.      |
+| Reliability            | Ability of a product to perform its required functions consistently, continue operating during faults, and recover from failures. | If a temporary service interruption occurs during checkout, the online shop recovers without losing the customer's order.        |
+| Security               | Ability of a product to protect information and functionality against unauthorized access, modification, or misuse.               | Customers can access only their own orders, and only authorized employees can modify product prices.                             |
+| Maintainability        | Ability of a product to be understood, analyzed, modified, and tested without unnecessary effort.                                 | Developers can identify and correct an error in the discount calculation without modifying unrelated application components.     |
+| Flexibility            | Ability of a product to adapt to changing requirements, workloads, and operating environments.                                    | The online shop can support an increasing number of customers by adding computing resources without redesigning the application. |
+| Safety                 | Ability of a product to prevent or reduce unacceptable risks of harm to people, property, or the environment.                     | The online shop prevents customers from purchasing products that have been recalled because they pose a health or safety risk.   |
 
-Although individual subcharacteristics may belong to the same quality characteristic, they represent distinct properties that may require different quality expectations and evaluation approaches. Within functional suitability, for example, *functional completeness* concerns whether all necessary capabilities are provided, *functional correctness* concerns whether those capabilities produce accurate results, and *functional appropriateness* concerns whether they adequately support the intended tasks. An application may therefore calculate order totals correctly while remaining functionally incomplete if it does not provide a required order cancellation capability.
+Although individual subcharacteristics may belong to the same quality characteristic, they represent distinct properties that may require different quality expectations and evaluation approaches. Within functional suitability, for example, *functional completeness* concerns whether all required capabilities are provided, *functional correctness* concerns whether those capabilities produce accurate results, and *functional appropriateness* concerns whether they adequately support the intended tasks. An application may calculate order totals correctly while remaining functionally incomplete if it does not provide a required order cancellation capability. Even when both capabilities are provided and produce correct results, unnecessary steps in the cancellation process may reduce functional appropriateness.
 
-Similar distinctions are necessary when considering related properties classified under different quality characteristics. While performance efficiency concerns operation within established performance and capacity limits, scalability within flexibility concerns the ability to accommodate changing demands. Compatibility addresses coexistence and interoperability with other products, whereas adaptability within flexibility concerns operation across different environments. Security and safety also address distinct concerns because, although a security failure may create hazardous conditions, security primarily concerns protection against unauthorized actions, whereas safety concerns the prevention of unacceptable harm to people, property, or the environment.
+Similar distinctions apply to related properties classified under different quality characteristics. An application may process orders within the required response time under its current workload, demonstrating performance efficiency, but remain unable to accommodate increasing transaction volumes, indicating limited scalability within flexibility. Likewise, successful information exchange with an external payment service demonstrates interoperability within compatibility but does not establish whether the application can operate in a different computing environment, which concerns adaptability within flexibility. Security and safety also address distinct concerns because, although unauthorized actions may create hazardous conditions, security concerns protection against unauthorized actions, whereas safety concerns the prevention of unacceptable harm to people, property, or the environment.
 
-Understanding these product properties provides a foundation for examining how they influence stakeholder outcomes within a particular **context of use**, which encompasses the relevant users, their goals and tasks, available resources, and the technical, physical, social, cultural, and organizational environments in which use occurs. Because these conditions may vary, the same product may demonstrate different levels of quality in use depending on who uses it, for what purpose, and under which circumstances. The quality-in-use model organizes these outcomes into three characteristics and ten subcharacteristics, as presented in the following table alongside examples of related product quality characteristics and outcomes experienced by stakeholders when using an online shopping application.
+The outcomes associated with product use depend on the **context of use**, including users, their goals and tasks, available resources, and the technical, physical, social, cultural, and organizational environments. Consequently, the same product may demonstrate different levels of quality in use for different users or circumstances. The quality-in-use model organizes these outcomes into three characteristics and ten subcharacteristics, as shown below alongside illustrative relationships with product quality characteristics.
 
 | Quality characteristic | Description                                                                          | Subcharacteristics                                                                                                               | Examples of related product quality characteristics                                                             | Example in the context of use                                                                    |
 | ---------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -210,10 +292,10 @@ Understanding these product properties provides a foundation for examining how t
 
     While the quality characteristics and subcharacteristics presented in the table follow the classification defined in **ISO/IEC 25019:2023**, their relationships with product quality characteristics and the examples of stakeholder outcomes are illustrative rather than exhaustive and do not constitute a normative mapping prescribed by the ISO/IEC standards.
 
-The relationships between the two models demonstrate that several product quality characteristics may contribute to the same stakeholder outcome, while an individual characteristic may influence different aspects of quality in use. Functional suitability, for example, may contribute to successful task completion, the prevention of harm arising from incorrect functionality, and stakeholder trust. These relationships also explain why the classifications established by the models do not correspond directly to the organization of software testing disciplines, as individual evaluation activities may address several characteristics or subcharacteristics across both models. Accessibility testing may therefore examine product properties associated with inclusivity and user assistance while also evaluating whether people with disabilities can achieve their intended goals within representative contexts of use.
+A single product quality characteristic may contribute to several stakeholder outcomes. Functional suitability, for example, may contribute to beneficialness by enabling successful purchases, freedom from risk by preventing financial losses caused by incorrect calculations, and acceptability by supporting customer confidence. Conversely, achieving a particular outcome may depend on several product properties. This relationship between product properties and stakeholder outcomes also explains why quality model classifications do not correspond directly to software testing disciplines, since a single testing discipline may address properties and outcomes across both models. Accessibility testing, for example, may examine product properties associated with inclusivity and user assistance while also evaluating whether people with disabilities can achieve their intended goals in representative contexts of use.
 
 !!! warning "Product Quality Does Not Guarantee Quality in Use"
 
     Satisfying individual product quality requirements does not necessarily establish that the intended stakeholder outcomes have been achieved. An online shopping application may provide correct functionality, satisfactory response times, and accessible interface components without enabling all intended customers to complete their purchases independently and successfully.
 
-Establishing whether the intended stakeholder outcomes have been achieved may therefore require evidence obtained through representative user tasks, stakeholder feedback, observations of actual use, operational data, and risk assessments, complementing the evidence obtained through software testing, reviews, static analysis, and technical measurements. Building on this distinction and the quality models examined throughout this level, [Software Quality Models and Characteristics: Level 2](../2_level/2_quality_models_and_characteristics.md) explores their practical application in identifying and prioritizing quality attributes, specifying quality requirements, establishing quality scenarios, selecting appropriate measurements, defining evaluation criteria, and managing trade-offs between quality attributes.
+Evaluating quality in use may require representative user tasks, stakeholder feedback, observations of actual use, operational data, and risk assessments. Such evidence complements the findings about product properties obtained through software testing, reviews, static analysis, and technical measurements. Building on these complementary approaches, [Software Quality Models and Characteristics: Level 2](../2_level/2_quality_models_and_characteristics.md) examines how to identify and prioritize quality attributes, specify quality requirements, establish quality scenarios, select measurements, define evaluation criteria, and manage trade-offs between quality attributes.

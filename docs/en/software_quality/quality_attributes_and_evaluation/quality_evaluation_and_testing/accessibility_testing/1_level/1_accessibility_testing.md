@@ -11,23 +11,23 @@
 - [Accessibility Testing Approaches](#accessibility-testing-approaches)
 - [Accessibility Testing in the Software Development Lifecycle](#accessibility-testing-in-the-software-development-lifecycle)
 
-**Accessibility Testing Level 1** introduces the theoretical foundations of accessibility evaluation. We examine accessibility needs and barriers, interaction modalities, assistive technologies, and the standards and regulatory requirements that guide accessibility evaluation. We also explore how accessibility requirements, evaluation scope, and coverage are established, how different testing approaches provide accessibility evidence, and how accessibility testing is incorporated throughout the software development lifecycle. To establish a foundation for these topics, we begin by examining the relationship between accessibility and software quality characteristics.
+**Accessibility Testing Level 1** introduces the theoretical foundations of accessibility testing by examining the relationship between accessibility and software quality characteristics, the origins of accessibility barriers, and the mechanisms through which users access information and interact with software. Particular attention is given to accessibility standards and regulatory requirements, including the structure and conformance requirements of the Web Content Accessibility Guidelines (WCAG). These foundations provide a basis for establishing accessibility evaluation scope and coverage, selecting appropriate testing approaches, and integrating accessibility evaluation throughout the software development lifecycle.
 
 ## Accessibility and Related Quality Characteristics
 
-As established in [Software Quality Models and Characteristics Level 1](../../../quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md), **ISO/IEC 25010:2023** defines *inclusivity* as a subcharacteristic of interaction capability. Accessibility represents an important aspect of inclusivity, which also encompasses broader considerations associated with human diversity. Accessibility barriers may affect properties associated with other subcharacteristics of interaction capability, influencing how users recognize, learn, operate, and understand software.
+**Accessibility** concerns the extent to which a product can be accessed and used by people with different capabilities and access needs. It depends on whether software enables users to perceive information, understand content, and operate available functionality, either directly or through assistive technologies. As established in [Software Quality Models and Characteristics Level 1](../../../quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md), **ISO/IEC 25010:2023** defines *inclusivity* as a subcharacteristic of interaction capability. Although inclusivity addresses human diversity more broadly, accessibility is an important aspect of this subcharacteristic, and accessibility barriers may also affect other subcharacteristics of interaction capability.
 
-| Quality subcharacteristic       | Relationship with accessibility                                                                                                  |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Appropriateness recognizability | Recognizing whether software meets user needs depends on access to information about its purpose and capabilities.               |
-| Learnability                    | Learning to use software depends on access to instructions, demonstrations, and opportunities to interact with functionality.    |
-| Operability                     | Operating and controlling software depends on whether its interaction mechanisms accommodate different user capabilities.        |
-| User error protection           | Preventing and correcting errors depends on whether users can perceive warnings and operate error recovery mechanisms.           |
-| User engagement                 | Presentation and interaction mechanisms intended to encourage engagement should not introduce sensory or interaction barriers.   |
-| User assistance                 | Obtaining help depends on whether assistance mechanisms and supporting information are accessible when needed.                   |
-| Self-descriptiveness            | Understanding the current system state and available actions depends on whether relevant information is communicated accessibly. |
+| Quality subcharacteristic       | Relationship with accessibility                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Appropriateness recognizability | Users need accessible information about what the application does and whether it meets their needs.             |
+| Learnability                    | Users need accessible instructions and opportunities to learn how to operate the application.                   |
+| Operability                     | Controls must accommodate the interaction mechanisms users need.                                                |
+| User error protection           | Users must be able to identify errors, understand warnings, and correct invalid information.                    |
+| User engagement                 | Features intended to encourage engagement should not introduce barriers such as unavoidable distracting motion. |
+| User assistance                 | Help and supporting information must be accessible when users need them.                                        |
+| Self-descriptiveness            | Users must be able to understand the current system state and available actions.                                |
 
-Accessibility is particularly closely related to **usability**, since both concern interaction between users and software. Whereas accessibility testing focuses on barriers that restrict access, usability testing evaluates whether specified users can achieve their intended goals effectively, efficiently, and with satisfaction within a specified context of use. Satisfying accessibility requirements does not necessarily establish satisfactory usability, while satisfactory usability demonstrated with one group of users does not establish accessibility for people whose access needs were not represented in the evaluation.
+Accessibility and **usability** are closely related because both concern interaction between users and software. Whereas accessibility testing focuses on barriers that restrict access, usability testing evaluates whether specified users can achieve their intended goals effectively, efficiently, and with satisfaction within a specified context of use. Satisfying accessibility requirements does not necessarily establish satisfactory usability, while satisfactory usability demonstrated with one group of users does not establish accessibility for people whose access needs were not represented in the evaluation.
 
 !!! example "Distinguishing Accessibility and Usability Testing"
 
@@ -35,14 +35,14 @@ Accessibility is particularly closely related to **usability**, since both conce
 
 Accessibility may also depend on properties associated with other product quality characteristics, particularly when deficiencies in these properties restrict access to information or functionality.
 
-| Quality characteristic | Relationship with accessibility                                                                                              |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Functional suitability | Accessibility depends on the correct operation of functionality such as caption controls and alternative navigation.         |
-| Compatibility          | Accessibility depends on successful interaction with supported assistive technologies and platform accessibility services.   |
-| Performance efficiency | Delayed information or feedback may make it difficult for users to recognize system responses and continue interacting.      |
-| Reliability            | Failures in accessibility mechanisms may prevent users from continuing or completing their intended tasks.                   |
-| Security               | Authentication and other security controls may restrict access when they depend on particular sensory or motor capabilities. |
-| Flexibility            | Adaptation to different presentation settings and interaction conditions may be necessary to accommodate user needs.         |
+| Quality characteristic | Relationship with accessibility                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------------------------- |
+| Functional suitability | Caption controls and alternative navigation must perform their intended functions correctly.        |
+| Compatibility          | The application must work with relevant assistive technologies and platform accessibility services. |
+| Performance efficiency | Delayed feedback may leave users uncertain whether an action has completed.                         |
+| Reliability            | Failure of an accessibility mechanism may prevent users from completing a task.                     |
+| Security               | Authentication that requires a particular sensory or motor capability may exclude users.            |
+| Flexibility            | The application may need to adapt to different presentation settings and interaction conditions.    |
 
 Evaluating these quality characteristics does not automatically constitute accessibility testing, since the distinction depends on the requirements being evaluated and the purpose for which evidence is collected. Determining whether a particular software property introduces an accessibility barrier therefore requires understanding the capabilities and access needs of the people who interact with the product.
 
@@ -50,128 +50,93 @@ Evaluating these quality characteristics does not automatically constitute acces
 
 **Accessibility needs** arise from differences in how people perceive information, process content, communicate, and interact with products, depending on their individual capabilities and circumstances. An **accessibility barrier** occurs when the characteristics of a product do not adequately accommodate these needs, making information or functionality difficult or impossible to access. The following table distinguishes common areas of accessibility concern according to the capabilities involved, the associated access needs, and examples of barriers that may arise.
 
-| Area                     | Associated limitations and conditions                                                          | Accessibility needs                                                                  | Examples of accessibility barriers                                            |
-| ------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| Visual                   | Blindness, low vision, and color vision deficiencies.                                          | Nonvisual representations, adjustable presentation, and distinguishable information. | Missing text alternatives, insufficient contrast, color-only information.     |
-| Auditory                 | Deafness and different degrees of hearing loss.                                                | Visual or textual alternatives to auditory information.                              | Missing captions, audio-only instructions and notifications.                  |
-| Motor                    | Limitations affecting mobility, dexterity, precision, and physical control.                    | Alternative input mechanisms and interactions requiring less physical effort.        | Mouse-only controls, complex gestures, small interactive targets.             |
-| Cognitive                | Difficulties affecting memory, attention, comprehension, learning, and information processing. | Clear information, predictable interactions, and understandable guidance.            | Complex instructions, inconsistent navigation, unclear error messages.        |
-| Speech                   | Difficulties affecting speech production and articulation.                                     | Interaction mechanisms that do not require particular speech capabilities.           | Mandatory voice commands or speech-based authentication.                      |
-| Neurological and sensory | Photosensitivity, vestibular sensitivity, and sensory processing difficulties.                 | Presentation that accommodates sensory sensitivities and avoids harmful stimuli.     | Hazardous flashing content, unexpected motion, excessive sensory stimulation. |
+| Area                     | Associated limitations and conditions                                       | Accessibility needs                                                                                | Examples of accessibility barriers                                              |
+| ------------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Visual                   | Blindness, low vision, color vision deficiencies.                           | Access information without relying exclusively on vision or color.                                 | Missing text alternatives, low contrast, errors indicated only by color.        |
+| Auditory                 | Deafness and hearing loss.                                                  | Access spoken information and relevant sounds through alternatives.                                | Videos without captions, audio-only notifications.                              |
+| Motor                    | Limitations affecting movement, dexterity, or precision.                    | Operate controls without requiring particular movements or precise input.                          | Mouse-only controls, mandatory dragging, small targets.                         |
+| Cognitive                | Differences affecting memory, attention, comprehension, or learning.        | Understand instructions and navigate predictable interfaces.                                       | Complex instructions, inconsistent navigation, unclear errors.                  |
+| Speech                   | Difficulties producing speech.                                              | Use functionality without being required to speak.                                                 | Mandatory spoken commands or voice authentication.                              |
+| Neurological and sensory | Sensitivity to flashing lights, movement, sounds, or other sensory stimuli. | Access content without exposure to effects that may cause discomfort, disorientation, or seizures. | Hazardous flashing, unavoidable distracting motion, and unexpected loud sounds. |
 
-Accessibility needs may differ considerably within the same area. Blindness may require nonvisual representations, while low vision may require magnification or adjustable presentation, and color vision deficiencies may require information to be distinguishable through properties other than color. These areas overlap because a person may have multiple access needs and people with different capabilities may encounter the same barrier. Such needs may also arise from permanent disabilities, temporary limitations, or situational difficulties.
-
-| Circumstance           | Description                                                            | Example                                                              |
-| ---------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Permanent disability   | An enduring condition that affects particular capabilities.            | A person with hearing loss relies on captions to understand a video. |
-| Temporary limitation   | A condition that affects particular capabilities for a limited period. | A person with an injured hand cannot operate a mouse comfortably.    |
-| Situational difficulty | An environmental or contextual condition that restricts interaction.   | A person in a noisy environment cannot hear spoken instructions.     |
-
-Although these circumstances differ, they may introduce similar accessibility needs. Evaluation should therefore focus on the needs associated with particular interactions rather than assume that a person's diagnosis or circumstances independently determine how they interact with software.
+Accessibility needs differ even within the same area. Blindness may require nonvisual representations, while low vision may require magnification. A person may also have several access needs, and different people may encounter the same barrier. Similar needs can arise from permanent disabilities, temporary limitations such as an injured hand, or situational difficulties such as a noisy environment. These circumstances do not represent equivalent lived experiences, so evaluation should consider actual interaction needs rather than assume that a diagnosis determines how a person uses software.
 
 !!! example "Accessibility Needs Within an Account Registration Process"
 
-    An online shopping application provides an account registration form through which customers enter personal information and create an account. Evaluating the form for customers with visual limitations involves examining whether input fields and validation messages can be identified without relying on visual presentation, while addressing motor limitations requires evaluating whether the form can be completed without using a mouse. For customers with cognitive limitations, the evaluation considers the clarity of instructions, predictability of navigation, and guidance provided when correcting invalid information.
+    A registration form may provide accessible field labels for screen reader users, keyboard-operable controls for customers who cannot use a mouse, and clear instructions for customers who need support understanding the form. These properties must work together: an error message that is clearly written but cannot be reached or identified through a screen reader still creates a barrier.
 
-Accommodating accessibility needs does not necessarily require identical presentation or interaction mechanisms for every user. Products may provide alternative ways of receiving information and operating functionality through built-in accessibility features or support for assistive technologies.
+Accommodating accessibility needs does not necessarily require identical presentation or interaction mechanisms for every user. Instead, products can accommodate different access needs by supporting alternative input and output modalities, either through built-in accessibility features or through assistive technologies.
 
 ## Interaction Modalities and Assistive Technologies
 
-An **interaction modality** refers to the means through which users provide input to a product or receive information from it. Supporting multiple modalities allows products to accommodate different capabilities, preferences, and circumstances. Input modalities enable users to enter information, communicate instructions, and operate functionality.
+An **interaction modality** refers to the means through which users provide input to a product or receive information from it. Supporting alternative modalities reduces dependence on particular sensory or physical capabilities. **Input modalities** enable users to enter information, communicate instructions, and operate functionality.
 
 | Input modality | Description                                                           |
 | -------------- | --------------------------------------------------------------------- |
 | Keyboard       | Interaction through individual keys, key combinations, and shortcuts. |
 | Pointer        | Interaction through pointing, selecting, dragging, and scrolling.     |
-| Touch          | Interaction through direct contact with a touch-sensitive surface.    |
+| Touch          | Interaction through contact with a touch-sensitive surface.           |
 | Speech         | Interaction through spoken commands or dictated information.          |
-| Switch input   | Interaction through the activation of one or more physical switches.  |
+| Switch input   | Interaction through the activation of one or more switches.           |
 | Gaze           | Interaction through detected eye movements or gaze direction.         |
 
-**Output modalities** determine how information, system responses, and changes in system state are communicated. Alternative output modalities can reduce dependence on particular sensory capabilities.
+While input modalities determine how users communicate with a product, **output modalities** determine how the product communicates information, responses, and changes in its state to users. Alternative output modalities reduce dependence on a particular sensory capability.
 
-| Output modality | Description                                                          |
-| --------------- | -------------------------------------------------------------------- |
-| Visual          | Information presented through text, images, icons, and animation.    |
-| Auditory        | Information communicated through speech, sounds, and audio signals.  |
-| Tactile         | Information communicated through physical patterns, such as braille. |
-| Haptic          | Information or feedback communicated through vibration or force.     |
+| Output modality    | Description                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| Visual             | Information presented through text, images, icons, and animation.                   |
+| Auditory           | Information communicated through speech, sounds, and audio signals.                 |
+| Tactile and haptic | Information or feedback communicated through braille patterns, vibration, or force. |
 
-Interaction modalities are not necessarily associated with a single input or output device. Keyboard input may originate from a conventional keyboard, an alternative keyboard, or software that translates another form of input into keyboard commands. Similarly, textual information may be presented visually, converted into synthesized speech, or represented through braille. These alternative forms of interaction are often facilitated by **assistive technologies**, which are hardware or software products that support people with disabilities by adapting information presentation, translating input into supported commands, or providing alternative interaction mechanisms.
+Interaction modalities describe how interaction occurs rather than the specific devices or technologies through which it is performed. For example, keyboard commands may originate from a conventional keyboard or software that translates spoken commands into keyboard input. Such adaptations are often facilitated by **assistive technologies**, which are hardware or software products that support people with disabilities by providing alternative interaction mechanisms or adapting existing ones.
 
-| Assistive technology         | Purpose                                                                                   |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| Screen readers               | Present textual and structural information through synthesized speech or braille.         |
-| Screen magnifiers            | Enlarge displayed content and may provide additional visual presentation adjustments.     |
-| Refreshable braille displays | Present digital textual information through dynamically changing braille cells.           |
-| Voice control software       | Enable navigation, text entry, and control activation through spoken commands.            |
-| Alternative keyboards        | Provide adapted layouts, key arrangements, or input mechanisms for different motor needs. |
-| Switch access devices        | Enable navigation and control through the activation of one or more switches.             |
-| Eye tracking systems         | Enable navigation, selection, and control through detected gaze direction.                |
+| Assistive technology         | Purpose                                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------------------------- |
+| Screen readers               | Provide access to digital content through synthesized speech or a connected braille display. |
+| Screen magnifiers            | Enlarge displayed content to support visual access.                                          |
+| Refreshable braille displays | Represent digital textual information through dynamically changing braille cells.            |
+| Voice control software       | Enable navigation and operation through spoken commands.                                     |
+| Alternative keyboards        | Provide adapted mechanisms for keyboard input.                                               |
+| Switch access devices        | Enable interaction through one or more switches.                                             |
+| Eye tracking systems         | Enable interaction through detected gaze direction.                                          |
 
-Users may combine several assistive technologies and interaction modalities, making it necessary to evaluate how they operate together during complete user processes.
+Users may combine several assistive technologies and interaction modalities when performing a task. They may also use **accessibility features**, such as text enlargement, zoom, contrast adjustments, reduced motion, alternative input settings, and caption controls. These features adapt presentation or interaction behavior and may be provided by the application, browser, or operating system. They can be used independently or together with assistive technologies.
 
 !!! example "Combining Interaction Modalities and Assistive Technologies"
 
-    A customer using an online shopping application operates the checkout form through keyboard input while a screen reader presents information about input fields, available controls, and validation messages through synthesized speech. The customer may also use a refreshable braille display to read and verify the entered delivery address.
+    A customer completing an online purchase uses a keyboard to navigate the checkout form and a screen reader to receive information about input fields and validation messages. A connected braille display allows the customer to verify the entered delivery address through tactile output. Although these mechanisms provide different forms of interaction, they depend on access to the same underlying application information and functionality.
 
-In addition to supporting assistive technologies, products may provide **accessibility features** that allow users to adapt presentation and interaction behavior. These features may be provided by the application itself, the browser, or the operating system and can be used independently or in combination with assistive technologies.
+To support such interaction, software must make relevant information about its content and interface components available to assistive technologies. This communication is facilitated through **accessibility application programming interfaces (APIs)**, which enable accessibility services to obtain information, monitor changes, and perform supported actions. In web applications, browsers interpret document structure and accessibility semantics to construct an **accessibility tree**, a structured representation of content and interface components from which relevant information is exposed through platform accessibility APIs.
 
-| Accessibility feature         | Purpose                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| Text enlargement              | Increases text size to improve readability.                                 |
-| Zoom                          | Enlarges displayed content and interface elements.                          |
-| Contrast adjustment           | Modifies color and contrast settings to improve visual distinguishability.  |
-| Reduced motion                | Reduces or removes nonessential animations and motion effects.              |
-| Alternative input settings    | Adjusts input behavior to accommodate different physical capabilities.      |
-| Caption and subtitle settings | Adjusts the presentation of textual alternatives to audiovisual content.    |
-| Display and color adjustments | Modifies brightness, color filters, and other visual presentation settings. |
+| Accessibility information | Purpose                                            | Example                                           |
+| ------------------------- | -------------------------------------------------- | ------------------------------------------------- |
+| Accessible name           | Identifies a component or its purpose.             | Add to cart.                                      |
+| Role                      | Identifies the type of component.                  | Button or checkbox.                               |
+| State                     | Communicates the current condition of a component. | Expanded or checked.                              |
+| Value                     | Communicates the current value of a component.     | Product quantity of three.                        |
+| Relationships             | Associates components with related information.    | An input field associated with its error message. |
+| Structure                 | Represents the organization of content.            | Heading hierarchy or list structure.              |
 
-Accessibility evaluation considers whether software remains accessible when these settings change. Enlarging content should not make essential controls unavailable, while reducing motion should preserve access to information conveyed through animation.
-
-Assistive technologies often depend on **accessibility application programming interfaces (APIs)** to obtain information about interface components, monitor changes, and perform supported actions. In web applications, browsers interpret document structure and accessibility semantics to construct an **accessibility tree**, which represents content and interface components in a form suitable for accessibility services. Relevant information from this representation is exposed through platform accessibility APIs.
-
-| Accessibility information | Purpose                                                                      |
-| ------------------------- | ---------------------------------------------------------------------------- |
-| Accessible name           | Identifies a component or communicates its purpose.                          |
-| Role                      | Identifies the type of component and its expected interaction behavior.      |
-| State                     | Communicates conditions such as whether a control is expanded or checked.    |
-| Value                     | Communicates the current value of a component, such as a slider.             |
-| Relationships             | Associates components with relevant labels, descriptions, or other elements. |
-| Structure                 | Communicates the organization and hierarchy of content and components.       |
-
-Correct visual presentation does not necessarily ensure that equivalent accessibility information is available to assistive technologies. Accessibility evaluation must therefore consider both the observable behavior of interface components and whether their semantic information accurately represents their purpose, structure, and current state.
+Correct visual presentation does not necessarily ensure that equivalent information is available to assistive technologies. A component may communicate its purpose or current state visually while failing to expose the corresponding accessibility information.
 
 !!! example "Visual Presentation and Accessibility Information"
 
-    An online shopping application provides an expandable section containing delivery options. When a customer activates its control, the section becomes visible and the graphical indicator changes direction. However, if the control does not expose its expanded or collapsed state through the accessibility interface, a customer using a screen reader may be unable to determine whether the delivery options are currently displayed.
+    An online shopping application provides an expandable section containing delivery options. When the section is opened, its content becomes visible and the graphical indicator changes direction. However, if the expanded state is not exposed through the accessibility interface, a customer using a screen reader may be unable to determine whether the section is open or closed.
 
-Although alternative interaction modalities, accessibility features, and assistive technology support contribute to accessible interaction, the mechanisms and properties that a product must support depend on its applicable accessibility standards and regulatory requirements.
+Interaction modalities, assistive technologies, accessibility features, and accessibility information explain how software can accommodate different access needs. Determining which of these capabilities a particular product must support requires consideration of applicable accessibility standards and regulatory requirements.
 
 ## Accessibility Standards and Regulatory Requirements
 
-**Accessibility standards and guidelines** provide principles, technical requirements, and evaluation criteria that support consistent accessibility evaluation. **Regulatory requirements** establish legal obligations, while contracts, procurement requirements, organizational policies, and product requirements may establish additional expectations. These sources differ in their purpose, scope, and authority.
+**Accessibility standards and guidelines** provide a technical basis for defining accessibility requirements. Guidelines may contain normative requirements, as WCAG does. Legislation and regulation establish legal obligations, while contracts, procurement requirements, organizational policies, and product requirements may establish further obligations or expectations. These sources can reference technical frameworks and introduce additional requirements. The appropriate framework depends on the type of product and the content or functionality being evaluated.
 
-| Requirement source         | Purpose                                                                                      |
-| -------------------------- | -------------------------------------------------------------------------------------------- |
-| Accessibility standards    | Establish technical requirements and criteria for evaluating accessibility.                  |
-| Accessibility guidelines   | Provide principles, requirements, or recommendations for accessible design and evaluation.   |
-| Legislation and regulation | Establish legally binding accessibility obligations within an applicable jurisdiction.       |
-| Contractual requirements   | Establish accessibility obligations agreed upon between contracting parties.                 |
-| Procurement requirements   | Specify accessibility conditions that products or services must satisfy during acquisition.  |
-| Organizational policies    | Establish accessibility expectations applicable within an organization.                      |
-| Product requirements       | Define accessibility expectations associated with particular product capabilities and needs. |
-
-These sources may complement one another because legislation, contracts, procurement requirements, and organizational policies can reference established accessibility standards or guidelines while introducing additional obligations associated with particular products, users, or contexts of use. Since accessibility frameworks address different types of products and technologies, selecting an appropriate evaluation basis requires understanding their intended scope and relevance to the product being evaluated.
-
-| Standard, guideline, or framework              | Scope and purpose                                                                                          |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Web Content Accessibility Guidelines (WCAG)    | Define accessibility principles and testable success criteria for web content and web applications.        |
-| Authoring Tool Accessibility Guidelines (ATAG) | Address the accessibility of authoring tools and their support for creating accessible web content.        |
-| User Agent Accessibility Guidelines (UAAG)     | Address the accessibility of user agents, including browsers and media players.                            |
-| EN 301 549                                     | Specifies accessibility requirements for information and communication technology products and services.   |
-| ISO 14289 (PDF/UA)                             | Defines technical requirements for accessible PDF documents.                                               |
-| Section 508                                    | Establishes accessibility obligations for information and communication technology in US federal agencies. |
+| Framework                                      | Type                   | Scope and purpose                                                                             |
+| ---------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------- |
+| Web Content Accessibility Guidelines (WCAG)    | Technical guidelines   | Accessibility of web content and web applications.                                            |
+| Authoring Tool Accessibility Guidelines (ATAG) | Technical guidelines   | Accessibility of authoring tools and support for creating accessible web content.             |
+| User Agent Accessibility Guidelines (UAAG)     | Technical guidelines   | Accessibility of browsers and other user agents.                                              |
+| EN 301 549                                     | Technical standard     | Accessibility of information and communication technology products and services.              |
+| ISO 14289 (PDF/UA)                             | International standard | Accessibility of PDF documents.                                                               |
+| Section 508                                    | US legal requirement   | Accessibility obligations for applicable US federal information and communication technology. |
 
 The [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/), [Authoring Tool Accessibility Guidelines (ATAG)](https://www.w3.org/WAI/standards-guidelines/atag/), and [User Agent Accessibility Guidelines (UAAG)](https://www.w3.org/WAI/standards-guidelines/uaag/) are developed through the [Web Accessibility Initiative (WAI)](https://www.w3.org/WAI/) of the World Wide Web Consortium (W3C). Together, they address complementary parts of the web ecosystem, while broader standards such as EN 301 549 cover multiple categories of information and communication technology, including web content, electronic documents, software, and hardware.
 
@@ -185,162 +150,125 @@ Conformance with one technical standard does not automatically establish conform
 
 ## Web Content Accessibility Guidelines (WCAG)
 
-The [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/) provide an internationally recognized technical basis for developing and evaluating accessible web content. WCAG has evolved through several versions, including WCAG 2.0, WCAG 2.1, and WCAG 2.2, extending accessibility requirements to address additional user needs and interaction conditions. WCAG 2.2 introduces nine additional success criteria compared with WCAG 2.1 and removes the obsolete success criterion 4.1.1 Parsing. Since earlier versions may remain applicable when referenced by legislation, contracts, or organizational requirements, the required version must be identified before establishing evaluation criteria. Within each version, accessibility requirements are organized through a hierarchy of **principles**, **guidelines**, and **success criteria**, progressing from broad accessibility objectives to specific, testable requirements.
+The [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/) provide a technical basis for developing and evaluating accessible web content. WCAG has evolved through versions 2.0, 2.1, and 2.2. WCAG 2.2 adds nine success criteria compared with WCAG 2.1 and removes success criterion 4.1.1 Parsing. Earlier versions may remain applicable when referenced by legislation, contracts, or organizational requirements, so the required version must be established before evaluation.
 
-| Structural element | Purpose                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| Principles         | Establish the fundamental qualities that accessible web content should possess.             |
-| Guidelines         | Define broader accessibility objectives associated with each principle.                     |
-| Success criteria   | Establish testable requirements used to determine whether accessibility objectives are met. |
+WCAG organizes accessibility objectives and requirements through a hierarchy of **principles**, **guidelines**, and **success criteria**. Principles establish broad objectives, guidelines identify more specific objectives within each principle, and success criteria define testable requirements associated with those guidelines. The four principles are collectively known as **POUR**, an abbreviation of Perceivable, Operable, Understandable, and Robust.
 
-The interpretation and application of these requirements are supported by additional resources, including [Understanding WCAG](https://www.w3.org/WAI/WCAG22/Understanding/) and [Techniques for WCAG](https://www.w3.org/WAI/WCAG22/Techniques/), which explain the intended meaning and benefits of success criteria and provide possible implementation and evaluation approaches. Unlike the normative requirements defined by WCAG, these resources are informative, meaning that a particular technique is not mandatory if another implementation satisfies the corresponding success criterion.
+| Principle      | Accessibility objective                                                               | Associated guidelines                                                                           |
+| -------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Perceivable    | Users can perceive information and interface components.                              | Text Alternatives, Time-based Media, Adaptable, Distinguishable.                                |
+| Operable       | Users can navigate interfaces and operate functionality.                              | Keyboard Accessible, Enough Time, Seizures and Physical Reactions, Navigable, Input Modalities. |
+| Understandable | Users can understand information and interface behavior.                              | Readable, Predictable, Input Assistance.                                                        |
+| Robust         | Content can be interpreted reliably by user agents, including assistive technologies. | Compatible.                                                                                     |
 
-!!! example "Relationship Between Principles, Guidelines, and Success Criteria"
+Each success criterion is assigned to one of three **conformance levels**, A, AA, or AAA. These levels determine which requirements must be satisfied for a selected conformance target. They are cumulative: Level A requires Level A criteria, Level AA requires Level A and AA criteria, and Level AAA requires criteria from all three levels. Levels are assigned to success criteria, not principles or guidelines, so one guideline may contain criteria at different levels.
 
-    Within WCAG 2.2, Principle 1 Perceivable establishes that information and user interface components must be presented in ways users can perceive. Guideline 1.1 Text Alternatives addresses the provision of textual alternatives for non-text content, while success criterion 1.1.1 Non-text Content establishes specific requirements for those alternatives. An online shopping application that displays informative product images may satisfy the relevant requirement by providing appropriate alternative text through the HTML `alt` attribute. The evaluation examines whether the alternative serves an equivalent purpose rather than merely verifying the presence of the attribute.
+!!! example "Relationship Between WCAG Structure and Conformance Levels"
 
-The four foundational WCAG principles are collectively known as **POUR**, which stands for **Perceivable**, **Operable**, **Understandable**, and **Robust**. Each principle addresses a complementary aspect of accessibility and provides a foundation for its associated guidelines and success criteria.
+    Principle 1 Perceivable includes Guideline 1.4 Distinguishable, which addresses the ability to distinguish information from its surrounding presentation. Selected success criteria under this guideline illustrate how a single accessibility objective leads to different testable requirements.
 
-| Principle      | Accessibility objective                                                                           | Examples of evaluation considerations                                         |
-| -------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Perceivable    | Information and user interface components can be perceived by users with different sensory needs. | Text alternatives, captions, color contrast, text resizing, and reflow.       |
-| Operable       | Interface components and navigation can be operated through appropriate interaction mechanisms.   | Keyboard access, focus management, navigation, gestures, and time limits.     |
-| Understandable | Information and interface behavior can be understood by users.                                    | Readable content, predictable interactions, instructions, and error guidance. |
-| Robust         | Content can be interpreted reliably by user agents, including assistive technologies.             | Accessible names, roles, states, values, and programmatic notifications.      |
+    | Success criterion         | Level | Requirement addressed                                                                                        |
+    | ------------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
+    | 1.4.1 Use of Color        | A     | Color must not be the only visual means of communicating information or distinguishing elements.             |
+    | 1.4.3 Contrast (Minimum)  | AA    | Text must meet minimum contrast requirements, subject to specified exceptions.                               |
+    | 1.4.4 Resize Text         | AA    | Text must be resizable up to 200% without loss of content or functionality, subject to specified exceptions. |
+    | 1.4.6 Contrast (Enhanced) | AAA   | Text must meet enhanced contrast requirements, subject to specified exceptions.                              |
+    | 1.4.10 Reflow             | AA    | Content must reflow without loss of information or functionality under specified conditions.                 |
 
-The principles do not represent separate stages of accessibility testing, since a single component or user process may involve requirements associated with several principles. Evaluation is performed against the corresponding success criteria, which WCAG assigns to three **conformance levels**, identified as **A**, **AA**, and **AAA**. These levels are cumulative, meaning that conformance at a higher level requires satisfying the success criteria assigned to that level and all preceding levels.
+    For an online shopping application targeting WCAG 2.2 Level AA, the applicable A and AA criteria must be satisfied across all four principles. Enhanced contrast under 1.4.6 is not required for AA conformance, although it may be an additional product requirement.
 
-| Conformance level | Required success criteria        | Examples of requirements                                                                    |
-| ----------------- | -------------------------------- | ------------------------------------------------------------------------------------------- |
-| Level A           | Level A                          | Text alternatives for informative images and keyboard access to functionality.              |
-| Level AA          | Level A and Level AA             | Minimum text contrast, text resizing, and visible keyboard focus.                           |
-| Level AAA         | Level A, Level AA, and Level AAA | Enhanced text contrast and sign language interpretation for prerecorded synchronized media. |
+Level AA is a common conformance target, although the required level depends on applicable obligations and product requirements. W3C does not recommend requiring Level AAA as a general policy for entire websites because some AAA criteria cannot be satisfied for all content. Conformance levels describe sets of requirements rather than defect severity or percentages of criteria satisfied, while the severity of an accessibility failure depends on its impact on users and their ability to complete intended tasks.
 
-Level AA is a common conformance target for web accessibility projects, although the required level depends on applicable legislation, contracts, organizational policies, and product requirements. Level AAA represents the highest conformance level, but W3C does not recommend requiring it as a general policy for entire websites because some Level AAA success criteria cannot be satisfied for all types of content. Conformance levels describe sets of requirements rather than the severity of individual accessibility failures or the percentage of success criteria satisfied.
+The [WCAG 2.2 specification](https://www.w3.org/TR/WCAG22/) defines normative requirements, supported by informative resources such as [Understanding WCAG](https://www.w3.org/WAI/WCAG22/Understanding/), which explains the intent and benefits of success criteria, and [Techniques for WCAG](https://www.w3.org/WAI/WCAG22/Techniques/), which provides possible implementation techniques, evaluation procedures, and common failures. These techniques are not mandatory if an alternative implementation satisfies the applicable success criterion. However, satisfying individual success criteria alone is insufficient to establish WCAG conformance, which must also be assessed against all five **conformance requirements** governing the applicable level, content, processes, and use of technologies.
 
-!!! example "Evaluating WCAG Level AA Conformance"
+| Conformance requirement                            | Description                                                                                                                              | Example                                                                                                              |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Conformance level                                  | All success criteria required for the claimed level must be satisfied.                                                                   | A keyboard accessibility failure at Level A prevents Level AA conformance.                                           |
+| Full pages                                         | Conformance applies to complete pages, not selected parts.                                                                               | An accessible checkout form is insufficient if navigation on the page is inaccessible.                               |
+| Complete processes                                 | Every page in a complete process must conform at the specified level or higher.                                                          | Delivery, payment, and confirmation pages must all conform.                                                          |
+| Accessibility-supported ways of using technologies | Only accessibility-supported uses of technologies may be relied upon to satisfy success criteria.                                        | A custom payment control must support accessible interaction in the relevant user agents and assistive technologies. |
+| Non-interference                                   | Content not relied upon for conformance must not interfere with access to the rest of the page; specified criteria apply to all content. | An optional widget must not trap keyboard focus.                                                                     |
 
-    An online shopping application is required to conform to WCAG 2.2 Level AA. During evaluation, the checkout process satisfies the applicable Level AA success criteria but contains a payment control that cannot be operated using a keyboard, resulting in a failure of a Level A success criterion. Consequently, the checkout process does not achieve Level AA conformance because the requirements associated with both Level A and Level AA must be satisfied.
-
-Satisfying the success criteria associated with a particular conformance level is only one condition for establishing WCAG conformance. The [WCAG 2.2 specification](https://www.w3.org/TR/WCAG22/) defines five **conformance requirements** that also address the completeness of the evaluated content and processes, the accessibility support of technologies, and the prevention of interference with accessible content.
-
-| Conformance requirement                            | Description                                                                                             |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Conformance level                                  | All success criteria required for the claimed conformance level must be satisfied.                      |
-| Full pages                                         | Conformance applies to complete web pages rather than selected components or portions of a page.        |
-| Complete processes                                 | Every web page within a complete process must conform at the specified level or higher.                 |
-| Accessibility-supported ways of using technologies | Only accessibility-supported uses of technologies may be relied upon to satisfy success criteria.       |
-| Non-interference                                   | Content that is not relied upon for conformance must not interfere with access to the rest of the page. |
-
-WCAG conformance does not guarantee that every accessibility need is accommodated. Evaluation must therefore consider additional requirements when establishing its scope and coverage.
+Because WCAG conformance does not guarantee that every accessibility need is accommodated, the evaluation scope must account for both the applicable WCAG requirements and any additional accessibility requirements established for the product.
 
 ## Accessibility Requirements, Scope, and Coverage
 
-**Accessibility requirements** define the conditions a product must satisfy to meet its accessibility expectations, while the **scope of accessibility testing** determines which product components, content, user processes, and interaction conditions are included in the evaluation. Establishing an appropriate scope requires translating applicable standards and broader accessibility expectations into defined evaluation objectives that reflect the characteristics of the product and its intended users.
-
-| Factor                  | Evaluation consideration                                                                       |
-| ----------------------- | ---------------------------------------------------------------------------------------------- |
-| Applicable requirements | Accessibility standards, versions, regulatory obligations, and product requirements.           |
-| Conformance target      | The required WCAG conformance level or other applicable conformance criteria.                  |
-| Product scope           | Components, pages, content, functionality, and complete user processes included in evaluation. |
-| User needs              | Relevant accessibility needs and potential barriers associated with product use.               |
-| Interaction scenarios   | Ways in which users perceive information and interact with the product.                        |
-| Supported environments  | Relevant browsers, operating systems, devices, and assistive technologies.                     |
-| Evaluation criteria     | Conditions used to determine whether accessibility requirements have been satisfied.           |
-
-Requirements must be interpreted in the context of the functionality and interaction mechanisms to which they apply.
+**Accessibility requirements** establish what a product must satisfy, while the **scope of accessibility testing** identifies which requirements, components, pages, user processes, interaction conditions, and technical environments are included in evaluation. Requirements derived from the sources established earlier must be interpreted in relation to the intended users and the content and functionality to which they apply. For example, caption requirements for prerecorded video do not apply to a page without such media. Non-applicable criteria should be distinguished from criteria that have not yet been evaluated, and the reason for non-applicability should be recorded.
 
 !!! example "Establishing Accessibility Requirements and Evaluation Scope"
 
     An online shopping application is required to conform to WCAG 2.2 Level AA. The evaluation of its account registration process includes the registration form, input validation, error correction, and account creation confirmation. Applicable accessibility requirements establish that users must be able to navigate and operate the registration controls through a keyboard interface, identify the purpose of input fields, and obtain information about validation errors. The evaluation scope includes the complete registration process and the relevant browser and assistive technology configurations through which these requirements will be evaluated.
 
-An **accessibility interaction scenario** describes a particular way of accessing information or operating functionality under defined interaction conditions. Whereas requirements establish what must be satisfied, scenarios describe the circumstances under which those requirements are evaluated.
+An **accessibility interaction scenario** describes a task performed under defined interaction conditions. The modalities, assistive technologies, and accessibility features introduced earlier provide the basis for selecting these conditions. Rather than treating each mechanism as a separate test type, scenarios combine relevant mechanisms and constraints within a task. An **evaluation configuration** identifies the technical environment used to evaluate that scenario, including the browser, operating system, device, and assistive technology. The selected combinations should reflect applicable requirements and user needs. Although simulating restricted sensory or motor interaction may reveal barriers, it does not reproduce the experiences of people with disabilities or replace evaluation involving those users.
 
-| Interaction scenario             | Evaluation focus                                                                            |
-| -------------------------------- | ------------------------------------------------------------------------------------------- |
-| Conventional interaction         | Access to information and functionality through commonly used input and output mechanisms.  |
-| Alternative input                | Operation through keyboard input, speech input, switch input, or other input mechanisms.    |
-| Assistive technology interaction | Access to information and functionality through relevant assistive technologies.            |
-| Enlarged content                 | Access to information and controls when text enlargement or magnification is applied.       |
-| Adjusted visual presentation     | Access to information when contrast, color, or other display settings are modified.         |
-| Reduced motion                   | Access to information and functionality when motion effects are reduced.                    |
-| Restricted sensory interaction   | Access to information without relying exclusively on a particular sensory modality.         |
-| Restricted motor interaction     | Operation of functionality without requiring particular movements or physical capabilities. |
+!!! example "Interaction Scenarios and Evaluation Configurations"
 
-These scenarios are not mutually exclusive because users may combine interaction modalities, assistive technologies, and accessibility settings within the same process. Their selection should reflect relevant accessibility requirements and user needs rather than assume that every possible interaction combination must be evaluated. Simulating restricted sensory or motor interaction may help identify particular accessibility barriers, but such simulations do not reproduce the experiences of people with disabilities or replace evaluation involving those users.
-
-!!! example "Accessibility Interaction Scenarios Within a Checkout Process"
-
-    An online shopping application allows customers to enter delivery information, select a payment method, and confirm a purchase. The checkout process may be evaluated through keyboard interaction without a mouse, screen reader interaction combined with keyboard input, and visual interaction with enlarged content. Additional scenarios may examine whether the process remains accessible when contrast settings are modified or reduced motion preferences are enabled. Although these scenarios address the same purchasing functionality, they expose different accessibility properties and potential barriers.
+    A checkout scenario may require entering delivery information, correcting errors, and completing payment using keyboard input and screen reader output without relying on visual presentation. The same scenario can be evaluated using different supported browser and screen reader combinations. A separate scenario may examine checkout with enlarged content, since it addresses different presentation barriers.
 
 Once accessibility requirements, evaluation scope, and relevant interaction scenarios have been established, **accessibility test coverage** describes the extent to which the identified evaluation targets and conditions have been addressed. Coverage can be considered from several complementary perspectives, depending on the objectives of the evaluation.
 
-| Coverage perspective          | Evaluation focus                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------ |
-| Requirements coverage         | Applicable accessibility requirements and success criteria addressed by testing.           |
-| Component coverage            | Interface components, content elements, and interaction mechanisms evaluated.              |
-| Page coverage                 | Individual pages, page templates, and distinct page states evaluated.                      |
-| User process coverage         | Complete user processes and their relevant interaction sequences evaluated.                |
-| Interaction scenario coverage | Selected input modalities, output modalities, and accessibility settings evaluated.        |
-| Configuration coverage        | Selected combinations of browsers, operating systems, devices, and assistive technologies. |
+| Coverage perspective          | Evaluation focus                                     | Example                                                                   |
+| ----------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| Requirements coverage         | Applicable requirements addressed by testing.        | WCAG success criteria evaluated.                                          |
+| Component coverage            | Interface components and content elements evaluated. | Buttons, dialogs, forms, and menus.                                       |
+| Page coverage                 | Pages, templates, and relevant states evaluated.     | Cart and checkout pages, including error states.                          |
+| User process coverage         | Complete user processes evaluated.                   | Registration and purchasing.                                              |
+| Interaction scenario coverage | Selected ways of interacting evaluated.              | Checkout using keyboard and screen reader.                                |
+| Configuration coverage        | Selected technical environments evaluated.           | Browser, operating system, device, and assistive technology combinations. |
 
 These coverage perspectives complement one another because evaluating all identified components does not necessarily establish coverage of complete user processes, just as evaluating a process through one interaction modality does not establish coverage of other relevant modalities. Assistive technology coverage may therefore be considered through both interaction scenarios and configurations, depending on whether the evaluation focuses on the way users interact with the product or the specific technologies through which that interaction occurs.
 
-The selection of evaluation targets and configurations may be guided by the principles established in [Risk Management](../../../../software_testing/test_managment/risk_management/risk_management.md). Greater evaluation effort may be directed toward essential user processes, frequently used components, complex interaction mechanisms, and areas where accessibility failures could prevent users from completing important tasks. Representative selection can also help address repeated components, similar page templates, and comparable interaction conditions without evaluating every possible combination. Such selection determines the extent of testing rather than reducing the requirements the product must satisfy, so the **scope of accessibility testing** must be distinguished from the **scope of WCAG conformance**. Evaluating representative pages, selected components, or supported configurations may provide evidence concerning particular accessibility requirements, but it does not automatically establish conformance for an entire website or complete user process. Similarly, achieving the planned test coverage does not demonstrate that all accessibility requirements have been satisfied, since coverage describes what has been evaluated rather than whether the evaluated requirements have been met.
+The selection of evaluation targets and configurations may be guided by the principles established in [Risk Management](../../../../software_testing/test_managment/risk_management/risk_management.md). Greater evaluation effort may be directed toward essential user processes, frequently used components, complex interaction mechanisms, and areas where accessibility failures could prevent users from completing important tasks. Representative selection can also help address repeated components, similar page templates, and comparable interaction conditions without evaluating every possible combination. However, such selection determines the extent of testing rather than reducing the requirements the product must satisfy.
 
-Once evaluation targets and conditions have been established, appropriate testing approaches must be selected to obtain evidence about the applicable requirements.
+The **scope of accessibility testing** must therefore be distinguished from the **scope of WCAG conformance**. Evaluating representative pages, selected components, or supported configurations may provide evidence concerning particular accessibility requirements, but it does not automatically establish conformance for an entire website or complete user process. Similarly, achieving the planned test coverage does not demonstrate that all accessibility requirements have been satisfied, since coverage describes what has been evaluated rather than whether the evaluated requirements have been met. Determining whether those requirements are satisfied depends on the evidence obtained through appropriate accessibility testing approaches.
 
 ## Accessibility Testing Approaches
 
-**Accessibility testing approaches** describe how evidence concerning accessibility requirements and potential barriers is obtained. Their selection depends on the evaluation objectives, product characteristics, and interaction scenarios. Static testing examines work products without executing software, while dynamic testing evaluates software behavior during execution. Both may contribute to accessibility evaluation through the following complementary approaches.
+**Accessibility testing approaches** describe how evidence about accessibility is obtained. They can be distinguished according to whether software is executed, how checks are performed, which interaction conditions are used, and who participates in the evaluation. These dimensions describe different aspects of a testing activity rather than mutually exclusive test types.
 
-| Testing approach                | Evaluation focus and strengths                                                                                                  | Limitations                                                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Source code inspection          | Examines implementation properties such as document structure and accessibility semantics without executing the software.       | Does not independently establish accessibility during actual interaction.                                     |
-| Manual accessibility testing    | Supports contextual interpretation of requirements and examination of dynamic interaction behavior.                             | Requires tester knowledge, time, and consistent evaluation procedures.                                        |
-| Automated accessibility testing | Applies predefined rules to detectable accessibility properties, supporting efficient and repeatable checks.                    | Depends on supported rules, technologies, and software states and cannot evaluate every requirement reliably. |
-| Assistive technology testing    | Examines information presentation, control operation, state changes, and orientation through particular assistive technologies. | Findings depend on the selected technologies, configurations, and interaction scenarios.                      |
-| Expert evaluation               | Uses specialized knowledge to interpret complex requirements and identify underlying accessibility barriers.                    | Does not independently represent the experiences of people with different access needs.                       |
-| Accessibility user testing      | Involves people with disabilities performing representative tasks to identify barriers and their practical impact.              | Findings depend on the participants, tasks, environments, and access needs represented.                       |
+| Classification dimension | Distinction                                                       | Evaluation purpose                                                                                        |
+| ------------------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Software execution       | Static and dynamic testing.                                       | Examine work products without execution or evaluate software behavior during execution.                   |
+| Evaluation mechanism     | Manual and automated testing.                                     | Apply human judgment or repeatable checks performed by tools.                                             |
+| Interaction conditions   | Testing with or without selected assistive technologies.          | Examine accessibility properties and interaction through relevant mechanisms.                             |
+| Evaluator involvement    | Testers, accessibility specialists, and people with disabilities. | Obtain technical evidence, specialized interpretation, and evidence of barriers experienced during tasks. |
 
-These approaches are not mutually exclusive. Source code inspection may be performed manually or supported by automated analysis, while assistive technology testing may form part of manual testing, expert evaluation, or accessibility user testing. Combining approaches allows technical findings to be interpreted in the context of actual interaction behavior. In particular, automated checks may detect implementation problems without establishing whether the resulting information is meaningful to users.
+These dimensions can be combined. For example, an accessibility specialist may perform manual dynamic testing with a screen reader, while a developer may perform automated static analysis of source code. The suitability of each combination depends on the requirements being evaluated and the evidence needed. Static examination can identify implementation problems but cannot independently establish accessible interaction during execution. Dynamic testing provides behavioral evidence, although its findings are limited to the evaluated states and conditions.
+
+Automated checks support efficient and repeatable evaluation of detectable properties, but their results depend on the rules and technologies supported by the tool. Manual evaluation enables contextual interpretation of requirements and findings, including whether information is meaningful and interaction is appropriate. Combining these mechanisms helps address limitations that neither can overcome independently.
 
 !!! example "Complementary Manual and Automated Accessibility Testing"
 
-    An online shopping application displays product images with alternative text. An automated accessibility testing tool may identify images that do not provide the required alternative text attributes. However, an image containing alternative text such as "image123" may not be reported as a violation by a rule that only checks for the presence of the attribute. Manual evaluation is necessary to determine whether the alternative text communicates meaningful information about the product in the context in which the image appears.
-
-Expert evaluation and accessibility user testing provide complementary evidence because specialized interpretation of requirements may identify technical barriers, while direct user participation may reveal difficulties that are not apparent through technical inspection alone.
+    An online shopping application displays product images with alternative text. An automated accessibility testing tool may identify images that do not provide the required alternative text attributes. However, an image containing alternative text such as "image123" may not be reported as a violation by a rule that only checks for the presence of the attribute. A contextual evaluation is needed to determine whether the alternative text communicates the relevant information about the product.
 
 !!! example "Expert Evaluation and Accessibility User Testing"
 
     An online shopping application provides a product filtering mechanism that updates the displayed results whenever a customer changes a filter. An accessibility expert examines whether the filter controls communicate their purpose and state, whether they can be operated through appropriate input mechanisms, and whether changes to the product results are communicated to assistive technologies. During accessibility user testing, participants using screen readers may additionally experience difficulties maintaining orientation when repeatedly modifying filters and reviewing the updated results. These observations provide evidence about the accessibility of the complete interaction that complements the technical findings.
 
-Automated testing alone cannot establish WCAG conformance, and successful interaction through a particular assistive technology or by selected participants does not establish accessibility across all applicable requirements and interaction conditions. An appropriate combination of approaches should therefore reflect the established scope, coverage objectives, and accessibility risks, as well as the work products available at different stages of software development.
+Expert evaluation provides specialized interpretation of requirements, while accessibility user testing reveals barriers experienced by participants during representative tasks. Findings from either approach must be interpreted within the evaluated scope, including the tasks, access needs, and technical environments represented. Neither the absence of automated findings nor successful interaction by selected participants establishes WCAG conformance. The combination of approaches should reflect the established scope, coverage objectives, and accessibility risks, as well as the work products available at each stage of software development.
 
 ## Accessibility Testing in the Software Development Lifecycle
 
-Accessibility testing is an integral part of the software development lifecycle because barriers may originate from incomplete requirements, inappropriate design decisions, incorrect implementation, or changes to existing functionality. Its objectives and approaches evolve according to available work products and accessibility risks, progressing from the evaluation of requirements and design decisions to the examination of implemented software and actual interaction behavior.
+Accessibility testing contributes to broader **accessibility assurance**, which includes establishing requirements, designing accessible interfaces, implementing accessibility properties, and evaluating the resulting work products. Barriers may originate at any of these points, so testing should begin with available requirements and designs and continue through implementation, release, and maintenance.
 
-| Development activity          | Accessibility evaluation focus                                                                                         |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Requirements analysis         | Identification and review of accessibility requirements, applicable standards, conformance targets, and user needs.    |
-| Software and interface design | Evaluation of interaction mechanisms, navigation structures, visual presentation, and proposed interface behavior.     |
-| Implementation                | Examination of accessibility semantics, component implementation, and support for accessible interaction.              |
-| Software verification         | Evaluation of implemented accessibility properties, interaction behavior, and complete user processes.                 |
-| Product acceptance            | Assessment of whether the product satisfies established accessibility acceptance criteria and relevant user needs.     |
-| Release and deployment        | Verification that the release configuration and deployed content preserve the evaluated accessibility properties.      |
-| Maintenance and evolution     | Evaluation of accessibility following changes to functionality, content, dependencies, and supported environments.     |
+| Development activity          | Accessibility evaluation focus                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Requirements analysis         | Identification and review of accessibility requirements, applicable standards, conformance targets, and user needs. |
+| Software and interface design | Evaluation of interaction mechanisms, navigation structures, visual presentation, and proposed interface behavior.  |
+| Implementation                | Examination of accessibility semantics, component implementation, and support for accessible interaction.           |
+| Software verification         | Evaluation of implemented accessibility properties, interaction behavior, and complete user processes.              |
+| Product acceptance            | Assessment of whether the product satisfies established accessibility acceptance criteria and relevant user needs.  |
+| Release and deployment        | Verification that the release configuration and deployed content preserve the evaluated accessibility properties.   |
+| Maintenance and evolution     | Evaluation of new or modified functionality and preservation of previously established accessibility properties.    |
 
-The organization of these activities depends on the software development lifecycle model. In iterative and incremental development, accessibility requirements, design decisions, implementation properties, and interaction behavior may be evaluated within each iteration rather than through a fixed sequence of activities. Continuous integration workflows may support this process by incorporating automated accessibility checks that provide repeatable feedback when implementation changes occur.
+In iterative and incremental development, accessibility requirements, designs, implementation, and interaction behavior may be evaluated within each iteration rather than through a fixed sequence of activities. Continuous integration workflows can incorporate automated accessibility checks to provide repeatable feedback when implementation changes occur. During maintenance and evolution, **accessibility regression testing** examines whether changes introduce barriers into previously evaluated interactions. Regression test selection should reflect the nature of the changes, their potential impact on accessibility, and the importance of affected functionality.
 
-The applicability of accessibility testing at different test levels depends on the characteristics of the test object and the requirements being evaluated. Component testing may address accessibility properties of individual interface components, while component integration testing and system integration testing may address barriers arising from interactions between components or systems. Accessibility testing is particularly relevant during system testing, where complete interfaces and user processes can be evaluated under supported interaction conditions, and acceptance testing, where the product is assessed against established accessibility acceptance criteria.
+The applicability of accessibility testing at different test levels depends on the test object and requirements. Component testing may examine keyboard operation of an individual dialog, while component integration testing may examine focus movement between interacting components. System integration testing may examine accessibility barriers introduced by an external payment interface. System testing evaluates complete interfaces and user processes under supported interaction conditions, while acceptance testing assesses the product against established accessibility acceptance criteria.
 
-Accessibility evaluation is a shared responsibility involving different roles throughout development. Requirements specialists establish accessibility expectations, designers consider accessible presentation and interaction, developers implement the necessary accessibility properties, and testers evaluate whether the resulting software satisfies the applicable requirements. Accessibility specialists and people with disabilities may contribute specialized knowledge and direct interaction evidence to these activities.
+Across these development activities and test levels, accessibility evaluation is a shared responsibility. Requirements specialists establish accessibility expectations, designers consider accessible presentation and interaction, developers implement the necessary accessibility properties, and testers evaluate whether the resulting software satisfies the applicable requirements. Accessibility specialists and people with disabilities may contribute specialized knowledge and direct interaction evidence to these activities.
 
 !!! example "Accessibility Evaluation Throughout Checkout Development"
 
     During the development of an online shopping application, a review of the proposed checkout design may identify that validation errors are communicated exclusively through color. Addressing this barrier before implementation allows developers to incorporate additional error identification mechanisms into the form controls. During system testing, the evaluation examines whether customers can identify and correct invalid information throughout the complete checkout process. If a new payment method subsequently changes the checkout interaction sequence, accessibility regression testing examines whether previously accessible interactions remain available.
-
-As software evolves, accessibility regression testing examines whether changes to functionality, content, dependencies, or supported technologies introduce barriers into previously evaluated interactions. The selection of regression tests and appropriate evaluation approaches should reflect the nature of the changes, their potential impact on accessibility, and the importance of the affected functionality.
 
 Building on these theoretical foundations, [Accessibility Testing Level 2](../2_level/2_accessibility_testing.md) examines practical techniques and tools for evaluating text alternatives, visual presentation, content adaptation, semantic structure, keyboard interaction, focus management, forms, dynamic content, motion, and interaction through assistive technologies.

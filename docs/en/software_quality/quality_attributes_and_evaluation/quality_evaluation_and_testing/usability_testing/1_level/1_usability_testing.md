@@ -5,17 +5,18 @@
 - [Usability and Related Quality Characteristics](#usability-and-related-quality-characteristics)
 - [Usability Characteristics and Outcomes](#usability-characteristics-and-outcomes)
 - [Users, Tasks, and Context of Use](#users-tasks-and-context-of-use)
-- [Usability Standards and Interaction Principles](#usability-standards-and-interaction-principles)
-- [Nielsen's Usability Heuristics](#nielsens-usability-heuristics)
+- [Human–Computer Interaction and Usability Principles](#humancomputer-interaction-and-usability-principles)
+- [Usability Standards and Guidelines](#usability-standards-and-guidelines)
+- [Usability Evaluation Objectives](#usability-evaluation-objectives)
 - [Usability Requirements, Scope, and Coverage](#usability-requirements-scope-and-coverage)
 - [Usability Evaluation Approaches](#usability-evaluation-approaches)
 - [Usability Testing in the Software Development Lifecycle](#usability-testing-in-the-software-development-lifecycle)
 
-**Usability Testing Level 1** introduces the theoretical foundations of usability evaluation. We examine usability characteristics and outcomes, the influence of users, tasks, and context of use, and the standards and interaction principles that guide usability evaluation. We also explore how usability requirements, evaluation scope, and coverage are established, how different evaluation approaches provide evidence of usability, and how usability testing is incorporated throughout the software development lifecycle. To establish a foundation for these topics, we begin by examining the relationship between usability and software quality characteristics.
+**Usability Testing Level 1** introduces the theoretical foundations of usability evaluation by examining usability outcomes, the influence of users and contexts of use, and the interaction principles that support effective, efficient, and satisfactory product use. These foundations guide the establishment of evaluation objectives, requirements, scope, and coverage, the selection of evaluation approaches, and their integration throughout the software development lifecycle.
 
 ## Usability and Related Quality Characteristics
 
-As established in [Software Quality Models and Characteristics Level 1](../../../quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md), **ISO/IEC 25010:2023** defines *interaction capability* as a product quality characteristic encompassing properties that support interaction between users and software. These properties were primarily addressed through the usability characteristic in ISO/IEC 25010:2011. The current distinction between product properties and usability outcomes enables evaluators to examine the following subcharacteristics for design and implementation deficiencies that may affect interaction.
+**Usability** concerns the outcomes of interaction between specified users and a product within a specified context of use. Product properties influence these outcomes but do not independently determine them. As established in [Software Quality Models and Characteristics Level 1](../../../quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md), **ISO/IEC 25010:2023** defines *interaction capability* as a product quality characteristic encompassing properties that support interaction between users and software. These properties were primarily addressed through the usability characteristic in ISO/IEC 25010:2011. The current distinction between product properties and usability outcomes enables evaluators to examine the following subcharacteristics for design and implementation deficiencies that may affect interaction.
 
 | Quality subcharacteristic       | Relationship with usability                                                                                     |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -48,6 +49,8 @@ Evaluating these quality characteristics does not automatically constitute usabi
 
     An online shopping application processes a product search within its specified response time but does not provide visible feedback while the search is being performed. Performance testing may establish that the search satisfies its response time requirement, while usability evaluation may reveal that customers are uncertain whether their search has been initiated and consequently submit the same request repeatedly. Although the underlying functionality and its performance satisfy their respective requirements, the absence of appropriate interaction feedback introduces a usability problem.
 
+Understanding the relationship between software quality characteristics and usability helps identify product properties that may contribute to interaction difficulties. However, identifying such deficiencies does not necessarily establish their consequences for users. Evaluating usability therefore also requires examining how these properties influence users' ability to achieve their intended goals, the resources required to achieve them, and their satisfaction with the interaction.
+
 ## Usability Characteristics and Outcomes
 
 As defined in **ISO 9241-11:2018**, usability concerns the extent to which specified users can achieve specified goals with effectiveness, efficiency, and satisfaction within a specified context of use. These three complementary outcomes provide a foundation for establishing usability requirements and interpreting evaluation results.
@@ -72,59 +75,7 @@ These outcomes should be considered together because satisfactory performance in
 
     Although customers achieve their intended purchasing objective, the observed interaction difficulties indicate that satisfactory effectiveness does not necessarily establish satisfactory efficiency or satisfaction.
 
-To understand what contributes to these outcomes, usability evaluation also considers more specific characteristics of the product and user interaction. Some correspond directly to the interaction capability subcharacteristics introduced in [Usability and Related Quality Characteristics](#usability-and-related-quality-characteristics), while others originate from established usability models, interaction design principles, and practical evaluation approaches. They provide complementary evaluation perspectives rather than constituting a single standardized classification.
-
-| Usability characteristic | Evaluation focus                                                                                         |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Learnability             | How easily users acquire the knowledge and skills necessary to perform intended tasks.                   |
-| Memorability             | How easily users resume effective interaction after a period of inactivity.                              |
-| Discoverability          | How easily users locate available functionality, information, and interaction options.                   |
-| Recognizability          | How easily users recognize the product's purpose and suitability for their needs.                        |
-| Operability              | How easily users operate and control available functionality.                                            |
-| Error prevention         | How effectively the product reduces opportunities for foreseeable user errors.                           |
-| Error recovery           | How easily users recognize, understand, and recover from errors.                                         |
-| Self-descriptiveness     | How clearly the product communicates its current state, available actions, and interaction consequences. |
-| Consistency              | How consistently terminology, presentation, interaction mechanisms, and behavior are applied.            |
-| User assistance          | How easily users obtain and apply relevant guidance when assistance is needed.                           |
-| User engagement          | How well the product's presentation and interaction properties support appropriate user engagement.      |
-
-The relationship between these characteristics and usability outcomes is not necessarily one-to-one. Poor discoverability may reduce effectiveness when users cannot locate required functionality, reduce efficiency when they spend unnecessary time searching for it, and reduce satisfaction when the resulting interaction causes frustration. Conversely, improving a single usability characteristic may contribute to several outcomes simultaneously.
-
-!!! example "Evaluating Contributing Usability Characteristics"
-
-    An online shopping application requires customers to create an account before completing their first purchase. The registration process provides an opportunity to examine several usability characteristics within the same user activity.
-
-    | Usability characteristic | Evaluation consideration                                                              |
-    | ------------------------ | ------------------------------------------------------------------------------------- |
-    | Learnability             | Whether unfamiliar customers can understand how to complete registration.             |
-    | Discoverability          | Whether customers can locate the registration action and relevant options.            |
-    | Error prevention         | Whether input requirements are communicated before customers make predictable errors. |
-    | Error recovery           | Whether customers can correct invalid information without losing valid input.         |
-    | Self-descriptiveness     | Whether customers understand the current registration state and available actions.    |
-    | Consistency              | Whether terminology and interaction behavior remain consistent throughout the flow.   |
-    | User assistance          | Whether customers can obtain relevant guidance when they encounter difficulties.      |
-
-    These characteristics guide the identification of potential interaction difficulties, while effectiveness, efficiency, and satisfaction provide a basis for evaluating their consequences during actual use.
-
-Usability characteristics and outcomes should also be distinguished from usability focus areas. A characteristic identifies the property or aspect being evaluated, whereas a focus area identifies the part of the interface or user experience to which the evaluation is applied.
-
-| Usability focus area                    | Evaluation focus                                                                     |
-| --------------------------------------- | ------------------------------------------------------------------------------------ |
-| Navigation and information architecture | Organization of information and movement between relevant content and functionality. |
-| Layout and visual hierarchy             | Arrangement, prominence, and relationships between interface elements.               |
-| Content and readability                 | Clarity, relevance, organization, and comprehensibility of presented information.    |
-| Forms and data entry                    | Understanding input requirements and completing data entry activities.               |
-| Search and filtering                    | Finding relevant information and refining available results.                         |
-| Controls and interactions               | Identifying, understanding, and operating available interaction mechanisms.          |
-| Feedback and system status              | Understanding system responses, ongoing activities, and resulting states.            |
-| Error messages and recovery             | Recognizing interaction problems and determining appropriate corrective actions.     |
-| Instructions and help                   | Obtaining relevant guidance and assistance during interaction.                       |
-| Business workflows                      | Completing related activities across the stages of an intended process.              |
-| Onboarding and guidance                 | Becoming familiar with the product and its available functionality.                  |
-
-A single focus area may be evaluated against several characteristics, and the same characteristic may be examined across multiple focus areas. Consistency, for instance, can be assessed across navigation, form controls, error messages, and complete workflows. To understand the consequences of identified difficulties, evaluators may combine qualitative observations with quantitative measurements of task completion, accuracy, time, effort, and participant feedback. These measurements must be interpreted together because a shorter completion time may not represent an improvement if users make more errors or achieve incomplete results.
-
-The relevance of particular usability characteristics, focus areas, and outcomes depends on who interacts with the product, what they intend to achieve, and the circumstances under which interaction occurs. Establishing these conditions requires understanding users, tasks, and context of use.
+Usability outcomes can be examined through qualitative and quantitative evidence. Effectiveness may be measured through task completion and accuracy, efficiency through time or effort in relation to achieved results, and satisfaction through participant responses. These measures require defined tasks, success criteria, and evaluation conditions. For example, a shorter completion time does not indicate improved efficiency if users achieve incomplete or incorrect results. Measures of perceived ease of use complement observed performance rather than replacing it. The interpretation of these outcomes therefore depends on the users and circumstances represented by the evaluation.
 
 ## Users, Tasks, and Context of Use
 
@@ -138,37 +89,13 @@ Usability depends on the people using a product, their intended goals, and the c
 | Resources       | Equipment, information, time, and other resources available during interaction. | Mobile devices, payment information, and available time.        |
 | Environment     | Physical, technical, social, and organizational conditions of product use.      | Shopping at home, while travelling, or in a public environment. |
 
-Understanding the intended users requires identifying characteristics that may influence their interaction with the product. A **user profile** describes relevant characteristics of a particular user group, such as experience, knowledge, responsibilities, language, interaction preferences, and capabilities. These characteristics should reflect the intended users rather than assumptions based solely on the tester's own experience.
-
-| User profile characteristic | Usability evaluation consideration                                                 |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| First-time users            | Ability to understand the product and discover functionality without prior use.    |
-| Occasional users            | Ability to resume interaction without repeatedly learning the same procedures.     |
-| Regular users               | Efficiency and consistency when performing recurring activities.                   |
-| Experienced users           | Availability of efficient interaction mechanisms for familiar activities.          |
-| Expert users                | Support for advanced functionality and specialized interaction requirements.       |
-| Business roles              | Suitability of functionality and workflows for particular responsibilities.        |
-| Domain knowledge            | Appropriateness of terminology, concepts, and required subject knowledge.          |
-| Language and culture        | Comprehensibility of terminology, conventions, symbols, and presented information. |
-| Accessibility needs         | Interaction requirements arising from differences in user capabilities and needs.  |
-
-These characteristics are not mutually exclusive. A user may be experienced in a particular business domain while interacting with the evaluated application for the first time. Similarly, frequent use does not necessarily establish expertise in every available function. User profiles should therefore distinguish experience with the product from knowledge of the underlying domain and familiarity with particular tasks. Accessibility needs and their associated interaction barriers are examined separately in [Accessibility Needs and Barriers](../../accessibility_testing/1_level/1_accessibility_testing.md#accessibility-needs-and-barriers).
+Understanding the intended users requires identifying characteristics that may influence their interaction with the product. A **user profile** describes relevant characteristics of a particular user group, such as experience, knowledge, responsibilities, language, interaction preferences, and capabilities. These characteristics should reflect the intended users rather than assumptions based solely on the tester's own experience. Among these characteristics, experience with the product influences the guidance and interaction efficiency users require. First-time users may depend on recognizable controls and clear instructions, whereas occasional users need to resume activities without relearning procedures and experienced users may benefit from efficient shortcuts. Business responsibilities, domain knowledge, language, culture, and accessibility needs also influence interaction expectations. These dimensions overlap: frequent use does not necessarily establish expertise in every function, and an experienced professional may be unfamiliar with a particular application. Accessibility needs are examined in [Accessibility Needs and Barriers](../../accessibility_testing/1_level/1_accessibility_testing.md#accessibility-needs-and-barriers).
 
 !!! example "Distinguishing User Profiles"
 
     An online shopping application provides product search and filtering functionality. A first-time customer may depend on recognizable product categories, understandable filter labels, and clear guidance, while a returning customer may expect efficient access to frequently purchased products and previously used search options. A product administrator may use similar search functionality to locate products requiring inventory or pricing updates. Although these users interact with related functionality, their objectives, knowledge, and interaction expectations differ, influencing the usability properties that require evaluation.
 
-Users may achieve the same goal through different tasks or interaction sequences, depending on their preferences, experience, and available functionality. Distinguishing the intended outcome from the activities performed to achieve it helps establish representative evaluation tasks.
-
-| User goal                     | Associated tasks                                                  |
-| ----------------------------- | ----------------------------------------------------------------- |
-| Find a suitable product.      | Browse categories, search, apply filters, and compare products.   |
-| Complete a purchase.          | Review the shopping cart, provide delivery details, and pay.      |
-| Determine an order's status.  | Access order history, locate the order, and review tracking data. |
-| Return an unsuitable product. | Locate the purchase, select the product, and submit a request.    |
-| Update product availability.  | Locate a product, modify inventory information, and save changes. |
-
-The distinction between goals and tasks is particularly important when evaluating usability because users should not necessarily be required to follow a predetermined interaction sequence. If several legitimate interaction paths are available, users may select different approaches while still achieving the intended outcome. Prescribing every interaction step may conceal discoverability and navigation difficulties that would otherwise become apparent during evaluation.
+Users may achieve the same goal through different tasks or interaction sequences, depending on their preferences, experience, and available functionality. Distinguishing the intended outcome from the activities performed to achieve it helps establish representative evaluation tasks. For this reason, usability evaluation should not necessarily require users to follow a predetermined interaction sequence. If several legitimate interaction paths are available, users may select different approaches while still achieving the intended outcome. Prescribing every interaction step may conceal discoverability and navigation difficulties that would otherwise become apparent during evaluation.
 
 !!! example "Distinguishing Goals from Prescribed Interaction Steps"
 
@@ -183,20 +110,7 @@ The resources and environment associated with product use may also influence usa
 | Social environment         | Interaction with other people, privacy expectations, and collaborative activities. |
 | Organizational environment | Business procedures, responsibilities, policies, and operational constraints.      |
 
-Different combinations of users, tasks, resources, and environmental conditions establish distinct contexts of use. Depending on the intended product usage, these contexts may introduce different interaction requirements and influence which usability outcomes are particularly important.
-
-| Usage context              | Usability evaluation consideration                                                       |
-| -------------------------- | ---------------------------------------------------------------------------------------- |
-| Personal usage             | Interaction according to individual preferences and personal objectives.                 |
-| Professional usage         | Support for business responsibilities and established working procedures.                |
-| Mobile and on-the-go usage | Interaction under changing environmental conditions and limited attention.               |
-| Time-constrained usage     | Ability to achieve intended objectives within available time constraints.                |
-| High-pressure usage        | Clarity and reliability of interaction when mistakes may have significant consequences.  |
-| Collaborative usage        | Coordination of activities and understanding of shared information or states.            |
-| Interrupted usage          | Ability to resume activities without losing information or interaction context.          |
-| Resource-constrained usage | Ability to complete activities with limited equipment, connectivity, or other resources. |
-
-These contexts are not independent testing categories because several conditions may apply simultaneously. For example, a professional user may perform a time-constrained activity on a mobile device while experiencing frequent interruptions. Evaluation conditions should represent relevant combinations rather than examining each contextual characteristic in isolation.
+Different combinations of users, tasks, resources, and environmental conditions establish distinct contexts of use. Depending on the intended product usage, these contexts may introduce different interaction requirements and influence which usability outcomes are particularly important. For example, a professional user may perform a time-constrained activity on a mobile device while experiencing frequent interruptions. Evaluation conditions should represent relevant combinations rather than treating these circumstances as independent testing categories.
 
 !!! example "Evaluating a Purchasing Process Across Different Contexts of Use"
 
@@ -210,9 +124,21 @@ These contexts are not independent testing categories because several conditions
 
     Although the purchasing functionality remains the same, the evaluation emphasizes different usability characteristics according to the intended users and interaction conditions.
 
-Stakeholder requirements, user research, interviews, observations, usage data, and documented business processes can inform user profiles, personas, task descriptions, and usage scenarios. Distinguishing assumptions from evidence about intended users is important both when defining requirements and when interpreting evaluation results. Successful task completion by experienced users, for instance, does not establish equivalent outcomes for first-time users or for interaction under different environmental conditions. Having established the context of use, evaluators can draw on usability standards and interaction principles to determine appropriate expectations.
+Stakeholder requirements, user research, interviews, observations, usage data, and documented business processes can inform user profiles, personas, task descriptions, and usage scenarios. Distinguishing assumptions from evidence about intended users is important both when defining requirements and when interpreting evaluation results. Successful task completion by experienced users, for instance, does not establish equivalent outcomes for first-time users or for interaction under different environmental conditions.
 
-## Usability Standards and Interaction Principles
+## Human–Computer Interaction and Usability Principles
+
+Human–computer interaction examines how people understand and operate interactive systems. Users develop **mental models**, or expectations about how a product works, through previous experience, familiar conventions, and information provided by the interface. When product behavior differs from these expectations, users may select inappropriate actions or misunderstand their consequences. Consistent terminology and interaction patterns help users transfer existing knowledge to unfamiliar functionality.
+
+**Discoverability** concerns whether users can locate available actions, while feedback communicates the consequences of those actions and the current system state. These properties work together: a recognizable checkout button helps customers initiate a purchase, but timely confirmation is needed to establish whether the action succeeded. Clear feedback also supports error recovery by helping users understand what happened and what they can do next. Discoverability and feedback also influence the attention, memory, and decision-making required during interaction. Unnecessary cognitive demands arise when users must remember information from earlier screens, interpret unfamiliar terminology, or distinguish between poorly differentiated options. Presenting relevant information at the point of decision can reduce these demands. Learnability concerns acquiring the knowledge needed to perform tasks, whereas memorability concerns resuming interaction after a period of inactivity. Efficient interaction for experienced users may require different support from interaction for first-time users.
+
+!!! example "Interaction Expectations and Cognitive Demands"
+
+    A customer comparing two products must return repeatedly to their individual pages to remember prices and specifications. Presenting comparable information together reduces memory demands and supports informed selection. However, the improvement must be evaluated against the intended purchasing task rather than assumed solely from the changed layout.
+
+Understanding how interaction design influences user behavior provides a basis for identifying potential usability problems. However, evaluating interaction quality requires more than individual judgments about interface design. Established usability standards, principles, and guidelines provide a systematic basis for examining whether interface properties and behavior support users in achieving their intended goals.
+
+## Usability Standards and Guidelines
 
 Usability standards and interaction principles provide evaluation criteria that extend beyond individual preferences and subjective judgments about interface design. While usability outcomes describe the results of interaction, interaction principles describe properties and behavior intended to support users in achieving their goals. Several international standards address complementary aspects of usability, interaction design, and human-centred development, with applicability depending on the product, requirements, and evaluation objectives.
 
@@ -239,30 +165,12 @@ Among these references, **ISO 9241-110:2020** establishes seven interaction prin
 
 The interaction principles are complementary rather than independent. An interface that conforms to user expectations may also support learnability, while appropriate self-descriptiveness may improve controllability and reduce user errors. Evaluators should therefore consider the relationships between principles when examining interaction behavior rather than assuming that each identified usability problem corresponds exclusively to one principle.
 
-!!! example "Applying Interaction Principles to a Checkout Process"
-
-    An online shopping application provides a checkout process in which customers review selected products, enter delivery information, select a payment method, and confirm their purchase. The interaction principles can guide the evaluation of this process.
-
-    | Interaction principle             | Evaluation consideration                                                          |
-    | --------------------------------- | --------------------------------------------------------------------------------- |
-    | Suitability for the user's tasks  | Customers are not required to provide information unrelated to the purchase.      |
-    | Self-descriptiveness              | Customers can understand the current checkout stage and available actions.        |
-    | Conformity with user expectations | The order total and payment information are presented using familiar conventions. |
-    | Learnability                      | Unfamiliar customers can understand how to complete the purchasing process.       |
-    | Controllability                   | Customers can review and modify their information before confirming the purchase. |
-    | Use error robustness              | Customers can correct invalid information without losing previously entered data. |
-    | User engagement                   | The interaction supports customers in remaining engaged with the purchasing task. |
-
-    These considerations help identify potential usability problems without prescribing a particular visual design or implementation. Their applicability should be assessed in relation to the intended users, purchasing objectives, and established context of use.
-
-**Human-centred design**, as established in ISO 9241-210, incorporates an explicit understanding of users, tasks, and environments, user involvement throughout development, and iterative refinement through evaluation. It addresses the complete user experience and draws on knowledge from different professional disciplines. Within this development approach, international standards can be supplemented by more specific references that guide design decisions and evaluation for particular technologies, interfaces, and interaction scenarios.
+**Human-centred design**, as established in **ISO 9241-210**, incorporates an explicit understanding of users, tasks, and environments, user involvement throughout development, and iterative refinement through evaluation. It addresses the complete user experience and draws on knowledge from different professional disciplines. Within this development approach, international standards can be supplemented by more specific references that guide design decisions and evaluation for particular technologies, interfaces, and interaction scenarios.
 
 | Evaluation reference                | Purpose                                                                                       |
 | ----------------------------------- | --------------------------------------------------------------------------------------------- |
-| Usability heuristics                | Provide general principles for identifying potential usability problems.                      |
 | Platform design guidelines          | Establish interaction and presentation conventions for particular platforms and technologies. |
 | Organizational design systems       | Establish reusable components, interaction patterns, and presentation conventions.            |
-| Domain-specific guidelines          | Address interaction expectations associated with particular industries and usage contexts.    |
 | Product-specific requirements       | Establish usability expectations and acceptance criteria for the evaluated product.           |
 | Established interaction conventions | Provide familiar interaction patterns based on commonly encountered product behavior.         |
 
@@ -273,10 +181,6 @@ Platform design guidelines such as Apple's Human Interface Guidelines and Google
     An online shopping application uses an organizational design system that defines the appearance and behavior of primary action buttons. The checkout confirmation button satisfies the defined component requirements but is positioned where customers may have difficulty discovering it. Evaluation against the design system may establish that the component has been implemented correctly, while usability evaluation may identify a problem concerning discoverability and task completion.
 
 When applying usability standards and guidelines, evaluators should distinguish applicable requirements from general recommendations and established design practices. A deviation from an explicitly adopted requirement may constitute a requirement failure, whereas a deviation from a general interaction principle may indicate a potential usability problem requiring further investigation. Conversely, adherence to established principles does not guarantee satisfactory usability outcomes because their effectiveness depends on the intended users, tasks, and context of use.
-
-Among the established references used in practical usability evaluation, Nielsen's usability heuristics provide a widely recognized set of general interaction principles. Their application supports the systematic identification of usability problems through inspection-based evaluation.
-
-## Nielsen's Usability Heuristics
 
 A **heuristic** is a general principle or practical rule of thumb that guides evaluation without prescribing a specific solution. Developed by Jakob Nielsen, **Nielsen's 10 usability heuristics** describe general expectations for interaction behavior across products and interface technologies. The following table explains each heuristic and illustrates a corresponding potential usability problem in an online shopping application.
 
@@ -295,20 +199,23 @@ A **heuristic** is a general principle or practical rule of thumb that guides ev
 
 Nielsen’s heuristics share concepts with ISO 9241-110, including self-descriptiveness, controllability, conformity with user expectations, and use error robustness. Whereas the standard establishes interaction principles and associated recommendations, Nielsen’s concise principles are commonly applied through **heuristic evaluation**, a systematic inspection of an interface. A single problem may relate to several heuristics, so classification is useful primarily for explaining the difficulty rather than assigning an exclusive category. Because the heuristics are not a formal conformance framework, the significance of a deviation depends on its consequences for intended users and tasks. As discussed in [Usability Evaluation Approaches](#usability-evaluation-approaches), inspection findings depend on evaluator judgment and complement evidence from representative users.
 
-While heuristics provide general principles for identifying interaction problems, product-specific usability requirements establish more concrete expectations against which evaluation results can be assessed. These requirements, together with the intended evaluation scope and coverage, help determine which interaction properties and usability outcomes require examination.
+## Usability Evaluation Objectives
+
+Usability evaluation objectives establish the purpose of collecting evidence and the decisions that the evidence should support. Exploratory, formative, and summative objectives describe different purposes of evaluation, while comparison and benchmarking describe additional ways in which evidence may be used.
+
+| Evaluation objective   | Purpose                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| Exploratory evaluation | Discover user needs, interaction difficulties, and opportunities for improvement. |
+| Formative evaluation   | Identify problems and inform design improvements.                                 |
+| Summative evaluation   | Assess usability against established objectives and requirements.                 |
+| Comparative evaluation | Examine differences between alternative designs, implementations, or products.    |
+| Benchmark evaluation   | Establish or compare usability measurements against a defined reference.          |
+
+These objectives are not mutually exclusive. A formative evaluation may compare two checkout designs to identify improvements, while a summative evaluation may compare task completion measurements against an established benchmark. The purpose influences the evidence required: identifying a potential problem through inspection may be sufficient to justify a design investigation, but establishing that a specified proportion of users can complete a task requires representative performance evidence. Evaluation objectives consequently guide the selection of requirements, scope, and methods.
 
 ## Usability Requirements, Scope, and Coverage
 
-Usability requirements establish expected interaction properties and outcomes within a specified context of use. They may originate from stakeholder needs, user research, business objectives, applicable standards, design guidelines, and identified risks. As discussed in [Quality Requirements and Quality Attribute Scenarios](../../../quality_models_and_characteristics/2_level/2_quality_models_and_characteristics.md#quality-requirements-and-quality-attribute-scenarios), requirements should establish sufficiently specific and evaluable expectations. Describing a product as intuitive or easy to use expresses a desirable objective but does not establish criteria for determining requirement satisfaction. The distinction between interaction properties and outcomes also influences the evidence needed for evaluation.
-
-| Requirement category           | Description                                                                        |
-| ------------------------------ | ---------------------------------------------------------------------------------- |
-| Interaction requirements       | Establish expected properties and behavior of interface elements and interactions. |
-| Usability outcome requirements | Establish expected effectiveness, efficiency, and satisfaction during product use. |
-| Context-specific requirements  | Establish usability expectations under specified interaction conditions.           |
-| Design convention requirements | Establish applicable interface conventions and interaction design expectations.    |
-
-Interaction requirements may often be evaluated through direct inspection or execution of software functionality, whereas usability outcome requirements generally require evidence obtained from representative users performing relevant tasks. Interaction and outcome requirements describe what is evaluated, while context-specific and design convention requirements describe conditions or references that may apply to either category.
+Usability requirements establish expected interaction properties and outcomes within a specified context of use. They may originate from stakeholder needs, user research, business objectives, applicable standards, design guidelines, and identified risks. As discussed in [Quality Requirements and Quality Attribute Scenarios](../../../quality_models_and_characteristics/2_level/2_quality_models_and_characteristics.md#quality-requirements-and-quality-attribute-scenarios), requirements should establish sufficiently specific and evaluable expectations. Describing a product as intuitive or easy to use expresses a desirable objective but does not establish criteria for determining requirement satisfaction. Accordingly, interaction requirements establish expected interface properties and behavior, whereas usability outcome requirements establish expected effectiveness, efficiency, and satisfaction. Context-specific conditions and adopted design conventions may constrain either type of requirement rather than constituting mutually exclusive categories. Interaction requirements can often be evaluated through inspection or direct execution, while outcome requirements generally require evidence from representative users performing relevant tasks.
 
 !!! example "Defining Usability Requirements"
 
@@ -325,7 +232,23 @@ Interaction requirements may often be evaluated through direct inspection or exe
 
     The requirements establish different evaluation expectations. USA-01 and USA-02 can be examined through direct interaction with the implemented functionality, whereas USA-03 and USA-04 require evidence of task performance obtained under defined evaluation conditions. The specified numerical thresholds are illustrative and should be established according to stakeholder expectations, user research, and product objectives.
 
-The **usability evaluation scope** establishes the boundaries of planned evaluation by selecting relevant products, functionality, interaction properties, user groups, tasks, contexts of use, and requirements. Selection draws on the dimensions introduced in previous sections and should reflect evaluation objectives, the importance of supported activities, and the consequences of interaction difficulties.
+The **usability evaluation scope** establishes the boundaries of planned evaluation by selecting relevant products, functionality, interaction properties, user groups, tasks, contexts of use, and requirements. Selection draws on the dimensions introduced in previous sections and should reflect evaluation objectives, the importance of supported activities, and the consequences of interaction difficulties. Within this scope, **usability focus areas** identify the parts of the interface or user experience to which evaluation is applied. Unlike quality characteristics, which describe properties, focus areas identify where those properties are examined.
+
+| Usability focus area                    | Evaluation focus                                                                     |
+| --------------------------------------- | ------------------------------------------------------------------------------------ |
+| Navigation and information architecture | Organization of information and movement between relevant content and functionality. |
+| Layout and visual hierarchy             | Arrangement, prominence, and relationships between interface elements.               |
+| Content and readability                 | Clarity, relevance, organization, and comprehensibility of presented information.    |
+| Forms and data entry                    | Understanding input requirements and completing data entry activities.               |
+| Search and filtering                    | Finding relevant information and refining available results.                         |
+| Controls and interactions               | Identifying, understanding, and operating available interaction mechanisms.          |
+| Feedback and system status              | Understanding system responses, ongoing activities, and resulting states.            |
+| Error messages and recovery             | Recognizing interaction problems and determining appropriate corrective actions.     |
+| Instructions and help                   | Obtaining relevant guidance and assistance during interaction.                       |
+| Business workflows                      | Completing related activities across the stages of an intended process.              |
+| Onboarding and guidance                 | Becoming familiar with the product and its available functionality.                  |
+
+A single focus area may be evaluated against several characteristics, and the same characteristic may be examined across multiple focus areas. Consistency, for instance, can be assessed across navigation, form controls, error messages, and complete workflows.
 
 !!! example "Establishing Usability Evaluation Scope"
 
@@ -365,35 +288,13 @@ Coverage dimensions identify the elements being evaluated, while requirements an
 
     An online shopping application provides a delivery address form, payment method selection, and an order confirmation page. Each interface component may be evaluated independently for clarity, consistency, and appropriate feedback. However, evaluating the complete purchasing journey may reveal additional usability problems, such as customers being unable to determine whether delivery information can still be modified after selecting a payment method or being required to re-enter information when returning to an earlier checkout stage.
 
-Representative coverage requires considering combinations of user profiles, tasks, devices, environmental conditions, and usability characteristics. Exhaustive evaluation is rarely practical, so coverage should be prioritized according to requirement importance, expected usage, identified risks, and available resources. Particular attention should be given to difficulties that prevent essential activities, introduce significant errors, or result in undesirable business consequences.
+Representative coverage requires considering combinations of user profiles, tasks, devices, environmental conditions, and usability characteristics. Exhaustive evaluation is rarely practical, so coverage should be prioritized according to requirement importance, expected usage, identified risks, and available resources. Particular attention should be given to difficulties that prevent essential activities, introduce significant errors, or result in undesirable business consequences. The priority assigned to these risks depends on the context of use because a difficulty in an optional feature may have less serious consequences than a similar difficulty in an essential purchasing, payment, or administrative process. Coverage records should therefore identify the risks and conditions actually addressed rather than imply equivalent evidence for every user group or context. Completing all planned checks establishes the extent of evaluation, not necessarily satisfaction of the corresponding usability requirements.
 
-| Usability risk                                        | Evaluation priority consideration                                       |
-| ----------------------------------------------------- | ----------------------------------------------------------------------- |
-| Users cannot discover essential functionality.        | Potential inability to achieve an important user goal.                  |
-| Users misunderstand important information.            | Potential for incorrect decisions or unintended actions.                |
-| Users cannot recover from interaction errors.         | Potential loss of information or inability to complete a task.          |
-| Frequently performed tasks require excessive effort.  | Accumulated interaction inefficiency and reduced productivity.          |
-| Interaction behavior differs across related features. | Increased cognitive effort and likelihood of user errors.               |
-| Users abandon important processes due to difficulty.  | Potential loss of business opportunities and reduced user satisfaction. |
-
-Risk priority depends on the context of use because a difficulty in an optional feature may have less serious consequences than a similar difficulty in an essential purchasing, payment, or administrative process. Coverage records should therefore identify the risks and conditions actually addressed rather than imply equivalent evidence for every user group or context. Completing all planned checks establishes the extent of evaluation, not necessarily satisfaction of the corresponding usability requirements.
-
-The established requirements, evaluation scope, coverage objectives, and associated risks can be maintained through the relevant testing work products. These support traceability between usability expectations, planned evaluation activities, and the evidence obtained during evaluation.
-
-| Testing work product                      | Application to usability evaluation                                                    |
-| ----------------------------------------- | -------------------------------------------------------------------------------------- |
-| Test Strategy                             | Establishes general usability evaluation principles, approaches, and responsibilities. |
-| Test Plan                                 | Defines evaluation objectives, scope, resources, activities, and completion criteria.  |
-| Risk Register                             | Maintains identified usability risks and their assessments.                            |
-| Test Analysis, Design, and Implementation | Maintains usability test conditions, scenarios, checklists, and evaluation procedures. |
-| Requirements Traceability Matrix          | Associates usability requirements with corresponding evaluation activities.            |
-| Test Coverage Matrix                      | Associates selected coverage elements with planned and performed evaluations.          |
-
-The established evaluation scope and coverage determine what should be examined, while the applicable requirements and evaluation objectives determine what evidence is needed. Obtaining this evidence requires selecting usability evaluation approaches appropriate to the intended users, interaction conditions, and properties or outcomes being evaluated.
+The Test Strategy and Test Plan establish evaluation principles, scope, resources, and completion criteria, while the Risk Register maintains identified risks. Test analysis, design, and implementation work products describe evaluation conditions and procedures. The Requirements Traceability Matrix and Test Coverage Matrix associate requirements and selected coverage elements with evaluation activities.
 
 ## Usability Evaluation Approaches
 
-Usability evaluation approaches differ in how evidence is obtained, and their selection depends on requirements, objectives, context of use, product maturity, and available resources. Combining approaches can address limitations of individual methods. **Inspection-based evaluation** identifies potential problems through examination of requirements, designs, prototypes, and implemented functionality by testers, designers, or other evaluators familiar with interaction principles and the intended context of use.
+In software testing practice, usability testing often refers broadly to activities that evaluate usability. In human–computer interaction, user-based usability testing is distinguished from the broader concept of usability evaluation, which also includes inspection and other methods. Usability evaluation approaches differ in how evidence is obtained, and their selection depends on requirements, objectives, context of use, product maturity, and available resources. Combining approaches can address limitations of individual methods. **Inspection-based evaluation** identifies potential problems through examination of requirements, designs, prototypes, and implemented functionality by testers, designers, or other evaluators familiar with interaction principles and the intended context of use.
 
 | Evaluation method       | Description                                                                                                |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -441,7 +342,7 @@ These techniques provide different perspectives on user interaction. Observation
 
 User-based usability testing provides direct evidence concerning the participating users and evaluated conditions. However, the extent to which its findings can be generalized depends on participant selection, task representativeness, evaluation design, and the amount of evidence collected. Findings from a small formative evaluation may be sufficient to identify important usability problems without providing a reliable statistical estimate of their frequency across the entire user population.
 
-**Analytical evaluation** examines recorded product usage and interaction data to identify patterns that may indicate usability difficulties. Unlike controlled user-based usability testing, analytical evaluation can provide evidence concerning interaction across larger user populations and extended periods of product use.
+**Usage-data-based evaluation** examines recorded product usage and interaction data to identify patterns that may indicate usability difficulties. Unlike controlled user-based usability testing, usage-data-based evaluation can provide evidence concerning interaction across larger user populations and extended periods of product use.
 
 | Analytical method            | Description                                                                                               |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -451,20 +352,13 @@ User-based usability testing provides direct evidence concerning the participati
 | Interaction heatmap analysis | Examination of aggregated interaction activity across different areas of an interface.                    |
 | Session recording analysis   | Examination of recorded interaction sequences to identify recurring difficulties and unexpected behavior. |
 
-Analytical evaluation can help identify where users encounter difficulties, how frequently particular interaction patterns occur, and which areas require further investigation. However, recorded behavior does not necessarily reveal the underlying reasons for user actions. Session recordings and other interaction data must also be collected and handled in accordance with applicable privacy and data protection requirements.
+Usage-data-based evaluation can help identify where users encounter difficulties, how frequently particular interaction patterns occur, and which areas require further investigation. However, recorded behavior does not necessarily reveal the underlying reasons for user actions. Session recordings and other interaction data must also be collected and handled in accordance with applicable privacy and data protection requirements.
 
 !!! example "Interpreting Behavioral Analytics"
 
     Usage data from an online shopping application indicates that a considerable proportion of customers abandon checkout after reaching the delivery method selection stage. Funnel analysis identifies the stage at which abandonment frequently occurs, while session recordings may reveal repeated changes between available delivery options. These observations suggest that the delivery selection process requires further investigation. However, abandonment may also result from delivery costs, unavailable delivery options, or changing purchasing intentions. Additional evaluation is necessary before attributing the observed behavior to a usability problem.
 
-Usability evaluation may also involve **comparative and experimental approaches** when the objective is to determine differences between alternative designs, implementations, or products. These approaches can incorporate inspection-based, user-based, and analytical methods depending on the comparison objectives and required evidence.
-
-| Comparative approach          | Description                                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Comparative inspection        | Examination of alternative designs against the same usability principles and evaluation criteria.                  |
-| Comparative usability testing | Evaluation of alternative designs through representative users performing comparable tasks.                        |
-| A/B testing                   | Comparison of alternative implementations by assigning users to different variants and measuring defined outcomes. |
-| Benchmark evaluation          | Comparison of usability measurements against an established baseline or reference.                                 |
+Usability evaluation may also involve **comparative and experimental approaches** when the objective is to determine differences between alternative designs, implementations, or products. These approaches can incorporate inspection-based, user-based, and usage-data-based methods depending on the comparison objectives and required evidence. For example, comparative inspection applies the same criteria to alternative designs, while comparative user testing examines performance on comparable tasks. A/B testing assigns users to different variants and measures defined outcomes; benchmarking compares measurements with an established reference. These arrangements can serve formative or summative objectives rather than representing separate sources of evidence.
 
 Meaningful comparisons require sufficiently consistent evaluation criteria and conditions. Differences in participant characteristics, task complexity, available resources, or interaction environments may influence the observed outcomes independently of the evaluated design. Experimental approaches such as A/B testing require appropriate assignment procedures and sufficient evidence to support conclusions about differences between variants.
 
@@ -495,20 +389,6 @@ In iterative and incremental development, usability evaluation is repeated as re
 
     An online shopping application introduces a redesigned checkout process. During requirements analysis, the team examines purchasing objectives, intended customer profiles, and usability expectations, which guide the evaluation of proposed navigation structures and checkout stages through design reviews and cognitive walkthroughs. As interactive prototypes become available, representative customers may perform purchasing tasks to identify difficulties concerning discoverability, comprehension, and task progression, while testers evaluate individual checkout components, input validation, interaction feedback, and consistency with established design requirements during implementation. Before release, these activities are complemented by an evaluation of the complete purchasing process against applicable usability requirements under representative interaction conditions. Following release, customer feedback, support requests, and usage data provide further opportunities to identify interaction difficulties that may not have been apparent during development.
 
-Usability evaluation requires collaboration between different stakeholders because interaction quality is influenced by requirements, design decisions, technical implementation, and actual user needs. The distribution of responsibilities depends on the organization, development approach, available expertise, and evaluation objectives.
+Usability evaluation requires collaboration between different stakeholders because interaction quality is influenced by requirements, design decisions, technical implementation, and actual user needs. The distribution of responsibilities depends on the organization, development approach, available expertise, and evaluation objectives. Business representatives and product managers establish objectives and priorities, UX researchers investigate user needs and behavior, designers establish and refine interaction patterns, and developers implement them and investigate the technical causes of identified problems. Within this collaborative process, testers contribute by reviewing usability requirements, identifying interaction risks, performing inspection-based evaluations, verifying implemented interaction behavior, and documenting findings. Although testers can perform these activities without independently conducting specialized user research, evaluation objectives concerning actual user behavior, task performance, and subjective experience may require collaboration with representative users and appropriate specialists.
 
-| Stakeholder              | Contribution to usability evaluation                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Business representatives | Establish business objectives, intended user activities, and relevant operational requirements.      |
-| Product managers         | Define product priorities, usability objectives, and expected outcomes.                              |
-| UX researchers           | Investigate user needs, behavior, interaction conditions, and experiences.                           |
-| UX and UI designers      | Establish interaction designs and refine them using evaluation findings.                             |
-| Developers               | Implement interaction behavior and investigate technical causes of usability problems.               |
-| Testers                  | Evaluate usability requirements, examine interaction properties, and investigate usability findings. |
-| Representative users     | Provide evidence concerning actual task performance, interaction difficulties, and user experiences. |
-
-Testers can contribute to usability evaluation without independently conducting specialized user research. Their responsibilities may include reviewing usability requirements, identifying interaction risks, performing inspection-based evaluations, verifying implemented interaction behavior, and documenting findings. When evaluation objectives require evidence concerning actual user behavior or subjective experience, collaboration with representative users and appropriate specialists may be necessary.
-
-Identified usability problems should enter the established defect management and product improvement processes, with priority reflecting affected user goals, applicable requirements, and potential consequences. Confirmation testing examines whether corrective changes address the original problem, while regression testing investigates unintended effects on related interactions. Findings about observed user behavior or measured outcomes may require further evaluation with representative users to establish improvement. The resulting evidence, together with unresolved problems and evaluation limitations, informs decisions about remaining quality risks and release readiness without equating completion of planned activities with requirement satisfaction.
-
-Building on these theoretical foundations, [Usability Testing Level 2](../2_level/2_usability_testing.md) focuses on the practical application of usability evaluation techniques and tools, including evaluation design and preparation, checklist-based testing, heuristic evaluation, cognitive walkthroughs, evaluation of different usability focus areas, user-based usability testing, usability measurements, and the investigation and evaluation of usability findings.
+Identified usability problems should enter the established defect management and product improvement processes, with priority reflecting affected user goals, applicable requirements, and potential consequences. Confirmation testing examines whether corrective changes address the original problem, while regression testing investigates unintended effects on related interactions. When findings concern observed user behavior or measured usability outcomes, further evaluation with representative users may be necessary to establish whether the changes have achieved the intended improvement. The resulting evidence, together with unresolved problems and evaluation limitations, informs decisions about remaining quality risks and release readiness without equating completion of planned evaluation activities with requirement satisfaction. The practical application of these principles through usability test design and execution, evaluation techniques and tools, usability measurement, and the investigation and interpretation of findings is examined in [Usability Testing Level 2](../2_level/2_usability_testing.md).
