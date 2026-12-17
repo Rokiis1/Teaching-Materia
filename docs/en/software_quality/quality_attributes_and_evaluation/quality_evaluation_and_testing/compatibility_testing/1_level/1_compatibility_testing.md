@@ -16,7 +16,9 @@
 
 ## Compatibility and Related Quality Characteristics
 
-As established in [Software Quality Models and Characteristics Level 1](../../../quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md), **ISO/IEC 25010:2023** defines compatibility through the subcharacteristics of *co-existence* and *interoperability*. However, the practical scope of compatibility testing is broader than the formal definition of this quality characteristic, since evaluating software across different operating environments, configurations, and technological dependencies also involves properties associated with **flexibility**. The following table illustrates how the subcharacteristics of flexibility relate to practical compatibility testing activities.
+As established in [Software Quality Models and Characteristics Level 1](../../../quality_models_and_characteristics/1_level/1_quality_models_and_characteristics.md), **ISO/IEC 25010:2023** defines compatibility through the subcharacteristics of *co-existence* and *interoperability*. Co-existence concerns the ability of a product to perform its required functions while sharing an environment and resources with other products without unacceptable interference. Interoperability concerns the ability of products or systems to exchange information and use the information exchanged. The distinction is important because products may share computing resources without communicating directly, while interoperating systems may operate in entirely separate environments.
+
+The practical scope of compatibility testing also extends beyond this formal quality characteristic. Evaluating software across different operating environments, configurations, and technological dependencies particularly concerns adaptability within **flexibility**, although other flexibility subcharacteristics may also be relevant when technological conditions change.
 
 | Quality subcharacteristic | Relationship with compatibility testing                                             |
 | ------------------------- | ----------------------------------------------------------------------------------- |
@@ -25,7 +27,7 @@ As established in [Software Quality Models and Characteristics Level 1](../../..
 | Installability            | Examining compatibility with the environments in which software is installed.       |
 | Replaceability            | Examining whether a replacement product can operate within an existing environment. |
 
-These relationships do not imply that all flexibility evaluation activities constitute compatibility testing, since the same operating conditions may be examined with different evaluation objectives. Scalability, installability, and replaceability may therefore require dedicated evaluation activities beyond verifying compatibility with the intended environment.
+These relationships concern overlapping evaluation objectives rather than a reclassification of flexibility as compatibility. Scalability, installability, and replaceability require dedicated evaluation when the objective extends beyond operation with the intended environment or dependencies.
 
 !!! example "Distinguishing Compatibility and Scalability Testing"
 
@@ -44,7 +46,7 @@ Compatibility testing can be classified according to several complementary dimen
 | Compatibility aspect     | Identifies the software properties that must remain satisfactory under the evaluated conditions. |
 | Compatibility scenario   | Identifies the circumstances under which compatibility is required and evaluated.                |
 
-These classification dimensions are complementary rather than mutually exclusive, since each describes a different property of the same testing activity. A compatibility evaluation may involve multiple technological targets, examine several software properties, and address particular operating scenarios within selected configurations. Version direction is relevant when compatibility between different versions is required but does not necessarily apply to every compatibility evaluation.
+The dimensions describe complementary properties of the same evaluation. Targets such as browsers, devices, software dependencies, APIs, and file formats are introduced in the overview of compatibility testing. Their selection does not determine the other dimensions automatically. A browser evaluation may examine visual presentation during ordinary use or after an update, while version direction applies only when a relationship between earlier and later versions is required.
 
 !!! example "Multidimensional Classification of Compatibility Testing"
 
@@ -79,7 +81,7 @@ Backward compatibility is particularly important when introducing software updat
     | Backward compatibility  | The newer API processes requests submitted by an existing client developed for the earlier API version. | Existing requests remain supported according to the established interface contract.          |
     | Forward compatibility   | An earlier client receives an API response containing the additional delivery tracking field.           | The client safely ignores the unsupported optional field and continues processing the order. |
 
-Beyond API interactions, version compatibility may concern stored data, database schemas, configuration files, communication protocols, software dependencies, and runtime environments. Changes to these elements may introduce **breaking changes**, which prevent previously supported interactions or operations from continuing as required. Such changes may result from removing supported functionality, modifying interface contracts, changing data types or formats, or introducing new mandatory dependencies.
+In this example, backward compatibility is assessed from the perspective of the newer API provider, while forward compatibility is assessed from the perspective of the earlier client. The same interaction can provide evidence about both obligations, but the evaluated component and its expected behavior must be identified explicitly. Beyond API interactions, version compatibility may concern stored data, database schemas, configuration files, communication protocols, software dependencies, and runtime environments. Changes to these elements may introduce **breaking changes**, which prevent previously supported interactions or operations from continuing as required. Such changes may result from removing supported functionality, modifying interface contracts, changing data types or formats, or introducing new mandatory dependencies.
 
 Compatibility between versions is not necessarily symmetrical, since establishing backward compatibility does not automatically establish forward compatibility. The required version relationships depend on support policies, interface contracts, versioning practices, and stakeholder requirements rather than an expectation of compatibility with every earlier or later version. Whether or not version relationships are relevant to an evaluation, testers must identify the software properties that need to remain satisfactory under the selected conditions. These properties are examined through compatibility aspects.
 
@@ -91,25 +93,33 @@ Compatibility between versions is not necessarily symmetrical, since establishin
 | -------------------- | --------------------------------------------------------------------------------- |
 | Functional           | Preservation of required functionality across supported technological conditions. |
 | Visual               | Acceptable presentation, layout, rendering, and visibility of interface elements. |
-| Behavioral           | Appropriate responses to supported interaction mechanisms and system events.      |
+| Interaction          | Appropriate responses to supported input mechanisms and interaction events.       |
 | Data                 | Compatible interpretation, processing, preservation, and use of information.      |
 | Communication        | Successful information exchange according to supported interfaces and protocols.  |
+| Performance          | Preservation of applicable response time, throughput, and capacity requirements.  |
+| Reliability          | Preservation of required operational stability and recovery behavior.             |
+| Security             | Preservation of applicable protection and access control requirements.            |
+| Resource utilization | Appropriate use of available and shared computing resources.                      |
 
-These aspects describe practical evaluation objectives rather than independent software quality characteristics. The distinction between data and communication compatibility is particularly relevant to interoperability, since successful information exchange does not necessarily establish that the receiving system can interpret and use the information correctly. As established in [Compatibility and Related Quality Characteristics](#compatibility-and-related-quality-characteristics), evaluating other quality properties constitutes compatibility evaluation when the objective concerns their preservation across supported technological variations or interactions.
+These aspects describe practical evaluation objectives rather than independent software quality characteristics or an exhaustive taxonomy. Resource utilization is distinguished here as a specific concern when products share resources, although it belongs to performance efficiency in the product quality model. The distinction between data and communication compatibility is particularly relevant to interoperability, since successful information exchange does not necessarily establish that the receiving system can interpret and use the information correctly. As established in [Compatibility and Related Quality Characteristics](#compatibility-and-related-quality-characteristics), evaluating other quality properties constitutes compatibility evaluation when the objective concerns their preservation across supported technological variations or interactions.
 
 !!! example "Evaluating Compatibility Aspects"
 
     An online shopping application is evaluated across supported browsers and devices, while its checkout process also involves exchanging information with an external payment service. Depending on the applicable requirements, the evaluation may address several compatibility aspects.
 
-    | Compatibility aspect | Evaluation scenario                                                                         |
-    | -------------------- | ------------------------------------------------------------------------------------------- |
-    | Functional           | Customers can apply promotional codes across supported browsers.                            |
-    | Visual               | Checkout information remains readable and appropriately arranged across supported displays. |
-    | Behavioral           | Customers can modify product quantities using supported mouse, keyboard, and touch inputs.  |
-    | Data                 | Order information containing supported character encodings is interpreted correctly.        |
-    | Communication        | Payment information is exchanged successfully using supported communication protocols.      |
+    | Compatibility aspect | Evaluation scenario                                                                                      |
+    | -------------------- | -------------------------------------------------------------------------------------------------------- |
+    | Functional           | Customers can apply promotional codes across supported browsers.                                         |
+    | Visual               | Checkout information remains readable and appropriately arranged across supported displays.              |
+    | Interaction          | Customers can modify product quantities using supported mouse, keyboard, and touch inputs.               |
+    | Data                 | Order information containing supported character encodings is interpreted correctly.                     |
+    | Communication        | Payment information is exchanged successfully using supported communication protocols.                   |
+    | Performance          | Checkout meets its specified response time across supported deployment configurations.                   |
+    | Reliability          | Order processing meets recovery requirements across supported runtime versions.                          |
+    | Security             | Order access restrictions remain effective across supported authentication integrations.                 |
+    | Resource utilization | Order processing remains within its resource limits when sharing infrastructure with inventory services. |
 
-Compatibility aspects may overlap because a single incompatibility can affect several properties simultaneously. Their selection should therefore reflect the applicable requirements rather than assume that every compatibility target must be evaluated against every aspect. Establishing these evaluation objectives also requires considering the circumstances under which compatibility must be maintained, which are examined through compatibility scenarios.
+Compatibility aspects may overlap because a single incompatibility can affect several properties simultaneously. For instance, an incompatible runtime dependency may prevent recovery after an interruption and also cause a functional failure. Their selection should therefore reflect the applicable requirements rather than assume that every compatibility target must be evaluated against every aspect. Establishing these evaluation objectives also requires considering the circumstances under which compatibility must be maintained, which are examined through compatibility scenarios.
 
 ## Compatibility Scenarios
 
@@ -179,7 +189,7 @@ Compatibility requirements and support commitments should be reviewed as technol
     | --------------- | ---------------------------------------------------------------------------------------- |
     | Targets         | Browsers, devices, operating systems, and payment API.                                   |
     | Directions      | Backward compatibility of the updated payment interface with supported existing clients. |
-    | Aspects         | Functional, visual, behavioral, data, and communication compatibility.                   |
+    | Aspects         | Functional, visual, interaction, data, and communication compatibility.                  |
     | Scenarios       | Cross-environment usage and mixed-version usage.                                         |
     | Functionality   | Checkout, payment processing, and order confirmation.                                    |
     | Conditions      | Representative supported browser and device combinations and payment interface versions. |
@@ -199,7 +209,7 @@ Compatibility requirements and support commitments should be reviewed as technol
 
 Coverage of individual configuration factors does not establish coverage of their combinations. Testing each supported browser and operating system at least once, for instance, does not demonstrate that every supported browser and operating system combination has been evaluated. Representative combinations should be selected according to dependencies, usage patterns, changes, and risks. Detailed configuration selection and combinatorial techniques are examined in [Compatibility Test Design and Preparation](../2_level/2_compatibility_testing.md#compatibility-test-design-and-preparation).
 
-The established scope and coverage objectives can be maintained through the relevant testing work products.
+The established scope and coverage objectives should be reflected consistently in the relevant testing work products so that selected conditions can be traced to the requirements and risks that justify their evaluation.
 
 | Testing work product                     | Application to compatibility testing                                       |
 | ---------------------------------------- | -------------------------------------------------------------------------- |
@@ -247,17 +257,18 @@ Compatibility evaluation combines static and dynamic testing according to the av
 | Manual dynamic testing    | Direct examination of software behavior, presentation, interaction, and complete processes under selected conditions. |
 | Automated dynamic testing | Repeatable execution of checks across selected configurations, interfaces, and versions.                              |
 
-Manual and automated execution can complement each other. Automation supports repeated checks of defined expectations across configurations, while manual evaluation can help identify unexpected presentation and interaction differences. The selection of execution environments also influences the evidence obtained.
+Manual and automated execution can complement each other because automation supports repeated checks of defined expectations across configurations, while manual evaluation can help identify unexpected presentation and interaction differences. Both depend on the extent to which the execution environment reproduces the technological characteristics relevant to the evaluated requirement.
 
-| Testing environment            | Application and limitation                                                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| Physical devices and equipment | Provide evidence of actual hardware, input mechanisms, drivers, and device behavior.                                     |
-| Virtual machines               | Provide isolated operating system and software configurations but may not reproduce all physical hardware properties.    |
-| Emulators and simulators       | Represent selected platform or device behavior without necessarily reproducing every characteristic of actual equipment. |
-| Containers                     | Support repeatable software dependency and runtime configurations while generally sharing the host kernel.               |
-| Remote testing environments    | Provide access to remotely hosted physical or virtual configurations, subject to their available capabilities.           |
+| Testing environment            | Application and limitation                                                                                            |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Physical devices and equipment | Provide evidence of actual hardware, input mechanisms, drivers, and device behavior.                                  |
+| Virtual machines               | Provide isolated operating system and software configurations but may not reproduce all physical hardware properties. |
+| Emulators                      | Reproduce selected platform characteristics to enable software execution in another environment.                      |
+| Simulators                     | Model selected behavior or conditions without necessarily reproducing the underlying platform.                        |
+| Containers                     | Support repeatable software dependency and runtime configurations while generally sharing the host kernel.            |
+| Remote testing environments    | Provide access to remotely hosted physical or virtual configurations, subject to their available capabilities.        |
 
-These environments are not mutually exclusive. A remote testing service may provide physical devices as well as virtual environments. Selection should reflect the compatibility properties being evaluated rather than assume that evidence from one environment is equivalent to evidence from another.
+Remote access describes how an environment is accessed rather than how it is implemented, so a remote testing service may provide physical devices, virtual machines, or other environments. Environmental fidelity is the extent to which the selected environment reproduces characteristics relevant to the evaluation. Evidence from a simulated viewport, for example, cannot establish compatibility with physical device capabilities that the simulation does not reproduce.
 
 !!! example "Selecting Compatibility Testing Environments"
 
@@ -279,12 +290,10 @@ Compatibility testing should be incorporated throughout the software development
 | Release and deployment           | Evaluation of compatibility with intended deployment environments, existing installations, and supported transition paths. |
 | Maintenance and evolution        | Evaluation of the effects of software updates, dependency changes, and changes to supported operating environments.        |
 
-The organization of these activities depends on the development lifecycle model, release frequency, supported conditions, and product risks. In iterative and incremental development, requirements, architectural decisions, implementation properties, and software behavior may be evaluated within each iteration, with automated compatibility checks supporting continuous integration and delivery through repeatable feedback. Broader evaluations following significant technological or architectural changes may require collaboration between testers, developers, architects, operations specialists, and other stakeholders according to the technical knowledge needed. During operation and maintenance, production monitoring, user feedback, incident reports, and notifications of external technology changes help identify emerging risks and determine the scope of further evaluation.
+The organization of these activities depends on the development lifecycle model, release frequency, supported conditions, and product risks. In iterative and incremental development, requirements, architectural decisions, implementation properties, and software behavior may be evaluated within each iteration, with automated compatibility checks supporting continuous integration and delivery through repeatable feedback. Broader evaluations following significant technological or architectural changes may require collaboration between testers, developers, architects, operations specialists, and other stakeholders according to the technical knowledge needed.
 
 !!! example "Compatibility Evaluation Throughout Checkout Development"
 
     During the development of an online shopping application, a review of the proposed payment integration may identify that the selected client library does not support a runtime version required by the application. Addressing this limitation during architectural design allows an appropriate technology or version to be selected before implementation. During system integration testing, the evaluation examines whether the application can exchange payment information with the external payment service according to the established interface requirements. If the payment service subsequently introduces a new interface version, compatibility regression testing examines whether previously supported payment operations remain satisfactory.
 
-As software evolves, compatibility regression testing examines whether changes to functionality, interfaces, dependencies, or operating environments affect previously supported operations and interactions. Unlike changes originating within the product, updates to browsers, operating systems, external services, and other technological dependencies may require additional compatibility testing even when the software itself has not been modified. The selection of regression tests should reflect the nature of these changes, the compatibility requirements potentially affected, and the associated product risks.
-
-Building on these theoretical foundations, [Compatibility Testing Level 2](../2_level/2_compatibility_testing.md) examines the practical evaluation of compatibility targets and scenarios, the selection of representative testing conditions, the application of specialized testing techniques and tools, and the investigation and evaluation of compatibility testing results.
+During operation and maintenance, production monitoring, user feedback, incident reports, and notifications of external technology changes help identify emerging risks. Compatibility regression testing then examines whether changes to functionality, interfaces, dependencies, or operating environments affect previously supported operations and interactions. Unlike changes originating within the product, updates to browsers, operating systems, external services, and other technological dependencies may require additional compatibility testing even when the software itself has not been modified. The selection of regression tests should reflect the nature of these changes, the compatibility requirements potentially affected, and the associated product risks. Building on these theoretical foundations, [Compatibility Testing Level 2](../2_level/2_compatibility_testing.md) examines the practical evaluation of compatibility targets and scenarios, the selection of representative testing conditions, the application of specialized testing techniques and tools, and the investigation and evaluation of compatibility testing results.
